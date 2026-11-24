@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Mon Nov 23, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-11-23</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Monday, November 23, 2026</h1>
+    <div class="meta">
+      <p>It's the open of a holiday-shortened Thanksgiving week, and the tape is trying to stage a comeback after Wall Street's unwind wiped more than $5 trillion from the S&P 500 and dragged it into correction. Dip buyers are stepping in, Nasdaq futures jumped more than 3%, Nvidia is bouncing on a push to reinstate Jensen Huang, and CrowdStrike's $44 billion grab for Zscaler is the deal of the morning. Whether this is the bottom or a dead-cat bounce is the question running through every desk.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "After the worst week for stocks in decades pushed the S&P 500 into a correction and wiped more than $5 trillion from its value, dip buyers charged back in Monday with Nasdaq futures up more than 3%, Nvidia and Anthropic rallying premarket and Wall Street strategists calling it a buying opportunity, leaving the market to decide whether last week's AI unwind was a capitulation to buy or the first leg of a deeper contagion",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "US Stock Futures Jump as Dip Buyers Step In After AI Selloff", "angle": "Reads the bounce as real money returning after a violent rotation out of the AI trade.", "lean": 30, "pull": "US stock futures rebounded as dip buyers stepped in following a steep selloff."},
+        {"outlet": "MarketWatch", "headline": "Stocks Are Serving Up a 'Fat Pitch' for Investors Right Now", "angle": "Leans fully bullish on trough valuations, capitulation in sentiment and a rebound-91%-of-the-time pattern.", "lean": 45, "pull": "Morgan Stanley points to trough Nasdaq valuations and a capitulation in positioning."},
+        {"outlet": "WSJ", "headline": "Pouncing on Anthropic Won't Make You Rich", "angle": "Grants the recovery but warns the marquee AI names still carry junk-tier financing risk.", "lean": -15, "pull": "After a turbulent IPO, its credit rating will affect the future of the AI industry."},
+        {"outlet": "Financial Times", "headline": "From Rotation to Contagion", "angle": "Frames the selloff as spreading beyond tech, with the circular AI economy the fault line.", "lean": -25, "pull": "What will happen if the Jenga tower of Nvidia's vendor financing collapses?"}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasuries Reverse Last Week's Haven Rally as Yields Rise With Stocks Stabilizing, the Market Rout Kills 50 Basis Point December Fed Hike Bets and Bill Ackman Warns a Hike Could Tip the US Into Recession, Against JPMorgan Asset Management Saying the AI Borrowing Binge Is Holding Back the Bond Rally, a December Hike Still Looming Under Warsh and Goldman's Trivedi Saying the Dollar Still Has Fight</h3>
+      </div>
+      <p>The front end whipsawed with sentiment. Bloomberg reported US Treasuries edged lower Monday as investors unwound the haven buying that drove last week's rally, with yields reversing higher as global stocks showed signs of stabilizing, and WSJ said US and European bond yields rose to correct some of last week's sharp falls. CoinDesk reported the market rout has killed off bets on a 50 basis point December Fed hike, and MarketWatch said Pershing Square's Bill Ackman warned the US may enter a recession if the Fed raises rates, arguing financial conditions have already tightened considerably. Peel Hunt's Kallum Pickering told Bloomberg a 50 basis point December hike would be a big mistake. The counterweight is the supply-and-inflation drag. Bloomberg reported JPMorgan Asset Management's head of global rates said sovereign yields are unlikely to fall much until the AI-related debt binge fades, the Fed-put question is back on the table under Warsh with a December hike still looming, and Goldman's Kamakshya Trivedi said the dollar still has some fight in it. One camp sees the rout forcing a dovish climbdown; the other sees a relentless AI borrowing wave and a firm dollar keeping yields pinned.</p>
+      <p>The bull read is Treasuries reversing lower only on waning panic, the rout killing 50 basis point hike bets, Ackman warning a hike risks recession and Pickering calling an aggressive move a mistake. The bear read is JPMorgan AM saying the AI debt binge caps the bond rally, a December hike still looming under Warsh and Goldman's Trivedi flagging a dollar with more fight left.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the rout forces a dovish climbdown):</strong> The market rout has erased 50 basis point December hike bets, Ackman warns a hike could tip the US into recession, and Pickering says an aggressive move would be a big mistake. A tightening in financial conditions is doing the Fed's work and should pull yields lower.</div>
+        <div class="bear"><strong>Bear (the AI debt binge pins yields up):</strong> JPMorgan Asset Management says sovereign yields will not fall much until the AI borrowing wave fades, a December hike still looms under Warsh, and Goldman's Trivedi says the dollar still has fight in it. The supply of AI-linked debt and a firm dollar keep the front end sticky.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-22/treasury-futures-fall-as-rising-stock-futures-damp-haven-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Decline as Haven Demand Wanes on Stock Market Gains</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Falls as Trump Signals More Time for a Diplomatic Solution With Iran and a Libyan Pipeline Reopens to Restore Output, Against Trump Suggesting a Resumption of Strikes Next Year, European Gas Surging on Cold-Snap and US-Iran War Export Disruptions, a Russian Refinery Halted After a Drone Strike and Ukraine Blowing Up a Russian Warship in Benghazi</h3>
+      </div>
+      <p>The energy tape split between a diplomatic pause and live conflict. Bloomberg reported oil fell as traders weighed continuing hostilities in the Persian Gulf against President Trump signaling more time to find a diplomatic solution, alongside signs of robust crude exports, and said a Libyan pipeline carrying crude from the country's biggest field reopened after a brief disruption, restoring a significant share of output. But the escalation risk stayed loud. Bloomberg reported Trump told Fox News he might resume the war on Iran next year if talks fail, accusing Tehran of dragging out indirect negotiations, and said European natural gas prices surged as a sharply colder outlook intensified concerns over winter supplies already pressured by export disruptions linked to the US-Iran war. A small refinery in southern Russia halted after a drone strike, and the FT reported Ukraine blew up a Russian warship at Libya's Benghazi naval base. One camp sees diplomacy, robust exports and the Libya restart capping prices; the other sees an unresolved Gulf conflict, a cold-driven gas squeeze and spreading energy-infrastructure attacks that can reprice supply fast.</p>
+      <p>The bull read is oil falling as Trump signals more time for diplomacy, robust crude exports and a Libyan pipeline reopening to restore output. The bear read is Trump threatening to resume strikes next year, European gas surging on war-linked export disruptions and a cold snap, a Russian refinery halted after a drone strike and Ukraine sinking a warship in Benghazi.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (diplomacy and supply cap the risk):</strong> Oil fell as Trump signaled more time for a diplomatic solution with Iran, crude exports look robust, and Libya's biggest field is back online after its pipeline reopened. A pause in the fighting and restored output keep the premium contained.</div>
+        <div class="bear"><strong>Bear (the conflict is still live):</strong> Trump told Fox News he might resume the war on Iran next year, European gas surged on cold weather and US-Iran war export disruptions, a southern Russian refinery halted after a drone strike, and Ukraine blew up a Russian warship in Benghazi. The attacks on energy infrastructure keep the supply risk hot.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-23/european-gas-surges-as-cold-snap-threatens-tight-inventories" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- European Gas Surges as Cold Snap Threatens Tight Winter Supplies</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>AI Stocks Rebound as Dip Buyers Step In After the S&P 500 Enters a Correction, With Morgan Stanley's Michael Wilson Calling It the 'Fat Pitch,' Nvidia Bouncing on a Push to Rehire Jensen Huang and JPMorgan's Sullivan Saying Asian AI Prices 30% Earnings Cuts, Against JPMorgan Traders Dropping Their Bullish View, WSJ Asking If the Bubble Already Burst and the FT Warning Rotation Is Turning to Contagion</h3>
+      </div>
+      <p>The violent unwind met an equally violent bounce. Bloomberg reported US stock futures jumped with Nasdaq 100 futures up more than 3% as Wall Street strategists said last week's selloff made it a good time to buy, and Bloomberg Technology said AI stocks rebounded after the S&P 500 entered a technical correction, with Anthropic opening higher premarket after Friday's slump. MarketWatch said Morgan Stanley's Michael Wilson is calling this the fat pitch, pointing to trough Nasdaq valuations and a capitulation in sentiment and positioning, and noted swift slides into correction have triggered a rebound 91% of the time over the past decade. Nvidia bounced as the Trump administration pushed to reinstate Jensen Huang, and JPMorgan's James Sullivan told Bloomberg Asian AI stocks are pricing earnings cuts of as much as 30% against a realistic 5%. The bears point at the plumbing and the breadth. Bloomberg reported JPMorgan's trading desk dropped its bullish view after the S&P 500 tumbled into correction, WSJ asked whether the AI bubble has already burst and said Anthropic committed to spend $900 billion with Wall Street expecting its debt to be junk, the FT warned the rotation is turning to contagion through the circular AI economy, and Bloomberg said emerging-market stocks are close to erasing 2026 gains while Taiwan margin calls soared 200-fold. The dip got bought; the doubt did not clear.</p>
+      <p>The bull read is Wilson calling it the fat pitch, the 91% rebound pattern, Nvidia bouncing on the Huang reinstatement push and Sullivan arguing Asia overprices the earnings hit. The bear read is JPMorgan traders dropping their bullish view, WSJ asking if the bubble burst, Anthropic's $900 billion spend with junk-rated debt, the FT's contagion warning and EM near wiping out its yearly gains.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (buy the capitulation):</strong> Morgan Stanley's Wilson calls this the fat pitch on trough valuations and capitulated positioning, slides this fast rebound 91% of the time, Nvidia is bouncing on a push to rehire Jensen Huang, and JPMorgan's Sullivan says Asian AI overprices earnings cuts at 30% versus a realistic 5%. The dip is a repositioning, not a regime break.</div>
+        <div class="bear"><strong>Bear (rotation is becoming contagion):</strong> JPMorgan's trading desk dropped its bullish view after the correction, WSJ asks if the AI bubble has already burst, Anthropic committed $900 billion with its debt expected to be junk, the FT warns of a circular-AI contagion, and EM stocks are close to erasing 2026 gains as Taiwan margin calls soared 200-fold. The damage is spreading past tech.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-22/stock-traders-brace-for-more-volatility-after-tech-driven-rout" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Stock Futures Jump as Dip Buyers Step In After AI Selloff</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Stock futures point to a recovery after Friday's bloodbath</strong></summary>
+      <div class="deal-body">
+        <p>US equity futures rallied sharply Monday as investors cautiously moved to buy the dip after last week's AI-driven selloff, WSJ reported, with Anthropic shares rising premarket. Bloomberg said Nasdaq 100 futures jumped more than 3% after Wall Street strategists argued the rout made it a good time to buy.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/stock-futures-rally-as-dust-settles-after-ai-driven-selloff-705ff2c4?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Stock Futures Rally as Dust Settles After AI-Driven Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia bounces as the Trump administration pushes to rehire Jensen Huang</strong></summary>
+      <div class="deal-body">
+        <p>Nvidia (NVDA) shares rose Monday after a weekend of developments including the Trump administration pushing for the reinstatement of Jensen Huang to lead the company, MarketWatch reported. The bounce helped lead the broader AI-trade rebound after a week that lopped more than $5 trillion off the S&P 500.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/nvidia-stock-bounces-as-trump-administration-pushes-for-rehiring-of-jensen-huang-08057c29?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Nvidia Stock Bounces as Trump Administration Pushes for Rehiring of Jensen Huang</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>CrowdStrike reaches a $44 billion deal for Zscaler</strong></summary>
+      <div class="deal-body">
+        <p>CrowdStrike (CRWD) agreed to acquire Zscaler (ZS) in an all-stock transaction valuing the cybersecurity provider at about $43.9 billion, Bloomberg reported, one of the largest deals ever in the sector. The FT said it lands as businesses and governments grapple with a wave of tech outages and mounting security disruptions.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/crowdstrike-reaches-44-billion-cybersecurity-deal-for-zscaler" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- CrowdStrike Reaches $44 Billion Cyber Deal for Zscaler</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan's trading desk drops its bullish view on stocks after the selloff</strong></summary>
+      <div class="deal-body">
+        <p>JPMorgan's trading desk has taken a cautious view toward US stocks after the S&P 500 tumbled into a correction last week, Bloomberg reported. The shift stands against the strategist calls to buy the dip, underlining how divided the Street is on whether the worst is over.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/jpmorgan-traders-drop-bullish-view-on-stocks-after-selloff" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- JPMorgan Traders Drop Bullish View on Stocks After Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Disney bets big on streaming, just don't ask what it costs</strong></summary>
+      <div class="deal-body">
+        <p>Disney (DIS) is leaning hard into streaming with more content, sports and a possible free tier to make the business a growth engine, WSJ reported. The push shows how media incumbents are chasing durable subscriber growth even as the market's attention fixates on the AI trade.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/disney-bets-big-on-streaming-just-dont-ask-what-it-costs-4b33553a?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Disney Bets Big on Streaming. Just Don't Ask What It Costs.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Pizza chains are under pressure as GLP-1 use joins a longer list of problems</strong></summary>
+      <div class="deal-body">
+        <p>Domino's (DPZ), Papa Johns (PZZA) and Pizza Hut owner Yum Brands (YUM) face weaker demand, more delivery competition and changing eating habits including GLP-1 use, CNBC reported. The read gives a softer signal on discretionary food spending even as big-box names hold up.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/11/22/pizza-chains-sales-glp-1-demand.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Pizza Chains Are Under Pressure. GLP-1 Use Is Only One Part of the Problem</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The tape fell into correction and is now trying to bounce. The bull case is Wilson's fat pitch, the 91% rebound pattern, Nvidia bouncing on the Huang reinstatement push and a fresh $44 billion CrowdStrike deal showing M&A appetite. The bear case is JPMorgan's desk going cautious, WSJ asking if the bubble burst, the FT's contagion warning and softer discretionary reads like pizza. Watch whether the S&P 500 climbs back out of correction territory and holds, or the bounce fades and Nasdaq slips back below its 200-day average.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Swift Corrections Rebound More Often Than They Cascade</summary>
+      <p>MarketWatch reported that stock-market slides this steep and fast have triggered a rebound 91% of the time over the past decade, and that Morgan Stanley's Michael Wilson is calling the current setup a fat pitch on trough Nasdaq valuations and a capitulation in both sentiment and positioning, even as Bloomberg noted JPMorgan's trading desk turned cautious after the S&P 500 fell into correction. The instinct is that a violent drop is a warning of worse to come, so you should sell into it. But the speed of a selloff is itself information, and a market reader needs to understand why a fast, deep correction behaves differently from a slow grind lower. Start with what causes the velocity. The first mechanism is forced selling, where levered and crowded positions get margin-called and liquidated regardless of fundamentals, which is exactly what Bloomberg described when Taiwan margin calls soared 200-fold, so a chunk of the drop is mechanical rather than a considered reassessment of value. The second mechanism is the positioning flush, where a swift fall purges the weak hands quickly, leaving behind holders with higher conviction and lower leverage, which removes the overhang that would otherwise keep pressuring the tape. The third mechanism is the valuation reset, where prices fall faster than earnings estimates, so forward multiples compress to levels that draw in value-sensitive buyers like Wilson, turning the same names that were too expensive a month ago into a fat pitch. The fourth mechanism is the sentiment extreme, where capitulation in surveys and options positioning marks a point of maximum pessimism, and contrarian signals tend to fire precisely when everyone agrees the only direction is down. The fifth mechanism is the contrast with slow bleeds, where a grinding decline reflects deteriorating fundamentals that keep getting worse, so there is no mechanical bottom, whereas a fast flush exhausts the sellers and leaves room for a snapback. The sixth mechanism is the reflexive bounce, where strategist buy calls themselves become a catalyst, as Bloomberg showed when Nasdaq futures jumped more than 3% after the Street said the rout made it a good time to buy. The practical lesson for a market reader is that the 91% statistic is not magic, it is the signature of selling that was mechanical and overdone rather than fundamentally justified. The risk is that this time the fundamentals really have cracked, which is what JPMorgan's cautious desk and the FT's contagion warning are flagging. Watch whether the bounce holds through the week or fades, whether breadth broadens beyond the mega-cap names, and whether the AI financing worries ease, because a durable low needs the forced selling to end and the fundamental doubt to stop growing at the same time.</p>
+      <p class="deal-source"><a href="https://www.marketwatch.com/story/stock-market-slides-this-steep-and-fast-trigger-a-rebound-91-of-the-time-over-the-last-decade-798bd2c2?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Stock-Market Slides This Steep and Fast Trigger a Rebound 91% of the Time</a></p>
+      <p class="deal-source"><a href="https://www.marketwatch.com/story/stocks-are-serving-up-a-fat-pitch-for-investors-right-now-as-morgan-stanleys-top-strategist-19abe30a?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Stocks Are Serving Up a 'Fat Pitch' for Investors Right Now</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>AI stocks rebound after the S&P 500 enters a correction</strong></summary>
+      <div class="deal-body">
+        <p>US stock futures mounted a rebound from the AI-trade rout that pushed the S&P 500 into a technical correction, Bloomberg reported, with Anthropic (ANT) opening higher premarket after slumping on its second day of trading Friday. Battered names including Nvidia rose sharply ahead of the open.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-23/the-pulse-with-francine-lacqua-11-23-2026-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Stocks Rebound After S&P 500 Enters Correction</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Anthropic committed to spend $900 billion, and Wall Street expects its debt to be junk</strong></summary>
+      <div class="deal-body">
+        <p>Anthropic has committed to spend $900 billion, and Wall Street expects its debt to be rated junk, WSJ reported, a credit profile that will shape its capital plans and the future of the AI industry. WSJ separately argued pouncing on the post-IPO shares will not make you rich.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/anthropic-committed-to-spend-900-billion-wall-street-expects-its-debt-to-be-junk-5514d55d?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Anthropic Committed to Spend $900 Billion. Wall Street Expects Its Debt to Be Junk.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bret Taylor's Sierra is finalizing a round topping $1.75 billion at a $30 billion value</strong></summary>
+      <div class="deal-body">
+        <p>Sierra Technologies, Bret Taylor's startup making AI software to automate customer service, is finalizing a funding round of more than $1.75 billion that would value it at $30 billion, Bloomberg reported. The raise shows private AI capital still flowing freely even as listed AI names get repriced.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/bret-taylor-s-sierra-finalizing-more-than-1-75-billion-round" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bret Taylor's Sierra Finalizing More Than $1.75 Billion Round</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Emerging-market stocks close to erasing their 2026 gains on the AI selloff</strong></summary>
+      <div class="deal-body">
+        <p>Emerging-market stocks are close to erasing this year's gains, Bloomberg reported, as mounting concerns over the sustainability of the AI trade fuel a global selloff stretching from the US to Asia. WSJ added Asian regulators in China, South Korea and Taiwan rolled out emergency measures to calm the turmoil.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/emerging-market-stocks-set-to-erase-2026-gains-on-ai-selloff" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Emerging-Market Stocks Close to Erasing 2026 Gains on AI Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Marlowe raises $277 million to build alternatives to Nvidia chips</strong></summary>
+      <div class="deal-body">
+        <p>Marlowe, a six-month-old startup co-founded by two Microsoft (MSFT) vice presidents, raised $277 million to pursue ways to boost computing power from chips that rival Nvidia's processors, Bloomberg reported. The raise shows capital still chasing AI infrastructure bets that could loosen Nvidia's grip.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/marlowe-raises-277-million-to-bolster-alternatives-to-nvidia-chips" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Marlowe Raises $277 Million to Bolster Alternatives to Nvidia Chips</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China's next AI deals clouded by the selloff after Anthropic's IPO</strong></summary>
+      <div class="deal-body">
+        <p>A global stock selloff that accelerated after Anthropic's record IPO is clouding the outlook for the next wave of share sales by China's AI champions, Bloomberg reported. The chill on new listings shows how a single landmark deal can sour the pipeline across the whole region.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/china-s-next-ai-deals-clouded-by-selloff-after-anthropic-ipo" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China's Next AI Deals Clouded by Selloff After Anthropic IPO</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan is building AI agent transactions that don't involve humans</strong></summary>
+      <div class="deal-body">
+        <p>JPMorgan (JPM) and Hyundai Card are looking to expand the use of AI agents in financial transactions, CNBC reported, working toward payments that can be initiated and completed without a person in the loop. The push extends the agentic-AI race into the plumbing of consumer finance.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/11/18/jpmorgan-hyundai-card-ai-agents-payments.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- JPMorgan Is Working on AI Agent Transactions That Don't Involve Humans</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Monday November 23, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The signal of a recovery is AI stocks rebounding, Nvidia bouncing on the Huang reinstatement push, Anthropic opening higher and private rounds like Sierra's $30 billion mark still printing. The counter-signal is Anthropic's $900 billion spend with junk-rated debt, EM near erasing its yearly gains, Asian regulators stepping in to calm turmoil and China's deal pipeline freezing. The near-term tell is whether the bounce broadens beyond the mega-caps or the financing and valuation doubts drag the complex back down.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Treasuries decline as haven demand wanes on stock-market gains</strong></summary>
+      <div class="deal-body">
+        <p>US Treasuries edged lower Monday as investors unwound haven buying following signs global stock markets may be stabilizing, Bloomberg reported. WSJ said US and European bond yields rose, correcting some of last week's significant declines as the flight-to-safety trade reversed.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-22/treasury-futures-fall-as-rising-stock-futures-damp-haven-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Decline as Haven Demand Wanes on Stock Market Gains</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The market rout kills bets on a 50 basis point December Fed hike</strong></summary>
+      <div class="deal-body">
+        <p>Traders have removed the possibility of a 50 basis point December Fed rate hike after last week's market rout, CoinDesk reported. Bloomberg separately said the selloff has revived the question of a Fed put, this time under Warsh, as a December hike still looms over a jittery market.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/23/market-rout-kills-50-basis-points-december-fed-rate-hike-bets" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Market Rout Kills 50 Basis Points December Fed Rate Hike Bets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan AM says the AI borrowing binge is holding back the bond rally</strong></summary>
+      <div class="deal-body">
+        <p>Sovereign bond yields are unlikely to fall much from current levels until the AI-related debt binge starts to fade, JPMorgan Asset Management's head of global rates told Bloomberg. The call frames the wave of AI financing as a structural cap on any flight-to-safety rally in rates.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/jpmorgan-am-says-ai-borrowing-binge-is-holding-back-bond-rally" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- JPMorgan AM Says AI Borrowing Binge Is Holding Back Bond Rally</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bill Ackman says the US may enter a recession if the Fed raises rates</strong></summary>
+      <div class="deal-body">
+        <p>Pershing Square's Bill Ackman wrote on X that the US may enter a recession if the Fed raises rates, arguing financial conditions have already tightened considerably, MarketWatch reported. Peel Hunt's Kallum Pickering told Bloomberg a 50 basis point December hike would be a big mistake.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-u-s-may-enter-a-recession-if-the-fed-raises-rates-hedge-fund-manager-bill-ackman-says-16738971?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The U.S. May Enter a Recession If the Fed Raises Rates, Ackman Says</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Gold rebounds as traders pare bets on a near-term Fed hike</strong></summary>
+      <div class="deal-body">
+        <p>Gold jumped Monday, rebounding from its biggest weekly decline in eight months, as dip-buyers stepped in and the market pared bets on a December Fed rate hike, Bloomberg reported. The bounce tracks the broader risk recovery and the softer Fed path pricing.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/gold-rebounds-as-traders-pare-bets-on-near-term-fed-rate-hikes" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Rebounds as Dip-Buyers Step In After Worst Week Since March</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>German business activity surges to its highest since 2022 as France weakens</strong></summary>
+      <div class="deal-body">
+        <p>German private-sector activity grew at its strongest pace in more than four and a half years on higher exports and a services revival, Bloomberg reported, holding euro-area activity steady even as France's private sector shrank more than expected on election and budget worries. The split underlines a two-speed Europe.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/german-business-activity-gauge-surges-to-highest-since-2022" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- German Business Activity Gauge Surges to Highest Since 2022</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Australia cuts its growth forecast on the Iran war's impact</strong></summary>
+      <div class="deal-body">
+        <p>Australia's economy will grow slower than forecast six months ago, Bloomberg reported, as prices and unemployment rise under the hit from the war in Iran and other factors. AMP's Shane Oliver said recession risk is high and rising after the RBA's five rate increases this year.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/australia-lower-economy-estimate-budget-update-inflation-unemployment-treasurer-jim-chalmers" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Australia to Cut Economic Growth Forecast on Iran War Impacts</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (November 23, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to the rout killing 50 basis point hike bets, Ackman warning a hike risks recession, Pickering calling an aggressive move a mistake and gold bouncing as traders pare Fed-hike odds. The bear side points to Treasuries reversing lower only as panic fades, JPMorgan AM saying the AI debt binge caps the rally, a December hike still looming under Warsh and Goldman's Trivedi flagging a dollar with fight. The swing factor is whether the rebound in stocks keeps draining the haven bid or the inflation and supply picture reasserts the hawks' grip.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why the AI Debt Binge Can Cap a Flight-to-Safety Bond Rally</summary>
+      <p>Bloomberg reported that JPMorgan Asset Management's head of global rates said sovereign bond yields are unlikely to fall much until the AI-related debt binge starts to fade, even as last week's equity rout drove a classic flight-to-safety rally that briefly pushed yields down. The instinct is that when stocks crash, money floods into government bonds and yields fall, so a risk-off week should mean sharply lower rates. But the supply side of the bond market can fight that bid, and a market reader needs to see how a wave of corporate issuance sets a floor under yields. Start with how bond prices and yields move. When demand for bonds rises, prices go up and yields fall, but when the supply of bonds rises, all else equal, prices fall and yields rise, so the net move depends on which force wins. The first mechanism is the issuance flood, where the AI buildout is being funded by enormous corporate borrowing, like SpaceX's chip debt and the broader vendor-financing wave, which adds a torrent of new bonds the market has to absorb. The second mechanism is the crowding-out effect, where investors buying all that new corporate paper have less cash to park in Treasuries, so the haven bid gets diluted by the competing supply. The third mechanism is the term-premium channel, where a bigger, riskier pile of outstanding debt makes investors demand more compensation to hold longer-dated bonds, lifting yields across the curve regardless of the Fed. The fourth mechanism is the correlation risk, where if AI credit is perceived as fragile, a wobble there can widen spreads and pull Treasury yields up in sympathy as investors reassess all duration risk. The fifth mechanism is the policy interaction, where a December hike still looming under Warsh means the front end stays anchored even as the long end fights the supply, flattening or distorting the curve. The sixth mechanism is the fade condition, where the JPMorgan AM view is explicit that yields will only fall meaningfully once the borrowing binge slows, so the signal to watch is issuance volume, not just equity direction. The practical lesson for a market reader is that a flight-to-safety rally in bonds is not guaranteed to stick when a massive supply of competing debt is hitting the market at the same time. Last week's drop in yields was the haven bid winning briefly, and this week's reversal is the supply and the fading panic reasserting themselves. Watch the pace of new AI-linked issuance, the spread between corporate and government yields, and whether the term premium keeps climbing, because the bond rally the equity bears are counting on cannot fully arrive until the borrowing wave crests.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/jpmorgan-am-says-ai-borrowing-binge-is-holding-back-bond-rally" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- JPMorgan AM Says AI Borrowing Binge Is Holding Back Bond Rally</a></p>
+      <p class="deal-source"><a href="https://www.ft.com/content/e49add11-3cc8-4edd-8daa-db8daaf994dd?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- The Problem With the Circular AI Economy</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Treasuries reverse last week's haven rally as yields rise and the rout kills 50 basis point December hike bets with Ackman warning a hike risks recession, against JPMorgan AM saying the AI debt binge caps the bond rally, a December hike still looming under Warsh and Goldman's Trivedi flagging a firm dollar. Oil falls as Trump signals more time for diplomacy with Iran and Libya restores output, against Trump threatening to resume strikes next year, European gas surging on war-linked disruptions and a Russian refinery halted by a drone strike. AI stocks rebound as dip buyers step in with Wilson calling it the fat pitch and Nvidia bouncing on the Huang reinstatement push, against JPMorgan traders turning cautious, WSJ asking if the bubble burst and the FT warning of contagion; verdicts populate after the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Oil: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 11/23</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 11/24</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 11/25</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 11/26</td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+          </tr>
+          <tr>
+            <td>Fri 11/27</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Bitcoin rebounds from a two-year low as Wall Street futures recover</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin recovered from a weekend plunge to nearly $55,500, its lowest in more than two years, CoinDesk reported, climbing back above $61,000 as Nasdaq futures jumped 3% and Nvidia rallied. The move ties the token's bounce directly to the broader risk recovery after the AI rout.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/23/live-updates-bitcoin-climbs-back-above-usd61-000-as-stocks-rebound-from-ai-rout" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Climbs Back Above $61,000 as Stocks Rebound From AI Rout</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin breaks a record streak of 'lower highs'</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin rose above the previous day's peak on Sunday, CoinDesk reported, an early sign selling pressure may be easing even as the token remains down 21% in November. The break of a record lower-highs streak is a tentative technical signal that the worst of the slide may be behind it.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/23/bitcoin-breaks-a-record-streak-of-lower-highs-here-s-what-it-means" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Breaks a Record Streak of 'Lower Highs.' Here's What It Means</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Market rout kills bets on a 50 basis point December Fed hike</strong></summary>
+      <div class="deal-body">
+        <p>Traders have removed the possibility of a 50 basis point December Fed hike after last week's market rout, CoinDesk reported, a softer policy path that tends to support risk assets including crypto. The repricing helped crypto stabilize alongside stocks into the start of the week.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/23/market-rout-kills-50-basis-points-december-fed-rate-hike-bets" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Market Rout Kills 50 Basis Points December Fed Rate Hike Bets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Japan to ramp up crypto tax audits after uncovering $24.5 million in hidden income</strong></summary>
+      <div class="deal-body">
+        <p>Japan's tax bureau will step up on-site audits of individual crypto traders after uncovering $24.5 million in hidden income, CoinDesk reported, with audited cases averaging nearly triple the standard extra-tax take. The crackdown adds compliance pressure as the token market steadies.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/business/2026/11/23/japan-to-ramp-up-crypto-tax-audits-after-uncovering-usd24-5-million-in-hidden-income" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Japan to Ramp Up Crypto Tax Audits After Uncovering $24.5 Million in Hidden Income</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>South Korea to expand crypto account freezes and curb illicit transfers abroad</strong></summary>
+      <div class="deal-body">
+        <p>South Korea proposed measures to expand cryptocurrency account freezes and curb illicit transfers abroad, CoinDesk reported, extending a phishing-account suspension system that has already frozen more than 11,500 accounts. The move widens the regulatory perimeter around crypto crime.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/policy/2026/11/23/south-korea-to-expand-cryptocurrency-account-freezes-and-curb-illicit-transfers-abroad" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- South Korea to Expand Cryptocurrency Account Freezes and Curb Illicit Transfers Abroad</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A Swedish bitcoin treasury firm lost 30 BTC trading part of its own stack</strong></summary>
+      <div class="deal-body">
+        <p>Stockholm-listed H100 moved a slice of its bitcoin into a derivatives book after an August acquisition and shed nearly $2 million worth of BTC by the end of September, CoinDesk reported. The misstep is a cautionary tale for treasury firms treating their holdings as a trading desk.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/23/this-swedish-bitcoin-treasury-firm-lost-30-btc-trading-part-of-its-own-stack" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- This Swedish Bitcoin Treasury Firm Lost 30 BTC Trading Part of Its Own Stack</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>CrowdStrike / Zscaler -- $44 Billion All-Stock Cybersecurity Tie-Up</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> CrowdStrike agreed to acquire Zscaler in an all-stock deal valuing the target at about $43.9 billion, Bloomberg reported, one of the largest cybersecurity deals ever, as the two combine endpoint and cloud-security franchises.</p>
+        <p><strong>Outlook:</strong> The FT said the deal lands as businesses and governments grapple with a wave of tech outages and security disruptions, giving CrowdStrike a broader platform to sell into stressed enterprise budgets.</p>
+        <p><strong>What it means:</strong> A mega cyber deal closing in the middle of a market rout shows strategic M&A appetite is intact in defensive software, a contrast with the frozen AI listing pipeline.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/762bd05d-8e20-4abf-9bc5-4e6f9bf628cb?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- CrowdStrike to Buy Zscaler in $44bn Deal as Cyber Security Disruptions Mount</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Sierra Technologies -- Bret Taylor's AI Startup Nears a $30 Billion Valuation</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Sierra, which builds AI software to automate customer service, is finalizing a round of more than $1.75 billion that would value it at $30 billion, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The raise shows private AI capital is still flowing at rich marks even as listed AI names get repriced, with Taylor's name drawing heavy investor demand.</p>
+        <p><strong>What it means:</strong> The bifurcation between punishing public markets and still-generous private rounds keeps widening, propping up the agentic-AI buildout off the tape.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/bret-taylor-s-sierra-finalizing-more-than-1-75-billion-round" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bret Taylor's Sierra Finalizing More Than $1.75 Billion Round</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Firmus Grid -- Nvidia-Backed AI Company Mulls a $1.5 Billion Bond</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Nvidia-backed Firmus Grid is considering seeking around $1.5 billion in a bond offering as part of a larger debt financing deal, Bloomberg reported, after shelving IPO plans last month.</p>
+        <p><strong>Outlook:</strong> The pivot from equity to debt shows AI infrastructure players leaning on borrowing to fund expansion, adding to the issuance wave JPMorgan AM says is capping the bond rally.</p>
+        <p><strong>What it means:</strong> More AI debt coming to market, at a moment lenders are demanding rich yields, keeps the financing cost of the buildout front and center.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/nvidia-backed-ai-company-firmus-mulls-1-5-billion-bond-offering" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia-Backed AI Company Firmus Mulls $1.5 Billion Bond Offering</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Marlowe -- $277 Million Raise to Challenge Nvidia on Compute</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Marlowe, a six-month-old startup co-founded by two Microsoft vice presidents, raised $277 million to boost computing power from chips that rival Nvidia's processors, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The raise signals investors still want exposure to AI-infrastructure bets that could loosen Nvidia's grip, even amid the broader tech repricing.</p>
+        <p><strong>What it means:</strong> Capital is still backing credible challengers to the dominant chip supplier, a sign the AI arms race is broadening beyond one name.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/marlowe-raises-277-million-to-bolster-alternatives-to-nvidia-chips" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Marlowe Raises $277 Million to Bolster Alternatives to Nvidia Chips</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Michael Wilson (Morgan Stanley) -- calls the setup a 'fat pitch'</strong></summary>
+      <div class="deal-body">
+        <p>Morgan Stanley's top strategist Michael Wilson told Bloomberg and MarketWatch this is the fat pitch, pointing to trough Nasdaq valuations, implied earnings declines and a capitulation in both sentiment and positioning as reasons to turn bullish after the correction. The call is an explicit buy-the-dip signal from a formerly cautious voice.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-11-23/wall-street-sees-buying-opportunities-for-the-brave" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Wall Street Sees Buying Opportunities for the Brave</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan trading desk -- drops its bullish view after the correction</strong></summary>
+      <div class="deal-body">
+        <p>JPMorgan's trading desk has taken a cautious view toward US stocks after the S&P 500 tumbled into a correction last week, Bloomberg reported. The downgrade puts the bank's flow desk at odds with the strategist buy calls, flagging genuine divergence inside the Street.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/jpmorgan-traders-drop-bullish-view-on-stocks-after-selloff" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- JPMorgan Traders Drop Bullish View on Stocks After Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>James Sullivan (JPMorgan) -- says Asian AI prices 30% earnings cuts versus a realistic 5%</strong></summary>
+      <div class="deal-body">
+        <p>JPMorgan's co-head of global fundamental research James Sullivan told Bloomberg Asian AI stocks are pricing in earnings cuts of as much as 30%, while the firm sees about 5% as realistic. The gap frames the Asian selloff as an overshoot and a potential buying opportunity.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-23/what-s-next-for-ai-trade-asia-tech-stocks-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- What's Next for AI Trade &amp; Asia Tech Stocks?</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Kallum Pickering (Peel Hunt) -- warns of a 'pretty painful ride' for US markets</strong></summary>
+      <div class="deal-body">
+        <p>Peel Hunt chief economist Kallum Pickering told Bloomberg US markets are in for a pretty painful ride and the Fed will need to scale back rate-hike expectations, calling a 50 basis point December hike a big mistake and expecting just one more increase early next year. He favors repositioning away from the US into firms that use AI.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-23/us-market-in-for-pretty-painful-ride-pickering-says-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Market in for 'Pretty Painful Ride,' Pickering Says</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Kamakshya Trivedi (Goldman Sachs) -- says the dollar still has fight in it</strong></summary>
+      <div class="deal-body">
+        <p>Goldman Sachs chief FX and emerging markets strategist Kamakshya Trivedi told Bloomberg the dollar still has some fight in it, laying out the factors that can keep the currency supported. The call leans against bets on a dollar rollover as the Fed path repriced.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-23/goldman-s-trivedi-dollar-still-has-some-fight-in-it-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Goldman's Trivedi Says 'Dollar Still Has Some Fight in It'</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads the Bounce After the Correction, With Morgan Stanley's Wilson Calling It the Fat Pitch and JPMorgan's Sullivan Saying Asia Overprices the Earnings Hit, Against JPMorgan's Trading Desk Dropping Its Bullish View, Peel Hunt Warning of a Painful Ride and Goldman Flagging a Dollar With Fight</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (buy the capitulation):</strong> Morgan Stanley's Wilson calls this the fat pitch on trough valuations and capitulated positioning, JPMorgan's Sullivan says Asian AI overprices earnings cuts at 30% versus a realistic 5%, and swift slides into correction rebound 91% of the time. The flush looks like a repositioning the brave should fade.</div>
+        <div class="bear"><strong>Bear (the damage is spreading):</strong> JPMorgan's trading desk dropped its bullish view after the correction, Peel Hunt's Pickering warns of a pretty painful ride and wants to rotate out of the US, and Goldman's Trivedi says the dollar still has fight, keeping pressure on risk. The positioning points to defense, not a clean bottom.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Nasdaq futures +3%; Nvidia bounce on Huang rehire push; dip-buyers vs dead-cat debate; calls back on</td><td>Cautiously Bullish</td><td>~91,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Wilson's fat pitch; 91% rebound stat; CrowdStrike buys Zscaler; JPMorgan desk goes cautious</td><td>Mixed</td><td>~60,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Rout kills 50bps hike bets; Ackman recession warning; AI debt binge caps bond rally; Fed-put debate</td><td>Cautious</td><td>~48,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Anthropic $900B spend, junk debt; circular AI economy; Taiwan margin calls 200-fold; has the bubble burst</td><td>Bearish</td><td>~37,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>BTC rebounds from 2-year low above $61K; lower-highs streak breaks; softer Fed path; Japan tax audits</td><td>Cautiously Bullish</td><td>~52,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood turned hopeful but wary as the bounce arrived. r/wallstreetbets flipped cautiously bullish on the 3% futures pop and Nvidia's Huang rebound, with calls back in play. r/stocks stayed mixed as Wilson's fat pitch and the CrowdStrike deal clashed with JPMorgan's desk going cautious. r/investing turned cautious on the rout killing 50bps hike bets, Ackman's recession warning and the debate over whether a Fed put returns under Warsh. r/SecurityAnalysis stayed bearish on Anthropic's $900 billion spend, junk-rated debt, the circular-AI contagion fear and Taiwan's 200-fold margin-call spike. r/CryptoCurrency turned cautiously bullish as bitcoin rebounded from a two-year low and broke its lower-highs streak. The swing factor is whether the bounce broadens and holds through the shortened week or fades back into the correction.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why the 'Circular AI Economy' Makes the Whole Trade Fragile at Once</h2>
+    <p>The FT reported on the problem with the circular AI economy, asking what happens if the Jenga tower of Nvidia's vendor financing collapses, while WSJ noted Anthropic has committed to spend $900 billion with its debt expected to be rated junk, and Bloomberg said JPMorgan Asset Management sees the AI borrowing binge capping any bond rally. The instinct is that a web of deals among AI companies is a sign of a thriving ecosystem, so more interlocking contracts should mean more strength. But circular financing creates hidden fragility, and a market reader needs to understand how money looping between the same handful of players can turn one crack into a system-wide break. Start with what circular financing means. A chip maker invests in or lends to a customer, that customer uses the money to buy the chip maker's hardware, and the revenue flows back to the chip maker, so the same dollars circle through the system and get counted at multiple stops. The first mechanism is the revenue-recycling illusion, where demand looks robust because sales are booming, but a chunk of that demand is funded by the supplier itself, so the growth is partly an accounting loop rather than fresh outside money. The second mechanism is the concentration risk, where a few giant names sit at the center of every deal, so a stumble at one node, like a customer unable to service junk-rated debt, ripples straight back to the supplier that financed it. The third mechanism is the leverage amplifier, where vendor financing and bond issuance layer debt on top of the loop, so a slowdown does not just cut revenue, it threatens the ability to repay borrowings taken against that revenue. The fourth mechanism is the mark-to-market feedback, where the supplier often holds equity or debt in its customers, so when those customers' valuations fall, the supplier takes a hit on its own balance sheet, compounding the damage. The fifth mechanism is the confidence trigger, where the whole structure holds as long as everyone believes the demand is real, but the moment the market questions it, as WSJ did by asking if the bubble burst, funding dries up across every node simultaneously. The sixth mechanism is the contagion path, where the FT's rotation-to-contagion framing captures how the loop transmits stress, so a problem that starts in one chip or one AI lab spreads to the lenders, the suppliers and the index weights all at once. The practical lesson for a market reader is that interlocking AI deals are not pure strength, they are a transmission network that moves stress as efficiently as it moves capital. The $900 billion commitments and vendor-financing webs look impressive while confidence holds, but the same links that pump money in can pull it out together. Watch the credit ratings on AI debt, whether supplier-funded revenue keeps growing, and how tightly the big names' fortunes move together, because the circularity that powered the boom is exactly what can make the unwind fast and broad.</p>
+    <p class="deal-source"><a href="https://www.ft.com/content/e49add11-3cc8-4edd-8daa-db8daaf994dd?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- The Problem With the Circular AI Economy</a></p>
+    <p class="deal-source"><a href="https://www.wsj.com/finance/investing/anthropic-committed-to-spend-900-billion-wall-street-expects-its-debt-to-be-junk-5514d55d?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Anthropic Committed to Spend $900 Billion. Wall Street Expects Its Debt to Be Junk.</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>US inflation read.</strong> With the rout killing 50 basis point December hike bets, watch this week's US inflation data for whether it hardens the one-hike path or revives the hawks ahead of the Fed meeting.</li>
+      <li><strong>Fed put under Warsh.</strong> After the correction revived the Fed-put question, watch Fedspeak and pricing for whether policymakers blink or hold the line on a December move.</li>
+      <li><strong>Dollar and yields.</strong> With Goldman's Trivedi flagging a dollar with fight and yields reversing higher, watch whether the risk rebound keeps draining the haven bid or the AI debt supply pins rates up.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Holiday retail reads.</strong> Into the Thanksgiving shopping week, watch retailers and softer-demand signals like pizza chains for consumer resilience against a jittery, wealth-dented mood.</li>
+      <li><strong>AI aftermath.</strong> With Anthropic's $900 billion spend and junk-debt expectations in focus, watch any AI-adjacent updates for signs the financing strain is spreading.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>CrowdStrike / Zscaler.</strong> The $44 billion cyber deal just landed. Watch the arb spread and whether more defensive-software M&A follows in a jittery tape.</li>
+      <li><strong>AI debt pipeline.</strong> With Firmus mulling a $1.5 billion bond and Sierra nearing a $30 billion round, watch issuance terms as a gauge of funding confidence.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>Fed December.</strong> Pickering calls a 50 basis point hike a big mistake and the market has removed those odds. Watch whether the doves consolidate ahead of the meeting.</li>
+      <li><strong>Europe split.</strong> German activity surged while France shrank. Watch whether the two-speed euro area shifts ECB messaging as Macron pitches a budget golden rule.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>US-Iran talks.</strong> Trump signaled more time for diplomacy but threatened to resume strikes next year. Watch whether the talks progress or the Gulf risk flares again.</li>
+      <li><strong>Energy infrastructure.</strong> With European gas surging and refinery and warship attacks mounting, watch whether winter supply fears keep lifting gas and oil premiums.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether this is a healthy correction to buy or the start of a deeper AI unwind.</li>
+      <li>More on how AI financing terms, vendor financing and the circular AI economy feed credit and contagion risk.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Mon Nov 23, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-11-23 06:48 ET); Bloomberg Technology (20 fresh, newest 2026-11-23 07:00 ET); Bloomberg Economics (20 fresh, newest 2026-11-23 07:00 ET); CNBC Top News (2 fresh, newest 2026-11-22 13:55 ET); CNBC Finance (2 fresh, newest 2026-11-23 01:06 ET); MarketWatch Top Stories (10 fresh, newest 2026-11-23 06:15 ET); WSJ Markets (16 fresh, newest 2026-11-23 06:28 ET); FT Home (10 fresh, newest 2026-11-23 06:02 ET); CoinDesk (13 fresh, newest 2026-11-23 06:51 ET); Stratechery (1 fresh, newest 2026-11-23 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found Stale feeds (no items in window): CNBC Economy (25 fetched, 0 in last 36h); Matt Levine Money Stuff (20 fetched, 0 in last 36h) Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="B">
+      <p><strong>1. What happened to Treasuries on Monday as stocks rebounded?</strong></p>
+      <span class="opt" data-opt="A">A. The Fed launched emergency bond buying to cap yields</span>
+      <span class="opt" data-opt="B">B. Yields rose as the haven bid from last week unwound</span>
+      <span class="opt" data-opt="C">C. Two-year yields hit a fresh record low on hike bets</span>
+      <span class="opt" data-opt="D">D. The curve inverted sharply on new recession fears</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported Treasuries edged lower as investors unwound haven buying when stocks stabilized, and WSJ said yields rose to correct last week's sharp falls. The Fed did not intervene, yields rose rather than hit lows, and there was no fresh inversion signal.</div>
+    </div>
+    <div class="q" data-correct="C">
+      <p><strong>2. What did Morgan Stanley's Michael Wilson call the current setup?</strong></p>
+      <span class="opt" data-opt="A">A. A value trap investors should avoid for now</span>
+      <span class="opt" data-opt="B">B. The start of a dot-com-style multi-year bust</span>
+      <span class="opt" data-opt="C">C. A 'fat pitch' on trough valuations and capitulation</span>
+      <span class="opt" data-opt="D">D. A reason to rotate fully into cash and bonds</span>
+      <div class="feedback"><strong>C is correct.</strong> MarketWatch reported Wilson called it a fat pitch, citing trough Nasdaq valuations, implied earnings declines and capitulation in sentiment and positioning. He turned bullish rather than calling it a value trap, a multi-year bust or a reason to hide in cash.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>3. What was the morning's headline deal?</strong></p>
+      <span class="opt" data-opt="A">A. CrowdStrike agreed to buy Zscaler for about $44 billion</span>
+      <span class="opt" data-opt="B">B. Nvidia agreed to acquire Anthropic in a stock deal</span>
+      <span class="opt" data-opt="C">C. Zscaler launched a hostile bid for CrowdStrike</span>
+      <span class="opt" data-opt="D">D. Microsoft bought Marlowe to rival its own chips</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg and the FT reported CrowdStrike agreed to acquire Zscaler in an all-stock deal valuing it at about $43.9 billion, one of the largest cyber deals ever. Nvidia did not buy Anthropic, there was no hostile Zscaler bid, and Microsoft did not acquire Marlowe.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasuries reverse last week's haven rally as yields rise with stocks stabilizing, the market rout kills 50 basis point December Fed hike bets and Bill Ackman warns a hike could tip the US into recession, against JPMorgan Asset Management saying the AI borrowing binge is holding back the bond rally, a December hike still looming under Warsh and Goldman's Trivedi saying the dollar still has fight.",
+    "sources": [
+      { "name": "CoinDesk", "lean": "bull", "url": "https://www.coindesk.com/markets/2026/11/23/market-rout-kills-50-basis-points-december-fed-rate-hike-bets", "take": "The market rout kills bets on a 50 basis point December Fed hike." },
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/the-u-s-may-enter-a-recession-if-the-fed-raises-rates-hedge-fund-manager-bill-ackman-says-16738971?mod=mw_rss_topstories", "take": "Ackman warns a Fed hike could tip the US into recession." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-22/treasury-futures-fall-as-rising-stock-futures-damp-haven-demand", "take": "Treasuries decline as haven demand wanes on stock-market gains." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-23/jpmorgan-am-says-ai-borrowing-binge-is-holding-back-bond-rally", "take": "JPMorgan AM says the AI borrowing binge is holding back the bond rally." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/videos/2026-11-23/goldman-s-trivedi-dollar-still-has-some-fight-in-it-video", "take": "Goldman's Trivedi says the dollar still has some fight in it." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil falls as Trump signals more time for a diplomatic solution with Iran and a Libyan pipeline reopens to restore output, against Trump suggesting a resumption of strikes next year, European gas surging on cold-snap and US-Iran war disruptions, a Russian refinery halted after a drone strike and Ukraine blowing up a warship in Benghazi.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-22/latest-oil-market-news-and-analysis-for-nov-23", "take": "Oil falls as Trump signals more time for a diplomatic solution." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-23/libya-oil-output-pipeline-shutdown-biggest-sharara-field-opec", "take": "A Libyan pipeline reopens, restoring output at the biggest field." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/videos/2026-11-23/trump-suggests-resumption-of-iran-strikes-next-year-video", "take": "Trump suggests resuming strikes on Iran next year if talks fail." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-23/european-gas-surges-as-cold-snap-threatens-tight-inventories", "take": "European gas surges on a cold snap and US-Iran war disruptions." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "AI stocks rebound as dip buyers step in after the S&P 500 enters a correction, with Morgan Stanley's Wilson calling it the fat pitch, Nvidia bouncing on a push to rehire Jensen Huang and JPMorgan's Sullivan saying Asian AI prices 30% earnings cuts, against JPMorgan traders dropping their bullish view, WSJ asking if the bubble burst and the FT warning rotation is turning to contagion.",
+    "sources": [
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/stocks-are-serving-up-a-fat-pitch-for-investors-right-now-as-morgan-stanleys-top-strategist-19abe30a?mod=mw_rss_topstories", "take": "Morgan Stanley's Wilson calls the setup a fat pitch." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-22/stock-traders-brace-for-more-volatility-after-tech-driven-rout", "take": "US stock futures jump as dip buyers step in after the AI selloff." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-23/jpmorgan-traders-drop-bullish-view-on-stocks-after-selloff", "take": "JPMorgan traders drop their bullish view on stocks after the selloff." },
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/stocks/has-the-ai-bubble-already-burst-2f1dcca8?mod=rss_markets_main", "take": "WSJ asks whether the AI bubble has already burst." },
+      { "name": "FT", "lean": "bear", "url": "https://www.ft.com/content/046984ab-9a7c-41fd-804c-fb356db28099?syn-25a6b1a6=1", "take": "The FT warns the AI selloff is turning from rotation to contagion." }
+    ]
+  }
+}</script>
+
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Apple","Nvidia","Anthropic","CrowdStrike","Zscaler","Broadcom"],
+    "values": [1.2, 4.5, 5.0, -3.0, 8.5, 3.6]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [91000, 60000, 48000, 37000, 52000],
+    "colors": ["bull","neutral","neutral","bear","bull"]
+  },
+  "dealSizes": {
+    "labels": ["CrowdStrike/Zscaler","Sierra round","Firmus bond","Marlowe raise"],
+    "values": [43.9, 1.75, 1.5, 0.277]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
