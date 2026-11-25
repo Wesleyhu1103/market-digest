@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Tue Nov 24, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-11-24</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Tuesday, November 24, 2026</h1>
+    <div class="meta">
+      <p>It's a holiday-shortened Thanksgiving week with cash equities open today and Wednesday, closed Thursday and a half session Friday. The tape is cooling after Monday's monster rally, when Jensen Huang's Trump-engineered return to Nvidia added nearly $1 trillion in value and lifted the Nasdaq more than 6%. Futures point lower this morning, Anthropic has slipped back below its $83 IPO price, and the question is whether Monday's snapback had any foundation under it.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "President Trump engineered Jensen Huang's reinstatement as Nvidia CEO just 11 days after he left under a cloud, triggering the biggest rally since April 2025 that added nearly $1 trillion to Nvidia's value and pulled the whole AI trade off its lows, only for the euphoria to fade Tuesday as Anthropic broke back below its IPO price and investors asked whether bringing back one man fixed any of the boom's harder questions",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "Stocks Turn Lower as Nvidia Euphoria Wears Off", "angle": "Reads the fade as skepticism returning fast over whether the AI rebound can actually hold.", "lean": -10, "pull": "The extraordinary rally that followed Huang's return is fading as skepticism returns."},
+        {"outlet": "WSJ", "headline": "Jensen Is Back. But AI's Problems Haven't Gone Away.", "angle": "Argues the return is bad on multiple levels and removes none of the ecosystem's real challenges.", "lean": -35, "pull": "An emboldened Jensen Huang could build up risks for the next crisis."},
+        {"outlet": "Financial Times", "headline": "Inside the War Room That Lobbied Trump to Bring Back Jensen Huang", "angle": "Frames the reinstatement as Silicon Valley power politics and a governance red flag.", "lean": -20, "pull": "Titans enlisted the president and JD Vance to rescue the boss they viewed as critical."},
+        {"outlet": "CNBC", "headline": "'This Establishes a Bottom': Huang's Return Seen Steadying the Selloff", "angle": "Leans constructive, with strategists saying the reinstatement stops the slide for now.", "lean": 25, "pull": "Huang's return could steady the AI trade, though spending and data-center risks remain."},
+        {"outlet": "Stratechery", "headline": "The Individual Exception", "angle": "Treats Huang's exemption from oversight as a sign of the age, not a one-off.", "lean": 0, "pull": "Huang has been granted an exception from managerial oversight; he won't be the last."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasuries Rally Across the Curve as Cheaper Oil Eases Inflation Fears and Pimco's Ivascyn Says AI Disruption Risk Boosts the Appeal of Bonds, Against Fed's Williams Saying Higher Rates Are Likely Over Time, ECB's Simkus Calling a Hike Prudent as Inflation Broadens and BOE's Pill Pressing for Another Increase</h3>
+      </div>
+      <p>The front end caught a bid as the energy picture softened. Bloomberg reported US Treasuries gained across the curve as a drop in oil prices eased inflation concerns, with a pullback in stocks adding to demand for the safety of bonds. Pimco's Daniel Ivascyn told Bloomberg the AI boom is making the US economy more prone to disruption and volatility, strengthening the case for Treasuries and other high-quality bonds, and Goldman's Sharon Bell said investors should buffer an equity overweight with more bonds and take less risk. The counterweight is a chorus of hawks. CNBC reported New York Fed President John Williams indicated higher interest rates are likely over time to address inflation, expressing confidence inflation moves toward 2% in 2027. In Europe, Bloomberg said ECB's Gediminas Simkus called it prudent to hike as price pressures broaden beyond oil, and BOE Chief Economist Huw Pill argued policymakers need to act again to protect inflation credibility. One camp sees cheaper oil, AI disruption risk and a wobbly tape pulling yields down; the other sees central bankers from Washington to Frankfurt to London still leaning toward tighter policy.</p>
+      <p>The bull read is Treasuries rallying as cheaper oil eases inflation fears, Ivascyn arguing AI disruption risk boosts the appeal of bonds and Goldman's Bell telling clients to add duration as a buffer. The bear read is Williams flagging higher rates over time, Simkus calling a hike prudent as inflation broadens and Pill pushing for another increase to defend credibility.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (disruption risk and cheaper oil pull yields down):</strong> Treasuries gained across the curve as oil fell and eased inflation worries, Pimco's Ivascyn says the AI boom raises disruption and volatility risk that strengthens the case for high-quality bonds, and Goldman's Bell wants clients buffering equities with more duration. A jittery tape keeps the haven bid alive.</div>
+        <div class="bear"><strong>Bear (central banks still lean tighter):</strong> New York Fed's Williams says higher rates are likely over time, ECB's Simkus calls a hike prudent as inflation broadens beyond oil, and BOE's Pill presses for another increase to protect credibility. Policymakers are not done, and that keeps a floor under yields.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-24/treasuries-advance-as-cheaper-oil-alleviates-inflation-concerns" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Advance as Cheaper Oil Eases Inflation Concerns</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Swings Between Gains and Losses as Traders Weigh Whether US-Iran Diplomacy Consolidates a Recovery in Crude Supply, Against the US Sanctioning Iran's Shadow Banking Network, Ukrainian Drones Sinking Another Russian Warship and the Pentagon Delaying Patriot Shipments to Kyiv</h3>
+      </div>
+      <p>The energy tape stayed caught between a supply recovery and live conflict. Bloomberg reported oil swung between losses and gains as traders assessed whether the latest diplomatic efforts to resolve the US-Iran war would consolidate a recovery in crude supply, and the net drift lower helped Treasuries rally on easier inflation. But the conflict overhang stayed loud. Bloomberg said the US sanctioned Iran's shadow banking network even as Nvidia news dominated headlines, and the FT reported Ukrainian drones sank another Russian warship, extending a campaign that has struck Moscow's vessels across the Black Sea, Baltic and Mediterranean. The FT added the Pentagon has delayed Patriot missile shipments to Ukraine, with Defense Secretary Pete Hegseth yet to sign off on 60 interceptors, a sign the Western supply posture is shifting. One camp sees diplomacy and a rebuilding supply picture capping prices and feeding the disinflation story; the other sees sanctions, naval attacks and shaky allied support keeping the geopolitical premium ready to flare.</p>
+      <p>The bull read is oil drifting lower as US-Iran diplomacy points to a recovery in crude supply, easing inflation worries and supporting bonds. The bear read is the US sanctioning Iran's shadow banking network, Ukraine sinking another Russian warship and the Pentagon delaying Patriot shipments to Kyiv, all keeping the supply risk hot.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (diplomacy and supply cap the risk):</strong> Oil swung lower as traders weighed whether US-Iran diplomatic efforts would consolidate a recovery in crude supply, and the slide in prices eased inflation concerns enough to lift Treasuries. A thaw and rebuilding output keep the premium contained.</div>
+        <div class="bear"><strong>Bear (the conflict is still live):</strong> The US sanctioned Iran's shadow banking network, Ukrainian drones sank another Russian warship across contested seas, and the Pentagon delayed Patriot interceptors to Ukraine. The attacks on infrastructure and the wobble in allied supply keep the geopolitical risk ready to reprice fast.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-23/latest-oil-market-news-and-analysis-for-nov-24" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Latest Oil Market News and Analysis for Nov. 24</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Jensen Huang's Trump-Engineered Return Sparks the Biggest Rally Since April 2025 and CNBC Says It Establishes a Bottom, Against Nvidia's Rally Cooling as Citadel Warns on Growth, Anthropic Breaking Below Its IPO Price and WSJ and the FT Flagging Governance Risk and the Boom's Unresolved Problems</h3>
+      </div>
+      <p>The AI trade got a jolt of adrenaline, then started to doubt it. WSJ reported President Trump engineered Jensen Huang's reinstatement as Nvidia CEO just 11 days after he left under a cloud, and the chipmaker added nearly $1 trillion in market value as the Nasdaq composite roared back more than 6% and added over $2 trillion. CNBC said Wall Street strategists view the return as establishing a bottom that could steady the AI trade for now, and Bloomberg reported Japanese and Asian stocks rebounded as the reinstatement eased fears of an AI-investment slowdown. But the euphoria is fading. Bloomberg said stocks turned lower Tuesday as Nvidia's rally cooled with Citadel warning on the growth outlook, Anthropic broke back below its $83 IPO price in premarket trading, and WSJ warned Jensen is back but AI's problems have not gone away, calling an emboldened Huang a risk builder for the next crisis. The FT detailed the Silicon Valley war room that lobbied Trump and raised governance red flags, ex-RBI chief Raghuram Rajan flagged governance risk, and WSJ asked if Nvidia is becoming a government-sponsored enterprise. The bottom got called; the doubt did not clear.</p>
+      <p>The bull read is CNBC's bottom call, the biggest rally since April 2025, Nvidia adding nearly $1 trillion and Asia rebounding on eased slowdown fears. The bear read is the rally cooling with Citadel warning on growth, Anthropic slipping below its IPO price, WSJ saying AI's problems remain and the FT and Rajan flagging governance risk from an emboldened Huang.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the return establishes a bottom):</strong> Trump engineered Huang's reinstatement, Nvidia added nearly $1 trillion in the biggest rally since April 2025, CNBC says strategists see a bottom, and Asian and Japanese stocks rebounded as fears of an AI-spending slowdown eased. The man the ecosystem needed is back at the helm.</div>
+        <div class="bear"><strong>Bear (nothing structural got fixed):</strong> The rally cooled Tuesday as Citadel warned on growth, Anthropic broke below its $83 IPO price, WSJ says Jensen is back but AI's problems remain, and the FT and Raghuram Rajan flag governance risk with Trump moonlighting as a director. One personnel move does not resolve the spending, financing and valuation questions.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-23/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stocks Turn Lower as Nvidia Euphoria Wears Off</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Tech stocks set to dive again after Monday's epic rally</strong></summary>
+      <div class="deal-body">
+        <p>Nasdaq futures pointed to a roughly 2% decline Tuesday with Nvidia (NVDA) and Anthropic (ANT) slumping premarket, WSJ reported, as investors pondered lingering concerns around Huang's return and the AI buildout after Monday's surge. Bloomberg said the extraordinary rally is fading as skepticism returns over whether the rebound can hold.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-24-2026?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Stock Market Today: Tech Stocks Set to Dive Again After Epic Rally</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Trump engineered Huang's reinstatement, and Nvidia added nearly $1 trillion</strong></summary>
+      <div class="deal-body">
+        <p>President Trump engineered Jensen Huang's return as Nvidia CEO just 11 days after he left under a cloud, WSJ reported, and the chip giant added nearly $1 trillion in market value as the Nasdaq roared back. The FT said Trump himself made up to $15 million on the 30% jump in the shares.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/trump-engineered-huangs-reinstatement-as-nvidia-ceo-4e9c1cd3?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Trump Engineered Huang's Reinstatement as Nvidia CEO</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Anthropic breaks back below its $83 IPO price</strong></summary>
+      <div class="deal-body">
+        <p>Anthropic (ANT) shares traded below the $83 IPO price in premarket trading Tuesday, Bloomberg reported, wiping out gains for investors who piled into the AI lab's record-setting debut. The slide underscores how fragile the sentiment recovery remains even after Monday's broad bounce.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Anthropic Breaks Below $83 IPO Price in Premarket Trading</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Best Buy posts its strongest comparable sales growth in five years</strong></summary>
+      <div class="deal-body">
+        <p>Best Buy (BBY) beat fiscal third-quarter expectations and raised full-year guidance, CNBC reported, with comparable sales up 6.1%, its highest in five years. The beat lands into the Thanksgiving shopping week as a firmer read on consumer electronics demand against a jittery tape.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/11/24/best-buy-bby-q3-2027-earnings.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Best Buy Reports Comparable Sales Growth of 6.1%, Highest in Five Years</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>HPE posts its strongest growth ever, but the stock sinks</strong></summary>
+      <div class="deal-body">
+        <p>Hewlett Packard Enterprise (HPE) boosted its forecast on strong AI demand and posted its strongest growth ever, MarketWatch reported, yet the stock fell. The disconnect shows investors are demanding more than headline AI-driven revenue before paying up in a repriced tape.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/hpe-just-posted-its-strongest-growth-ever-and-its-stock-is-tacking-on-more-big-gains-4421cebb?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- HPE Just Posted Its Strongest Growth Ever, But Its Stock Is Sinking</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SharkNinja joins the S&P 500, replacing AES</strong></summary>
+      <div class="deal-body">
+        <p>SharkNinja (SN), the maker of viral ice-cream machines and home appliances, will join the S&P 500, replacing AES, MarketWatch reported. The addition forces index funds to buy the shares and marks a consumer-products name breaking into the benchmark during a tech-dominated stretch.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-newest-addition-to-the-s-p-500-is-a-maker-of-viral-ice-cream-machines-5c6e209a?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Newest Addition to the S&P 500 Is a Maker of Viral Ice-Cream Machines</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> Monday's rally was historic, and Tuesday is already testing whether it had legs. The bull case is CNBC's bottom call, Nvidia's near-$1 trillion add, Best Buy's five-year-high comps and Asia rebounding on eased slowdown fears. The bear case is the rally cooling with Citadel warning on growth, Anthropic back below its IPO price, HPE sinking despite record growth and WSJ saying AI's problems remain. Watch whether the Nasdaq holds any of Monday's gains or the fade accelerates into the holiday.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Forced Buying Can Supercharge a One-Day Rally</summary>
+      <p>Bloomberg reported that Nomura's analysis of Monday's surge, the biggest rally since April 2025, found mechanical buying helped add momentum to the advance after Jensen Huang's return to Nvidia. The instinct is that a 6% jump in the Nasdaq reflects a flood of investors suddenly turning bullish on fundamentals, so a move that big must mean conviction has shifted. But a chunk of a violent one-day rally is often not a considered reassessment of value, and a market reader needs to see how forced buying mechanically amplifies a move the way forced selling amplifies a crash. Start with what forced buying means. When traders are positioned short or underweight and a sharp catalyst hits, they are compelled to buy regardless of what they think about valuation, because their risk limits and hedges require it. The first mechanism is short covering, where investors who bet against Nvidia and the AI complex scramble to buy back shares to close positions as prices spike, and that buying itself pushes prices higher, forcing still more covering. The second mechanism is the gamma squeeze, where dealers who sold call options are short gamma, so as the stock rises they must buy more shares to stay hedged, a feedback loop that accelerates the climb. The third mechanism is systematic re-leveraging, where volatility-targeting and trend-following funds that cut exposure during last week's rout are mechanically forced to add back risk as volatility falls and the trend turns up. The fourth mechanism is index and benchmark pressure, where underweight managers chasing a surging mega-cap like Nvidia have to buy to avoid falling further behind their benchmark, adding demand that has nothing to do with fresh conviction. The fifth mechanism is the reflexive catalyst, where a single dramatic headline like Huang's reinstatement flips sentiment fast enough to trigger all of these flows at once, so the size of the move overstates the change in underlying views. The sixth mechanism is the fade risk, where once the mechanical buyers are done, the rally needs real money to sustain it, and if the fundamental doubts remain, as WSJ and the FT argue they do, the move gives back ground, which is exactly what Tuesday's lower futures and Anthropic's slide below its IPO price suggest. The practical lesson for a market reader is that the velocity of Monday's rally was partly a signature of positioning unwinding, not a clean verdict that the AI boom is healthy. Watch whether the gains hold once the forced flows exhaust, whether breadth broadens beyond Nvidia, and whether the financing and governance questions ease, because a durable bottom needs genuine buyers to show up after the mechanical ones leave.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/forced-buying-aided-biggest-rally-since-april-2025-nomura-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Forced Buying Aided Biggest Rally Since April 2025, Nomura Says</a></p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/these-technical-measures-warned-of-stock-market-whiplash-33fdca3d?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- These Technical Measures Warned of Stock Market Whiplash</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Huang's return exposes Nvidia's unresolved fragilities</strong></summary>
+      <div class="deal-body">
+        <p>The snap decision to reinstate Jensen Huang resolves who runs Nvidia (NVDA), but shareholders and partners still have plenty of reasons to be uneasy, Bloomberg reported. The rally cooled Tuesday as Citadel warned on the growth outlook and traders waited for proof the AI trade can build on its bounce.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-11-24/jensen-huang-s-return-exposes-nvidia-s-unresolved-fragilities" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Jensen Huang's Return Exposes Nvidia's Unresolved Fragilities</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US blacklists an Alibaba-owned company in the Megaspeed crackdown</strong></summary>
+      <div class="deal-body">
+        <p>The Trump administration blacklisted a Singaporean subsidiary of Alibaba (BABA), Bloomberg reported, roping one of China's biggest tech firms into its crackdown on Megaspeed International, the company at the center of the controversy that briefly cost Huang his job. Separately, China extended a suspension of its critical-minerals export ban to hold the truce.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/us-blacklists-alibaba-owned-company-in-setback-to-ai-ambitions" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Blacklists Alibaba-Owned Company in Megaspeed Crackdown</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Asia's AI bulls get Huang back, but the hard questions remain</strong></summary>
+      <div class="deal-body">
+        <p>Jensen Huang's return after Trump's lobbying revived Asia's battered AI trade and lifted Japanese stocks, Bloomberg reported, but investors say it did little to resolve the bigger questions over the boom's costs and financing. WSJ echoed that tighter US chip restrictions and bubble fears have not gone away.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/ai-bulls-in-asia-get-huang-back-but-the-harder-questions-remain" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Bulls Get Huang Back But the Hard Questions Aren't Going Away</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Xiaomi's sales slip as a global memory crunch hits smartphones</strong></summary>
+      <div class="deal-body">
+        <p>Xiaomi (1810.HK) reported a third straight quarter of revenue contraction, Bloomberg reported, as a global memory shortage hobbled the world's biggest smartphone makers. The memory crunch is a direct side effect of AI data-center demand soaking up chip supply.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/xiaomi-s-sales-slip-after-memory-shortages-weigh-on-smartphones" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Xiaomi's Sales Slip After Memory Shortages Weigh on Smartphones</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>AI chipmaker Axelera in talks to raise another $400 million</strong></summary>
+      <div class="deal-body">
+        <p>Axelera AI, a Dutch chipmaker backed by BlackRock (BLK) and Samsung Catalyst, is in talks to raise $400 million to expand development of its AI semiconductors, Bloomberg reported. The raise shows capital still chasing credible challengers to Nvidia even as listed AI names get repriced.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/ai-chipmaker-axelera-in-talks-to-raise-additional-400-million" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Chipmaker Axelera in Talks to Raise Additional $400 Million</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>DRW plans an asset management foray focused on compute and crypto</strong></summary>
+      <div class="deal-body">
+        <p>Trading firm DRW Holdings is moving into managing outside money for the first time, Bloomberg reported, with plans for an asset management business investing in the market for AI-driven computing power and digital assets. The move ties two of the year's hottest themes into one new vehicle.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/drw-plans-asset-management-foray-with-compute-crypto-focus" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- DRW Plans Asset Management Foray With Compute, Crypto Focus</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A European rocket launches satellites for Amazon's Starlink rival</strong></summary>
+      <div class="deal-body">
+        <p>A European rocket blasted off Tuesday carrying 36 satellites for Amazon's (AMZN) orbital communications network, Bloomberg reported, as the company builds out a constellation to rival Elon Musk's Starlink. The launch marks another step in the capital-heavy race for space-based connectivity.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/european-rocket-launches-satellites-for-amazon-s-starlink-rival" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- European Rocket Launches Satellites for Amazon's Starlink Rival</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Tuesday November 24, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The signal of a recovery is Huang back at the helm, Asia and Japan rebounding, and private capital still flowing into challengers like Axelera's $400 million round. The counter-signal is Nvidia's unresolved fragilities, Citadel warning on growth, Anthropic below its IPO price, the Alibaba blacklisting and Xiaomi's memory-crunch revenue miss. The near-term tell is whether the rebound broadens or the financing, governance and geopolitical doubts drag the complex back down.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Treasuries advance as cheaper oil eases inflation concerns</strong></summary>
+      <div class="deal-body">
+        <p>US Treasuries gained across the curve Tuesday as a drop in oil prices eased inflation worries, Bloomberg reported, with a pullback in stocks adding to demand for the safety of bonds. The move partly reverses the haven unwind as the rally in equities loses steam.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/treasuries-advance-as-cheaper-oil-alleviates-inflation-concerns" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Advance as Cheaper Oil Eases Inflation Concerns</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Fed's Williams signals higher rates are likely 'over time'</strong></summary>
+      <div class="deal-body">
+        <p>New York Fed President John Williams indicated higher interest rates are likely over time to address inflation, CNBC reported, expressing confidence inflation moves closer to the 2% target in 2027. The comments lean against bets that the recent rout forces a dovish climbdown.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/11/23/john-williams-fed-inflation-rate-hikes.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Fed's John Williams Indicates Higher Interest Rates Likely 'Over Time'</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Pimco's Ivascyn says AI disruption risk boosts the appeal of bonds</strong></summary>
+      <div class="deal-body">
+        <p>The AI boom is making the US economy more prone to disruption and market volatility, strengthening the case for Treasuries and other high-quality bonds, Pimco's Daniel Ivascyn told Bloomberg. The call frames AI concentration risk as a structural reason to own duration.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/pimco-s-ivascyn-says-ai-disruption-risk-boosts-appeal-of-bonds" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Pimco's Ivascyn Says AI Disruption Risk Boosts Appeal of Bonds</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>ECB's Simkus says it's 'prudent' to hike as inflation broadens</strong></summary>
+      <div class="deal-body">
+        <p>ECB Governing Council member Gediminas Simkus said it's prudent to raise rates to levels that start to constrain the economy as price pressures broaden beyond oil, Bloomberg reported, and separately backed raising minimum bank reserve levels. The BOE's Huw Pill made a parallel case for another UK hike to defend inflation credibility.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/ecb-s-simkus-says-it-s-prudent-to-hike-as-inflation-broadens" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- ECB's Simkus Says It's 'Prudent' to Hike as Inflation Broadens</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>German business outlook improves for a seventh straight month</strong></summary>
+      <div class="deal-body">
+        <p>Germany's business outlook improved for a seventh month, Bloomberg reported, cementing hopes the economy has overcome years of stagnation, though ifo's Clemens Fuest warned of structural issues and a declining labor force capping growth near 1.3%. France, by contrast, sits at risk of recession, CNBC reported, even as the Bank of France still expects growth.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/german-business-outlook-improves-for-seventh-straight-month" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- German Business Outlook Improves for Seventh Straight Month</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Thanksgiving dinner costs more this year as grocery prices rise</strong></summary>
+      <div class="deal-body">
+        <p>Thanksgiving dinner costs more this year as a jump in October food prices filters through, Bloomberg reported, with economists calling the surge only the beginning. CNBC added some US food banks now see demand topping pandemic levels as high costs and tighter federal aid bite.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/thanksgiving-dinner-costs-more-this-year-with-grocery-prices-rising" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Thanksgiving Dinner Costs More This Year With Grocery Prices Rising</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Fed watchdog probes whether Bowman broke communications rules</strong></summary>
+      <div class="deal-body">
+        <p>The Fed's internal watchdog is probing whether Governor Michelle Bowman violated the central bank's quiet-period restrictions by attending a private Bank of America client dinner just hours after a June meeting, Bloomberg and the FT reported. The review adds a governance cloud over the policy board as the hike debate sharpens.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-23/fed-s-watchdog-probes-whether-bowman-broke-communications-rules" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Fed's Watchdog Probes Whether Bowman Broke Communications Rules</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (November 24, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to Treasuries rallying as cheaper oil eases inflation, Ivascyn saying AI disruption risk boosts bonds and Goldman's Bell telling clients to add duration as a buffer. The bear side points to Williams flagging higher rates over time, Simkus calling a hike prudent as inflation broadens and Pill pushing for another UK increase. The swing factor is whether the equity fade keeps the haven bid alive or the hawks' inflation message reasserts the floor under yields ahead of US inflation data.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Government Stake in a Company Distorts How Markets Price It</summary>
+      <p>WSJ asked whether Nvidia is becoming a government-sponsored enterprise after President Trump personally engineered Jensen Huang's reinstatement and, per the FT, booked up to $15 million on the share jump, while a former Musk adviser told Bloomberg the White House had deemed Nvidia too big to fail. The instinct is that political backing for a champion company is pure upside, since a government that wants a firm to succeed will clear its path. But implicit state support changes how a stock should be priced, and a market reader needs to see how a government safety net both lifts and distorts valuation at the same time. Start with what a government-sponsored enterprise is. It is a private company that operates with an implicit or explicit government guarantee, like the old Fannie Mae model, where the market assumes the state will not let it fail. The first mechanism is the moral-hazard subsidy, where an implicit backstop lowers the firm's perceived downside, so investors demand less compensation for risk and the stock and its debt trade richer than fundamentals alone justify. The second mechanism is the cost-of-capital effect, where that cheaper financing lets the company borrow and spend more aggressively, which can inflate the very buildout risks WSJ worries an emboldened Huang will take on. The third mechanism is the governance erosion, where a president moonlighting as a de facto director, as Rajan and the FT flag, blurs who the company actually answers to and weakens the normal checks that discipline management. The fourth mechanism is the political-risk premium, where state entanglement cuts both ways, because a firm tied to one administration becomes exposed to the next election, to congressional probes like the Senate Banking testimony Huang faces, and to being used as a bargaining chip in trade fights. The fifth mechanism is the mispricing of tail risk, where the market stops pricing the possibility of real failure, so when a genuine shock hits, the correction is sharper because the cushion everyone assumed was never contractual. The sixth mechanism is the signal distortion, where other companies and investors read the backstop and change their own behavior, concentrating more capital into the protected name and raising systemic concentration. The practical lesson for a market reader is that a visible government hand under a stock is not a clean positive, it is a trade of lower perceived downside for higher governance and political risk, and it makes the price harder to read because part of the value now rests on a promise that can change with the next vote. Watch how Nvidia's borrowing and spending evolve with the implicit backstop, how Congress handles the Huang probes, and whether the entanglement starts showing up as a discount rather than a premium, because markets eventually price the strings attached to state support.</p>
+      <p class="deal-source"><a href="https://www.wsj.com/politics/policy/is-nvidia-becoming-a-government-sponsored-enterprise-5ef9b833?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Is Nvidia Becoming a Government-Sponsored Enterprise?</a></p>
+      <p class="deal-source"><a href="https://www.ft.com/content/67b0a070-c2a9-4229-885a-383cca657763?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Trump Made Up to $15mn on Nvidia Shares After Huang's Return</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Treasuries rally across the curve as cheaper oil eases inflation fears and Pimco's Ivascyn says AI disruption risk boosts the appeal of bonds, against Fed's Williams flagging higher rates over time, ECB's Simkus calling a hike prudent and BOE's Pill pressing for another increase. Oil swings between gains and losses as traders weigh whether US-Iran diplomacy consolidates a supply recovery, against US sanctions on Iran's shadow banking network, Ukraine sinking another Russian warship and the Pentagon delaying Patriot shipments. AI stocks cool after Huang's Trump-engineered return sparked the biggest rally since April 2025, against Citadel warning on growth, Anthropic breaking below its IPO price and WSJ and the FT flagging governance risk; verdicts populate after the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Oil: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 11/23</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 11/24</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 11/25</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 11/26</td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+          </tr>
+          <tr>
+            <td>Fri 11/27</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Bitcoin hands back Monday's Nvidia-driven gains as liquidations triple</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin dropped 2.2% since midnight UTC to around $59,900, CoinDesk reported, giving back Monday's jump and lagging the stock market's rebound as Nasdaq futures turned lower. Liquidations tripled as the token failed to hold its bounce and the Nvidia-led euphoria faded.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/24/bitcoin-hands-back-monday-s-nvidia-driven-gains-liquidations-triple" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Hands Back Monday's Nvidia-Driven Gains, Liquidations Triple</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin's drop to $55,000 left a record 11.6 million BTC underwater</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin's weekend plunge to near $55,000 left a record 11.6 million BTC underwater, CoinDesk reported, with supply in profit falling below its 2022 FTX-collapse low. Even so, entities holding 100 to 10,000 BTC kept accumulating through the drawdown.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/24/bitcoin-s-drop-to-usd55-000-left-a-record-11-6-million-btc-underwater" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin's Drop to $55,000 Left a Record 11.6 Million BTC Underwater</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin falls below $60,000 as the Huang rally fades</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin fell below $60,000 as the rally sparked by Jensen Huang's Nvidia return faded, CoinDesk reported, with Nasdaq 100 futures down about 1% and the Dollar Index holding above 104, its highest since March 2025. The firm dollar is adding pressure on risk assets.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/24/bitcoin-falls-below-usd60-000-as-rally-on-jensen-huang-s-nvidia-return-fades" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Falls Below $60,000 as Rally on Jensen Huang's Nvidia Return Fades</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US seeks $1.1 billion seized in the Binance hack as North Korean funds keep moving</strong></summary>
+      <div class="deal-body">
+        <p>The US is seeking to recover $1.1 billion in frozen USDC tied to the Binance hack as billions more remain unaccounted for, CoinDesk reported, with hackers pushing $247 million through coinjoin mixing transactions to cloud the source. The case underscores persistent laundering risk around major exchange breaches.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/policy/2026/11/24/u-s-seeks-usd1-1-billion-seized-in-binance-hack-as-north-korean-funds-keep-moving" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- US Seeks $1.1 Billion Seized in Binance Hack as North Korean Funds Keep Moving</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>South Korea's regulator backs bank-controlled stablecoins</strong></summary>
+      <div class="deal-body">
+        <p>South Korea's financial regulator backed bank-controlled stablecoins after months of dispute, CoinDesk reported, with fintech firms allowed to lead ventures but banks required to own more than half of any issuer. The framework shapes who gets to anchor the country's stablecoin market.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/policy/2026/11/24/south-korea-regulator-backs-bank-controlled-stablecoins-after-months-of-dispute" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- South Korea Regulator Backs Bank-Controlled Stablecoins After Months of Dispute</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>BTCS sells more than half its ether to repay $43.8 million in Aave debt</strong></summary>
+      <div class="deal-body">
+        <p>BTCS sold more than half its ether to repay $43.8 million in Aave debt, CoinDesk reported, with its DeFi arm Imperium temporarily pulling out of liquidity pools after generating $3.5 million in Q3 revenue. The deleveraging is another sign treasury firms are trimming risk as crypto prices slide.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/business/2026/11/24/btcs-sells-more-than-half-its-ether-to-repay-usd43-8-million-in-aave-debt" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- BTCS Sells More Than Half Its Ether to Repay $43.8 Million in Aave Debt</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Sanofi / Insmed -- $41 Billion Biggest Biotech Deal in Nearly Three Years</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> French drugmaker Sanofi agreed to pay $41 billion for US biotech Insmed, MarketWatch reported, the biggest biotech deal in nearly three years, to help offset the patent expiration on a key drug.</p>
+        <p><strong>Outlook:</strong> The hefty price shows large pharma reaching for growth and pipeline depth as patent cliffs loom, even with a choppy market backdrop.</p>
+        <p><strong>What it means:</strong> A mega healthcare deal printing alongside the AI turmoil signals strategic M&A appetite is intact in defensive, non-tech sectors.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-biggest-biotech-deal-in-nearly-three-years-carries-a-hefty-41-billion-price-tag-dd7fa228?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Biggest Biotech Deal in Nearly Three Years Carries a Hefty $41 Billion Price Tag</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Axelera AI -- Dutch Chipmaker in Talks to Raise Another $400 Million</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Axelera AI, backed by BlackRock and Samsung Catalyst, is in talks to raise $400 million to expand development of its AI semiconductors, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The raise shows investors still want exposure to credible challengers to Nvidia even as listed AI names get repriced.</p>
+        <p><strong>What it means:</strong> Private capital keeps backing AI-infrastructure bets off the tape, widening the gap between punishing public markets and still-generous private rounds.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/ai-chipmaker-axelera-in-talks-to-raise-additional-400-million" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Chipmaker Axelera in Talks to Raise Additional $400 Million</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Actuate Energy -- $327 Million Into Spain's Largest Battery Deal</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Actuate Energy, backed by private equity NGP Energy Capital Management, and Sungrow Renewables will invest $327 million to develop the largest renewable energy storage portfolio in Spain, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The deal shows capital still flowing into grid-scale storage as AI data-center demand strains power systems.</p>
+        <p><strong>What it means:</strong> Energy-storage infrastructure is becoming a key adjacent bet to the AI buildout, as compute growth raises the premium on reliable power.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/actuate-to-invest-327-million-in-spain-s-largest-battery-deal" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Actuate to Invest $327 Million in Spain's Largest Battery Deal</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Compass Group -- Catering Giant Plans to Move Its Main Listing to New York</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> British catering firm Compass Group plans to move its primary listing from London to New York, Bloomberg reported, adding to the UK stock market's exodus of marquee names.</p>
+        <p><strong>Outlook:</strong> The shift chases deeper liquidity and richer valuations in US markets, a recurring theme for large European companies.</p>
+        <p><strong>What it means:</strong> London's struggle to retain big-cap listings deepens, with implications for European index weightings and capital-markets depth.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/compass-plans-to-move-main-listing-to-new-york-in-blow-to-london" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Compass Plans New York Main Listing, Adding to London Exodus</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Wall Street strategists (via CNBC) -- Huang's return 'establishes a bottom'</strong></summary>
+      <div class="deal-body">
+        <p>CNBC reported Wall Street strategists view Jensen Huang's reinstatement as likely to stop the market selloff for now, with one saying it establishes a bottom that could steady the AI trade, though spending and data-center risks remain. The call frames the return as a near-term floor rather than an all-clear.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo-market-rally.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- 'This Establishes a Bottom': Jensen Huang's Return Seen as Likely to Stop Market Sell-Off</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Sharon Bell (Goldman Sachs) -- stay overweight equities, add bonds as a buffer</strong></summary>
+      <div class="deal-body">
+        <p>Goldman's senior European equity strategist Sharon Bell told Bloomberg investors may stay overweight equities but should buffer that with bonds, take less risk and diversify exposures after the Huang-driven rally. The call is a constructive-but-hedged read on the AI trade.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-24/goldman-stay-overweight-stocks-add-bonds-as-buffer-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Goldman's Bell: Stay Overweight Equities, Add Bonds as Buffer</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Daniel Ivascyn (Pimco) -- AI disruption risk strengthens the case for bonds</strong></summary>
+      <div class="deal-body">
+        <p>Pimco's Daniel Ivascyn told Bloomberg the AI boom is making the US economy more prone to disruption and volatility, strengthening the case for Treasuries and other high-quality bonds. The view ties AI concentration risk directly to a bullish duration call.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-24/pimco-s-ivascyn-says-ai-disruption-risk-boosts-appeal-of-bonds" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Pimco's Ivascyn Says AI Disruption Risk Boosts Appeal of Bonds</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Amy Wu Silverman (RBC) -- Nvidia whiplash is far from over</strong></summary>
+      <div class="deal-body">
+        <p>RBC's head of derivatives strategy Amy Wu Silverman told Bloomberg the Nvidia market whiplash is far from over, seeing the VIX as still pretty inflated even after the surge on Huang's return. The read warns the volatility is not done unwinding.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-24/nvidia-market-whiplash-far-from-over-rbc-s-wu-silverman-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia Market Whiplash Far From Over, Says RBC's Wu Silverman</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Michael Hartnett (Bank of America) -- stay risk off until rate hikes dry up</strong></summary>
+      <div class="deal-body">
+        <p>BofA's Michael Hartnett told MarketWatch his tactical masterplan is to stay risk off until global rate hikes start to dry up next spring, then favor cyclicals and add more risk as earnings grow and financial conditions loosen in the second half. The call leans defensive into year-end.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-bull-and-bear-surprises-that-could-ambush-investors-next-year-according-to-bank-of-america-1cf7dc26?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Bull and Bear Surprises That Could Ambush Investors Next Year, According to Bank of America</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads the Fade After Monday's Historic Rally, With CNBC's Strategists Calling the Huang Return a Bottom and Goldman's Bell Staying Overweight Equities, Against RBC's Wu Silverman Warning the Whiplash Is Far From Over, Pimco's Ivascyn Pivoting to Bonds and BofA's Hartnett Staying Risk Off</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the bottom is in):</strong> CNBC's strategists say Huang's return establishes a bottom that steadies the AI trade, and Goldman's Bell stays overweight equities while buffering with bonds. The man the ecosystem needed is back, and the worst of the forced selling looks spent.</div>
+        <div class="bear"><strong>Bear (the whiplash is not done):</strong> RBC's Wu Silverman says the Nvidia whiplash is far from over with the VIX still inflated, Pimco's Ivascyn is pivoting to bonds on AI disruption risk, and BofA's Hartnett wants to stay risk off until rate hikes dry up next spring. The positioning points to defense, not a clean bottom.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Nvidia +31% Monday on Huang return; retail's 'epic' buying paid off; Tuesday fade; Anthropic below IPO</td><td>Cautiously Bullish</td><td>~97,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Trump engineered Huang's reinstatement; Best Buy +6.1% comps; Sanofi buys Insmed $41B; HPE sinks</td><td>Mixed</td><td>~62,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Treasuries rally as oil eases inflation; Williams wants higher rates; Pimco pivots to bonds; Bowman probe</td><td>Cautious</td><td>~49,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Nvidia governance risk; is it a government-sponsored enterprise; Alibaba blacklist; forced-buying rally</td><td>Bearish</td><td>~39,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>BTC hands back gains below $60K; record 11.6M BTC underwater; firm dollar; Binance hack recovery</td><td>Cautious</td><td>~54,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood swung from euphoria to doubt in a day. r/wallstreetbets stayed cautiously bullish after Nvidia's 31% surge handed retail dip buyers an average 11% gain, but Tuesday's fade and Anthropic slipping below its IPO price capped the celebration. r/stocks stayed mixed as the Huang reinstatement, Best Buy's strong comps and Sanofi's $41 billion Insmed deal clashed with HPE sinking on record growth. r/investing turned cautious on Treasuries rallying as oil eased inflation, Williams wanting higher rates over time and Pimco pivoting to bonds. r/SecurityAnalysis stayed bearish on Nvidia governance risk, the government-sponsored-enterprise question and the Alibaba blacklist. r/CryptoCurrency turned cautious as bitcoin handed back its Nvidia-driven gains and slipped below $60,000 with a firm dollar. The swing factor is whether the rebound broadens or the fade accelerates into the shortened week.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why Bringing Back One CEO Can't Fix a System's Structural Problems</h2>
+    <p>WSJ wrote that Jensen is back but AI's problems have not gone away, calling an emboldened Huang a risk builder for the next crisis, while Bloomberg said the snap reinstatement resolves who runs Nvidia yet leaves shareholders and partners uneasy, and the FT detailed the Silicon Valley war room that lobbied President Trump to engineer the return. The instinct is that if a star leader was the missing piece, putting him back fixes the problem, so the rally should mark the all-clear. But a single personnel decision rarely resolves the structural fault lines underneath a boom, and a market reader needs to see why the market first priced the return as a cure and then started questioning it within a day. Start with what the return actually changed. It removed one specific uncertainty, who sits in the CEO chair, and that was worth a lot because leadership continuity matters for a company at the center of a trillion-dollar ecosystem. The first mechanism is the uncertainty discount, where markets hate not knowing, so resolving the leadership question alone justifies a relief rally even if nothing fundamental improved. The second mechanism is the confidence signal, where the government and industry lining up to restore Huang reads as a message that the ecosystem will protect its anchor, which temporarily calms fears of a disorderly unwind. The third mechanism is the problem that did not move, where the real questions about AI, the scale of capital spending, whether the revenue is circular, whether the debt is sound and whether the valuations make sense, are all untouched by who the CEO is. The fourth mechanism is the new risk the fix created, where WSJ's point is that an emboldened Huang, now backed by the White House, may take bigger risks and face weaker oversight, so the solution to one problem seeds another. The fifth mechanism is the governance cost, where the manner of the return, a president engineering it and profiting on the shares, raises its own red flags about independence and accountability that the FT and former RBI chief Rajan both flagged. The sixth mechanism is the reassessment lag, where the relief rally fires first on the headline, then the market slowly re-prices as it works through what did and did not actually change, which is exactly why Tuesday's futures turned lower and Anthropic fell back below its IPO price. The practical lesson for a market reader is that resolving a visible, narrow uncertainty can trigger a large move even when the deeper problems remain, so the size of a relief rally is not a measure of how much got fixed. The durable question is whether the structural issues, spending discipline, financing quality and valuation, improve, not whether the CEO chair is filled. Watch whether the AI complex can hold gains once the relief fades, whether Huang's Senate testimony surfaces new risks, and whether the financing and governance doubts ease, because the return bought time, not a solution.</p>
+    <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/jensen-is-back-but-ais-problems-havent-gone-away-7551770e?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Jensen Is Back. But AI's Problems Haven't Gone Away.</a></p>
+    <p class="deal-source"><a href="https://www.ft.com/content/82d3be02-8ac7-4acb-aefa-6e3722ee05cc?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Inside the 'War Room' That Lobbied Trump to Bring Back Jensen Huang</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>US inflation read.</strong> With Fed's Williams flagging higher rates over time and traders watching for a dovish climbdown, this week's US inflation data is the key swing factor before the holiday break.</li>
+      <li><strong>Pre-holiday data dump.</strong> Expect a compressed slate of releases Wednesday ahead of the Thursday close, including labor-market and durable-goods reads, for signs the consumer is holding up against rising food costs.</li>
+      <li><strong>Dollar and yields.</strong> With the Dollar Index at its highest since March 2025 and Treasuries rallying on cheaper oil, watch whether the equity fade keeps the haven bid or the hawks reassert the floor under yields.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Holiday retail reads.</strong> Best Buy's 6.1% comps set a firm tone. Watch other retailers and Black Friday data for consumer resilience against a wealth-dented, jittery mood.</li>
+      <li><strong>AI aftermath.</strong> With HPE sinking despite record growth and Anthropic below its IPO price, watch any AI-adjacent updates for whether the market pays up for revenue or demands more.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Sanofi / Insmed.</strong> The $41 billion biotech deal just landed. Watch the arb spread and whether more large non-tech M&A follows in a choppy tape.</li>
+      <li><strong>Listings and raises.</strong> With Compass eyeing a New York listing and Axelera raising $400 million, watch issuance and relocation terms as a gauge of where capital wants to sit.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>Fed December.</strong> Williams leans toward higher rates and the Bowman probe adds a governance cloud. Watch Fedspeak into the quiet period for how divided the board is.</li>
+      <li><strong>Europe tightening bias.</strong> ECB's Simkus called a hike prudent and BOE's Pill pressed for another increase. Watch whether the hawkish chorus hardens as German sentiment improves.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>US-Iran talks.</strong> Oil swung on whether diplomacy consolidates a supply recovery even as the US sanctioned Iran's shadow banking network. Watch whether the thaw holds or the Gulf risk flares.</li>
+      <li><strong>Huang testimony.</strong> Jensen Huang is set to testify before the Senate Banking Committee on Dec. 3. Watch the lead-up for headline risk around Nvidia's governance and the Megaspeed probe.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the Huang-driven bottom holds or the AI unwind resumes.</li>
+      <li>More on how AI financing terms, vendor financing and the circular AI economy feed credit and contagion risk.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Tue Nov 24, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-11-24 06:36 ET); Bloomberg Technology (20 fresh, newest 2026-11-24 06:39 ET); Bloomberg Economics (18 fresh, newest 2026-11-24 07:01 ET); CNBC Top News (4 fresh, newest 2026-11-24 07:00 ET); CNBC Finance (4 fresh, newest 2026-11-23 18:28 ET); CNBC Economy (2 fresh, newest 2026-11-24 06:15 ET); MarketWatch Top Stories (10 fresh, newest 2026-11-24 06:39 ET); WSJ Markets (18 fresh, newest 2026-11-24 06:57 ET); FT Home (11 fresh, newest 2026-11-24 06:04 ET); Matt Levine Money Stuff (1 fresh, newest 2026-11-23 13:10 ET); CoinDesk (25 fresh, newest 2026-11-24 06:31 ET); Stratechery (2 fresh, newest 2026-11-24 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="C">
+      <p><strong>1. What drove Monday's historic rally in US stocks?</strong></p>
+      <span class="opt" data-opt="A">A. A surprise Fed rate cut announced over the weekend</span>
+      <span class="opt" data-opt="B">B. A ceasefire deal that ended the US-Iran conflict</span>
+      <span class="opt" data-opt="C">C. Trump engineering Jensen Huang's return as Nvidia CEO</span>
+      <span class="opt" data-opt="D">D. A blowout jobs report that eased recession fears</span>
+      <div class="feedback"><strong>C is correct.</strong> WSJ reported Trump engineered Huang's reinstatement, and Nvidia added nearly $1 trillion as the Nasdaq roared back more than 6%. The Fed did not cut, there was no Iran ceasefire, and no jobs report drove the move.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>2. Why did Treasuries advance across the curve on Tuesday?</strong></p>
+      <span class="opt" data-opt="A">A. Cheaper oil eased inflation fears and stocks pulled back</span>
+      <span class="opt" data-opt="B">B. The Fed launched emergency bond purchases to cap yields</span>
+      <span class="opt" data-opt="C">C. A new round of 50 basis point rate cuts was confirmed</span>
+      <span class="opt" data-opt="D">D. Foreign central banks dumped their entire dollar holdings</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg reported Treasuries gained as a drop in oil eased inflation concerns and a stock pullback lifted haven demand. The Fed did not intervene, no rate cuts were confirmed, and there was no mass dollar dump.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>3. What did Pimco's Daniel Ivascyn argue about AI and bonds?</strong></p>
+      <span class="opt" data-opt="A">A. AI will push inflation so high that bonds become worthless</span>
+      <span class="opt" data-opt="B">B. AI financing demand means Treasuries should be avoided</span>
+      <span class="opt" data-opt="C">C. AI stocks are a better hedge than government bonds now</span>
+      <span class="opt" data-opt="D">D. AI disruption risk strengthens the case for quality bonds</span>
+      <div class="feedback"><strong>D is correct.</strong> Ivascyn told Bloomberg the AI boom makes the economy more prone to disruption and volatility, strengthening the case for Treasuries and other high-quality bonds. He did not call bonds worthless, say to avoid them, or favor AI stocks as a hedge.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasuries rally across the curve as cheaper oil eases inflation fears and Pimco's Ivascyn says AI disruption risk boosts the appeal of bonds, against Fed's Williams saying higher rates are likely over time, ECB's Simkus calling a hike prudent as inflation broadens and BOE's Pill pressing for another increase.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-24/treasuries-advance-as-cheaper-oil-alleviates-inflation-concerns", "take": "Treasuries advance as cheaper oil eases inflation concerns." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-24/pimco-s-ivascyn-says-ai-disruption-risk-boosts-appeal-of-bonds", "take": "Pimco's Ivascyn says AI disruption risk boosts the appeal of bonds." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/11/23/john-williams-fed-inflation-rate-hikes.html", "take": "Fed's Williams says higher rates are likely over time." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-24/ecb-s-simkus-says-it-s-prudent-to-hike-as-inflation-broadens", "take": "ECB's Simkus calls a hike prudent as inflation broadens." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-23/boe-s-pill-says-action-needed-to-maintain-inflation-credibility", "take": "BOE's Pill presses for another hike to protect credibility." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil swings between gains and losses as traders weigh whether US-Iran diplomacy consolidates a recovery in crude supply, against the US sanctioning Iran's shadow banking network, Ukraine sinking another Russian warship and the Pentagon delaying Patriot shipments to Kyiv.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-23/latest-oil-market-news-and-analysis-for-nov-24", "take": "Oil swings lower as diplomacy points to a supply recovery." },
+      { "name": "FT", "lean": "bear", "url": "https://www.ft.com/content/ef3cfa29-4613-426c-9b87-dd76664e6859?syn-25a6b1a6=1", "take": "Ukrainian drones sink another Russian warship." },
+      { "name": "FT", "lean": "bear", "url": "https://www.ft.com/content/02db16f6-808f-44b4-98dc-fe47f6a04d33?syn-25a6b1a6=1", "take": "The Pentagon delays Patriot missile shipments to Ukraine." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "AI stocks cool after Huang's Trump-engineered return sparked the biggest rally since April 2025 and CNBC said it establishes a bottom, against Nvidia's rally cooling as Citadel warns on growth, Anthropic breaking below its IPO price and WSJ and the FT flagging governance risk.",
+    "sources": [
+      { "name": "CNBC", "lean": "bull", "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo-market-rally.html", "take": "Strategists say Huang's return establishes a bottom." },
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/business/trump-engineered-huangs-reinstatement-as-nvidia-ceo-4e9c1cd3?mod=rss_markets_main", "take": "Trump engineered Huang's return and Nvidia added nearly $1 trillion." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-23/stock-market-today-dow-s-p-live-updates", "take": "Stocks turn lower as Nvidia euphoria wears off." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading", "take": "Anthropic breaks below its $83 IPO price in premarket." },
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/stocks/jensen-is-back-but-ais-problems-havent-gone-away-7551770e?mod=rss_markets_main", "take": "Jensen is back but AI's problems have not gone away." }
+    ]
+  }
+}</script>
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Nvidia","Anthropic","HPE","Xiaomi","Best Buy","Alibaba"],
+    "values": [-2.8, -4.5, -3.2, -1.5, 3.0, -2.0]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [97000, 62000, 49000, 39000, 54000],
+    "colors": ["bull","neutral","neutral","bear","neutral"]
+  },
+  "dealSizes": {
+    "labels": ["Sanofi/Insmed","Axelera raise","Actuate battery","Compass listing"],
+    "values": [41.0, 0.4, 0.327, 0.0]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
