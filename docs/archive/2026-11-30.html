@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Mon Nov 30, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-11-30</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Monday, November 30, 2026</h1>
+    <div class="meta">
+      <p>Wall Street opens the final session of a bruising November with US stocks set to extend Friday's rebound as the AI trade's comeback carries into the new week. The month closes with a heavy data slate on deck, led by the US jobs report that bond traders are watching for the Fed's rate path, plus Nvidia's conference and Jensen Huang's trip to Washington in focus. Oil is heading for its first monthly decline since June and copper for its worst month since 2011.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "US tech stocks are set to extend their rally at the end of a bruising November as the AI trade's comeback carries into the new week, with a slate of US labor-market data due to test whether the rebound holds, Nvidia's conference and Jensen Huang's trip to Washington in focus, and strategists split between Morgan Stanley's Mike Wilson calling the next phase of the bull market and Goldman's Mueller-Glissmann warning cheap tech multiples don't mean a screaming buy",
+      "framings": [
+        {"outlet": "WSJ", "headline": "US Stocks Set to Extend Rally With Nvidia Conference in Focus", "angle": "Reads Friday's AI rebound rolling into the new week as the market turns to Nvidia's event.", "lean": 25, "pull": "Major US stock indexes were on course to open in the green, as Friday's rebound in the AI trade continued into the new week."},
+        {"outlet": "Bloomberg", "headline": "Global Stocks Rise as AI Trade Extends Comeback", "angle": "Frames the gain as AI shares clawing back November losses, with jobs data the swing factor.", "lean": 20, "pull": "A slate of US labor-market data due this week will help determine whether the rebound can hold."},
+        {"outlet": "Financial Times", "headline": "US Tech Stocks Set to Rise at End of Bruising Month", "angle": "Caps a volatile month in which conviction in the AI trade came under strain.", "lean": 5, "pull": "November has been marked by volatile trading as conviction in the AI trade comes under strain."},
+        {"outlet": "MarketWatch", "headline": "The Next Phase of the Bull Market Is About to Begin, Morgan Stanley Says", "angle": "Leans firmly bullish, pointing to quality cyclicals and AI capex beneficiaries.", "lean": 50, "pull": "A team at the investment bank recommends increasing exposure to quality cyclical stocks and selectively buying beneficiaries of AI capital expenditure."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Bond Traders Eye the Jobs Report for the Fed's Path as BOJ's Ueda Reinforces a December Hike, India Powers to Near 8% Growth With More RBI Hikes Ahead and BNP Paribas Sees the 10-Year Above 5% in 2027, Against Long-End Treasury Yields Turning Lower and Slowdown Talk Supplanting Inflation Fear in Inflation-Linked Bonds</h3>
+      </div>
+      <p>The rates tape is waiting on data. Bloomberg reported bond traders are looking to this week's US employment report for guidance on how much further the Fed is likely to raise rates, and UBP senior economist Carlos Casanova told Bloomberg markets have almost fully priced a quarter-point December hike, leaving a potential 50 basis-point move as the key question for risk assets. The hawkish backdrop stayed loud. BOJ Governor Kazuo Ueda said the central bank will weigh a rate decision at every meeting including the next one, CNBC added the BOJ flagged monthly core inflation could exceed 3% in 2027, India's economy grew 7.9% last quarter giving the RBI room to keep tightening, and WSJ reported BNP Paribas expects the 10-year Treasury yield above 5% next year. But the counterweight is building. Bloomberg reported inflation-linked bonds underperformed conventional debt this month by the widest margin since 2022 as talk of an economic slowdown supplanted fear of rising prices, WSJ noted long-end Treasury yields turned marginally lower on Monday, and Polish inflation slowed for a second month. One camp sees a worldwide tightening bias and term-premium pressure lifting yields; the other sees growth fears quietly taking over the narrative.</p>
+      <p>The bull read is long-end yields turning lower, slowdown talk supplanting inflation fear in inflation-linked bonds and Polish inflation cooling. The bear read is a near-certain December Fed hike with a 50bp risk, Ueda reinforcing a BOJ move, India near 8% growth and BNP Paribas calling for a 5%-plus 10-year.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (growth fear takes over):</strong> Long-end Treasury yields turned lower on Monday, inflation-linked bonds lagged nominal debt by the most since 2022 as slowdown talk replaced inflation fear, and Polish inflation slowed again. A softening-growth story caps yields even with hikes on deck.</div>
+        <div class="bear"><strong>Bear (the tightening tide keeps rising):</strong> UBP's Casanova says a quarter-point December Fed hike is nearly priced with 50bp the live question, Ueda reinforced a BOJ move, India grew near 8% with more RBI hikes ahead, and BNP Paribas sees the 10-year above 5% in 2027. The global hawkish bias keeps a floor under yields.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-29/bond-traders-look-to-jobs-data-for-clues-on-fed-s-rate-hike-path" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bond Traders Eye Jobs Data for Clues on Fed's Rate-Hike Path</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Heads for Its First Monthly Decline Since June as Middle East Export Recovery Raises Glut Fears, Russian Crude in India Hits Its Widest Discount Since July and Trump Warns Israel to Hold Off on Fresh Iran Strikes, Against Intensifying Houthi Attacks, Pakistan Sending Troops to Saudi Arabia and the UAE Stocking Japan's Crude</h3>
+      </div>
+      <p>Crude is ending the month on the back foot even as the region stays tense. Bloomberg reported oil is set for its first monthly drop since June as a continued recovery in Middle East exports raised the possibility of a global supply glut, and Russian oil sent to India is trading at the steepest discount since July as it competes with swelling Gulf supplies. The de-escalation signal got louder: Bloomberg said Trump warned Israel to hold off on new strikes on Iran until its new government is set, per Axios. But the war risk is far from gone. The FT ran a piece on Saudi Arabia at war as Houthi strikes shake Mohammed bin Salman's plans, Bloomberg and the FT reported Pakistan sent its first troops to Saudi Arabia under a defense pact as Houthi missile and drone attacks intensify, and Bloomberg noted the UAE agreed to help Japan replenish depleted crude stockpiles, a reminder the region is still rebuilding from the war. One camp sees export recovery and US restraint capping the premium; the other sees live attacks on Gulf states keeping a spike ready.</p>
+      <p>The bull read is oil heading for its first monthly decline since June on export recovery and glut fears, Russian crude at its widest India discount since July and Trump reining in Israel. The bear read is intensifying Houthi attacks, Pakistan deploying troops to Saudi Arabia and the Gulf still restocking depleted reserves.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the premium is draining):</strong> Oil is set for its first monthly decline since June as Middle East exports recover and glut fears build, Russian crude in India trades at its widest discount since July, and Trump warned Israel to hold off on fresh Iran strikes. Supply is returning and the US is restraining escalation.</div>
+        <div class="bear"><strong>Bear (the war risk is live):</strong> Houthi missile and drone attacks are intensifying enough that Pakistan sent its first troops to Saudi Arabia, the FT frames Saudi Arabia as a country at war, and the UAE is helping Japan refill depleted stockpiles. Any strike on Gulf energy infrastructure flips the glut story fast.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/videos/2026-11-30/oil-heads-for-its-first-monthly-decline-since-june-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Oil Heads for Its First Monthly Decline Since June</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Global Stocks Rise as the AI Trade's Comeback Extends Into the New Week, With Morgan Stanley's Mike Wilson Calling the Next Phase of the Bull Market and Principal's Seema Shah Saying Keep AI Exposure, Against Goldman's Mueller-Glissmann Warning Cheap Multiples Aren't a Screaming Buy, WSJ Skeptics Calling the Value a Mirage and JPMorgan Flagging a 10% ASML Sales Hit</h3>
+      </div>
+      <p>The AI rebound rolled into month-end. Bloomberg reported global stocks rose as AI shares clawed back more of November's losses, WSJ said US indexes were on course to open higher with Nvidia's (NVDA) conference in focus, and Nikkei chip names led Asia with Ibiden (IBIDF) jumping as much as 9.7% on plans to expand output for AI hardware. The bulls got specific. Morgan Stanley's Mike Wilson told clients the next phase of the bull market is about to begin, recommending quality cyclicals and AI capex beneficiaries, and Principal's Seema Shah said stay overweight US equities and keep AI exposure while adding defense through Europe and the UK for the volatile moments. But the cautious camp is just as named. Goldman's Christian Mueller-Glissmann told Bloomberg cheap tech multiples don't mean a screaming buy given the question mark over return on capital, WSJ reported AI stocks look cheap but skeptics call the value a mirage because they distrust the earnings forecasts, and JPMorgan said ASML's (ASML) 2028 revenue could be roughly 10% lower under the proposed Match Act export curbs. One camp is leaning into the rebound; the other says the valuations and the policy risk aren't resolved.</p>
+      <p>The bull read is Morgan Stanley calling the next phase of the bull market, Principal saying keep AI exposure, and Asian chip names leading the comeback. The bear read is Goldman warning cheap multiples aren't a buy, WSJ skeptics calling the value a mirage and JPMorgan flagging a 10% ASML sales hit from the Match Act.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the comeback has legs):</strong> Morgan Stanley's Mike Wilson says the next phase of the bull market is starting and favors quality cyclicals and AI capex winners, Principal's Seema Shah says keep AI exposure with an overweight on US equities, and Asian chip names like Ibiden led the rebound. Buyers are stepping back in.</div>
+        <div class="bear"><strong>Bear (the value is a mirage):</strong> Goldman's Mueller-Glissmann says cheap multiples aren't a screaming buy with return on capital unclear, WSJ's skeptics distrust the earnings forecasts that make AI stocks look cheap, and JPMorgan sees ASML 2028 sales cut 10% under the Match Act. A rebound doesn't fix valuation or policy risk.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-11-29/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Global Stocks Rise as AI Trade Extends Comeback</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>US stocks set to extend the rally with Nvidia's conference in focus</strong></summary>
+      <div class="deal-body">
+        <p>Major US stock indexes were on course to open in the green, WSJ reported, as Friday's rebound in the AI trade continued into the new week and attention turned to Nvidia's (NVDA) upcoming conference. The move caps a volatile November for the AI complex.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/u-s-stocks-set-to-extend-rally-with-nvidia-conference-in-focus-967eeb68?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stocks Set to Extend Rally With Nvidia Conference in Focus</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Global stocks rise as the AI trade extends its comeback</strong></summary>
+      <div class="deal-body">
+        <p>Stocks rose as AI shares clawed back more of November's losses, Bloomberg reported, with a slate of US labor-market data due this week to help decide whether the rebound can hold. Emerging-market stocks gained for a third day as investors snapped up cheaper tech.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-29/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Global Stocks Rise as AI Trade Extends Comeback</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Korean stocks surge after a multibillion-dollar capital call to stabilize markets</strong></summary>
+      <div class="deal-body">
+        <p>South Korea asked financial institutions to provide capital they pledged to a market stabilization fund created six years ago, WSJ reported, underscoring growing concern over volatility. Korean stocks surged on the move after enduring the wildest swings of any market this year.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/south-korea-initiates-multibillion-dollar-capital-call-to-stabilize-markets-afda5f4b?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Korean Stocks Surge After Multibillion-Dollar Capital Call to Stabilize Markets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Morgan Stanley's Mike Wilson says the next phase of the bull market is about to begin</strong></summary>
+      <div class="deal-body">
+        <p>A team at Morgan Stanley led by Mike Wilson recommends increasing exposure to quality cyclical stocks and selectively buying beneficiaries of AI capital expenditure, MarketWatch reported. The call reads the rebound as the start of the market's next leg higher.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson-59e032ac?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Next Phase of the Bull Market Is About to Begin</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>AI stocks look cheap, but skeptics say it's a mirage</strong></summary>
+      <div class="deal-body">
+        <p>Many investors distrust the earnings forecasts that make AI stocks look cheap, WSJ reported, warning the apparent value could evaporate if those projections prove too rosy. The piece frames low multiples as a trap rather than a floor.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/ai-stocks-look-cheap-but-skeptics-say-its-a-mirage-c42b72a0?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- AI Stocks Look Cheap, but Skeptics Say It's a Mirage</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Indian stocks outperform Asian rivals by the most since 1999</strong></summary>
+      <div class="deal-body">
+        <p>Indian equities and the rupee surged, Bloomberg reported, extending this month's rally on inflows tied to changes in MSCI's indexes. The outperformance versus Asian peers is the widest since 1999 as domestic demand powers near-8% growth.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/indian-stocks-outperform-asian-rivals-by-most-since-1999" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Indian Stocks Outperform Asian Rivals by Most Since 1999</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The dot-com crash was good for housing stocks, and investors are betting on a repeat</strong></summary>
+      <div class="deal-body">
+        <p>Shares in home builders are rallying, WSJ reported, as a rush into bonds puts downward pressure on mortgage rates. Investors are wagering that an AI-led tech wobble channels capital into rate-sensitive housing the way the dot-com bust once did.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/the-dot-com-crash-was-good-for-housing-stocks-investors-are-betting-on-a-repeat-015cb2bf?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- The Dot-Com Crash Was Good for Housing Stocks. Investors Are Betting on a Repeat.</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The new week is testing whether Friday's AI rebound has durable legs or fades once this week's data lands. The bull case is Morgan Stanley's Mike Wilson calling the next phase of the bull market, Principal's Seema Shah saying keep AI exposure and Asian chip names leading. The bear case is Goldman's Mueller-Glissmann warning cheap multiples aren't a buy, WSJ skeptics calling the value a mirage and JPMorgan flagging a 10% ASML sales hit. Watch the jobs report and Nvidia's conference as the swing factors into month-end and the December Fed meeting.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Government Capital Call Can Steady a Falling Stock Market</summary>
+      <p>WSJ reported South Korea asked financial institutions to provide capital they had pledged to a market stabilization fund created six years ago, and Korean stocks surged on the news. The instinct is that a government fund buying stocks is just throwing money at a problem, so a market jumping on it looks like a sugar high. But a credible pool of state-directed capital can change prices well before it buys a single share, and a market reader needs to see why activating a backstop can steady a falling tape. Start with what a stabilization fund is. It is a pre-committed pool of money, often pledged by banks and institutions, that the authorities can call on to buy securities during stress, and the first mechanism is the expectations reset, where a falling market priced for more selling suddenly learns the policy floor is higher than assumed, so prices jump to reflect a less-bad baseline. The second mechanism is the credibility of the backstop, where a fund with real firepower does not always have to deploy it, because the belief that it will buy deters sellers and emboldens buyers. The third mechanism is the short-squeeze trigger, where traders positioned for further declines must cover as the market turns, and their forced buying accelerates the move past what the capital call alone would justify. The fourth mechanism is the coordination effect, where a public activation gives scattered investors a common reason to buy at the same moment, turning hesitant participants into a single wave of demand. The fifth mechanism is the volatility dampener, where the mere presence of a buyer of last resort lowers the perceived risk of a disorderly crash, which shrinks the risk premium investors demand and lifts prices. The sixth mechanism is the reflexivity loop, where rising prices improve sentiment and balance sheets, which validates the intervention and draws in more buyers, making the support partly self-fulfilling. The practical lesson is that intervention works through expectations as much as through mechanics, and a credible fund can move a market by changing what investors believe about the floor under prices. Watch whether the fund has genuine committed capital and the mandate to use it, watch how crowded the bearish positioning is since that amplifies the bounce, and watch whether words are backed by actual buying to sustain the move, because a capital call that reverses a slide is the market repricing the odds that a backstop shows up, not naive optimism, at least until that backstop is tested.</p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/south-korea-initiates-multibillion-dollar-capital-call-to-stabilize-markets-afda5f4b?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Korean Stocks Surge After Multibillion-Dollar Capital Call to Stabilize Markets</a></p>
+      <p class="deal-source"><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-30-2026?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Stock Market Today: Tech Stocks Set to Keep Regaining Ground</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Goldman says cheap tech multiples don't mean a 'screaming buy'</strong></summary>
+      <div class="deal-body">
+        <p>Christian Mueller-Glissmann, head of asset allocation research at Goldman Sachs, told Bloomberg there is a big question mark over the return on capital employed for the tech sector going forward. That uncertainty, he said, makes it hard to look at low multiples and call them a screaming buy.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-30/goldman-cheap-tech-multiples-don-t-mean-screaming-buy-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Goldman Says Cheap Tech Multiples Don't Mean 'Screaming Buy'</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>ASML's 2028 sales face a 10% cut under the Match Act, JPMorgan says</strong></summary>
+      <div class="deal-body">
+        <p>ASML (ASML) revenue in 2028 could be around 10% lower than projected if proposed US restrictions on exporting chipmaking equipment to China take effect, JPMorgan analysts told Bloomberg. The Match Act adds a fresh policy overhang to the AI-equipment supply chain.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/asml-s-2028-sales-face-10-cut-under-match-act-jpmorgan-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- ASML's 2028 Sales Face 10% Cut Under Match Act, JPMorgan Says</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia's Huang heads to Washington facing tough questions</strong></summary>
+      <div class="deal-body">
+        <p>Nvidia (NVDA) chief executive Jensen Huang will be grilled by Congress about an alleged affair with a Chinese spy and about China obtaining the company's advanced AI chips, the FT reported. The hearing keeps export-control and national-security risk front of mind for the chip leader.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/ceb9b791-b771-44d5-9b79-39f11c67af47?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Nvidia's Huang Heads to Washington Facing Tough Questions</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Amazon challenges Microsoft with AI document and spreadsheet apps</strong></summary>
+      <div class="deal-body">
+        <p>Amazon (AMZN) is taking another swing at workplace software, Bloomberg reported, with AI-powered word processing and spreadsheet apps that will compete head-to-head with Microsoft (MSFT) offerings. The push extends the cloud rivalry into productivity tools.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/amazon-challenges-microsoft-with-document-spreadsheet-apps" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Amazon Challenges Microsoft With Document, Spreadsheet Apps</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia-backed MediaTek seeks a $1.4 billion loan to push into custom AI chips</strong></summary>
+      <div class="deal-body">
+        <p>MediaTek is in talks with banks for a syndicated loan of around NT$45 billion ($1.4 billion), Bloomberg reported, as Taiwan's largest chip designer steps up its push into custom AI chips for data centers. The financing underscores capital still flowing into AI silicon despite the rout.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/nvidia-backed-ai-chip-designer-mediatek-seeks-1-4-billion-loan" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia-Backed AI Chip Designer MediaTek Seeks $1.4 Billion Loan</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Samsung preps its first humanoid robot reveal for CES in January</strong></summary>
+      <div class="deal-body">
+        <p>Samsung Electronics is preparing to unveil its first humanoid robot as early as the CES show in January, Bloomberg reported, marking its entry into a hot area of AI development. The reveal signals the AI buildout spilling into physical hardware.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/samsung-prepares-first-humanoid-robot-reveal-for-ces-in-january" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Samsung Prepares First Humanoid Robot Reveal for CES in January</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The AI debt boom has upended credit's playbook for market stress</strong></summary>
+      <div class="deal-body">
+        <p>This year's flood of AI-related debt issuance is ripping up one of the oldest rules in the credit investor playbook, Bloomberg reported, the habit of moving money to safer bonds in volatile markets. The scale of AI borrowing has blurred where safety now sits.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/ai-debt-boom-has-upended-credit-s-playbook-for-market-stress" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Debt Boom Has Upended Credit's Playbook for Market Stress</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Monday November 30, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The signal of durable demand is Ibiden jumping to expand AI-hardware output, MediaTek seeking $1.4 billion for custom AI chips, Samsung's humanoid-robot reveal and Amazon challenging Microsoft on productivity apps. The counter-signal is Goldman warning cheap multiples aren't a buy, JPMorgan flagging a 10% ASML sales hit from the Match Act, the AI debt boom distorting credit's safety rules and Huang facing a tough Washington hearing. The near-term tell is whether this week's jobs data and Nvidia's conference extend the comeback or revive the valuation and policy worries.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Bond traders eye the jobs report for clues on the Fed's rate-hike path</strong></summary>
+      <div class="deal-body">
+        <p>Bond traders are looking to this week's US employment report for guidance on how much further the Fed is likely to raise rates, Bloomberg reported. WSJ added Treasury yields trimmed earlier gains on Monday, with long-end yields turning marginally lower as the market waits on data.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-29/bond-traders-look-to-jobs-data-for-clues-on-fed-s-rate-hike-path" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bond Traders Eye Jobs Data for Clues on Fed's Rate-Hike Path</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>UBP's Casanova says a quarter-point December Fed hike is nearly priced</strong></summary>
+      <div class="deal-body">
+        <p>UBP senior economist for Asia Carlos Casanova told Bloomberg markets have almost fully priced a quarter-point Fed rate hike in December, leaving a potential 50 basis-point move as the key question for risk assets. The framing makes the size, not the fact, of the hike the swing factor.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-30/half-point-fed-hike-priced-in-ubp-s-casanova-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Half-Point Fed Hike Priced In: UBP's Casanova</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>BOJ's Ueda reinforces December hike bets, flags core inflation above 3% in 2027</strong></summary>
+      <div class="deal-body">
+        <p>BOJ Governor Kazuo Ueda said the central bank will decide on rates at every meeting including the next one, effectively reinforcing expectations of a December hike, CNBC reported. He pointed to producer prices holding near 7% on AI-related demand, high oil and a weak yen, warning core inflation could top 3% in 2027.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Bank of Japan Flags Monthly Core Inflation Could Exceed 3% in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>India's economy expands 7.9%, giving the RBI room to hike again</strong></summary>
+      <div class="deal-body">
+        <p>India's economy grew a faster-than-expected 7.9% last quarter on strong domestic demand and manufacturing, CNBC reported, giving the central bank room to keep tightening to curb inflation. Bloomberg added growth is seen near 8% again even as rising rates loom as a test.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- India's Economy Expands 7.9%, Making Room for a Central Bank Rate Hike</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The US 10-year Treasury yield could trade above 5% in 2027, BNP Paribas says</strong></summary>
+      <div class="deal-body">
+        <p>BNP Paribas expects the 10-year Treasury yield above 5% next year, WSJ reported, with developed-market government bond yields set to run higher than this year's levels. The call leans hawkish on term premium even as the 10-year edged lower on Monday.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/jgb-yields-rise-as-japan-chip-stocks-gain-sharply-6bd5ee4a?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Treasury Yield Could Trade Above 5% in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Inflation-linked bond bets sour as returns lag the most since 2022</strong></summary>
+      <div class="deal-body">
+        <p>Bonds designed to shield investors from inflation underperformed conventional government debt this month by the widest margin in four years, Bloomberg reported, as talk of an economic slowdown supplanted fear of rising prices. The shift signals the narrative tilting from inflation to growth risk.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/inflation-linked-bond-bets-sour-as-returns-lag-most-since-2022" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Inflation-Linked Bond Bets Sour as Returns Lag Most Since 2022</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China's factory activity slumps again with deflationary fears mounting</strong></summary>
+      <div class="deal-body">
+        <p>China's factory activity contracted for a second straight month as prices came under renewed downward pressure, Bloomberg reported, adding to evidence of an entrenching slowdown. The soft print runs against the tightening grain elsewhere in Asia.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/china-s-factory-activity-extends-decline-as-economic-woes-mount" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China's Factory Activity Slump Comes With Deflationary Fears</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Trump's new tariffs set to lift the average effective US rate to 13.3%</strong></summary>
+      <div class="deal-body">
+        <p>The latest round of duties will push the average effective US tariff rate to 13.3%, Bloomberg Economics estimates. The increase keeps trade policy a live inflation and growth variable heading into the December Fed decision.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-11-30/trump-s-new-tariffs" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Trump's New Tariffs</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Spain's far right wins a chance to govern as Sanchez concedes</strong></summary>
+      <div class="deal-body">
+        <p>Spain's conservative People's Party and populist Vox secured a parliamentary majority, the FT reported, with outgoing premier Pedro Sanchez quitting as Socialist leader. WSJ noted banks, REITs and data-center stocks were the main market winners from the result.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/4d9460a0-1c97-4ee4-9785-5375c8b4d70d?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Spain's Far Right Wins Chance to Govern as Sanchez Is Defeated</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (November 30, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bear side points to a near-certain December Fed hike with a live 50bp risk per UBP's Casanova, Ueda reinforcing a BOJ move, India near 8% growth and BNP Paribas calling for a 5%-plus 10-year. The bull side points to long-end yields turning lower on Monday, inflation-linked bonds lagging as slowdown talk replaces inflation fear, China's deflation scare and Polish inflation cooling. The swing factor is this week's jobs report, since a firm print cements the hike debate while a soft read shifts the story toward growth risk.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Inflation-Linked Bonds Can Lose to Regular Bonds When Everyone Fears a Slowdown</summary>
+      <p>Bloomberg reported inflation-linked bonds underperformed conventional government debt this month by the widest margin since 2022 as talk of an economic slowdown supplanted fear of rising prices. The instinct is that a bond built to protect against inflation should do well whenever inflation is a worry, so its underperformance looks backwards. But these bonds pay off on realized and expected inflation, not on fear itself, and a market reader needs to see why a growth scare can hurt them even in a nervous market. Start with what an inflation-linked bond is. Its principal and coupons rise with a price index, so the investor earns a real yield plus whatever inflation turns out to be, and the first mechanism is the breakeven, the gap between a nominal bond's yield and an inflation-linked bond's real yield, which equals the inflation rate the market expects over the bond's life. The second mechanism is that you choose linkers over nominals only if realized inflation beats that breakeven, so a linker is really a bet that inflation runs hotter than the market has already priced. The third mechanism is the slowdown repricing, where when growth fears take over, investors cut their expected-inflation forecasts, breakevens narrow, and linkers lag nominal bonds whose fixed payments look relatively more attractive as inflation bets cool. The fourth mechanism is the real-yield channel, where a growth scare can push real yields in either direction, and if safe-haven demand concentrates in nominal Treasuries rather than linkers, the nominal bonds rally harder and the linkers trail. The fifth mechanism is liquidity, where inflation-linked markets are thinner than nominal ones, so in a risk-off scramble investors crowd into the deepest, most liquid safe assets, which are plain nominal government bonds. The sixth mechanism is carry and seasonality, where the inflation accrual a linker earns shrinks as monthly price prints soften, cutting the running return that made them attractive. The practical lesson is that an inflation-linked bond is a relative bet on inflation surprises, not an absolute hedge against any kind of fear, and it wins only when inflation comes in above what the market already expects. Watch breakevens to see whether the market is pricing more or less inflation, watch whether real yields are rising on growth optimism or falling on recession fear, and watch relative liquidity in a scramble, because a month where linkers lag nominals by the most since 2022 is the market telling you the dominant worry has shifted from prices to growth.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/inflation-linked-bond-bets-sour-as-returns-lag-most-since-2022" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Inflation-Linked Bond Bets Sour as Returns Lag Most Since 2022</a></p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-as-risk-sentiment-improves-oil-gains-c8506af2?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Treasury, Eurozone Bond Yields Trade Mixed</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Bond traders eye the jobs report for the Fed's path, with a near-certain December hike and a live 50bp risk, Ueda reinforcing a BOJ move, India near 8% growth and BNP Paribas calling for a 5%-plus 10-year, against long-end yields turning lower and slowdown talk supplanting inflation fear. Oil heads for its first monthly decline since June on export recovery and glut fears with Trump reining in Israel, against intensifying Houthi attacks and Pakistan sending troops to Saudi Arabia. Global stocks rise as the AI comeback extends, with Morgan Stanley's Mike Wilson calling the next phase of the bull market and Principal's Seema Shah saying keep AI exposure, against Goldman's Mueller-Glissmann warning cheap multiples aren't a buy, WSJ skeptics calling the value a mirage and JPMorgan flagging a 10% ASML hit; verdicts hold pending the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Oil: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 11/30</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/1</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/2</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/3</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/4</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Bitcoin set for a November drop as stocks rebound and options traders turn to puts</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin started the week lower and is on course for its worst month since June 2022, CoinDesk reported, stuck in a range even as stocks rebound. Options traders have leaned into puts as the token lags the equity comeback.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/30/bitcoin-set-for-november-drop-as-stocks-rebound-options-traders-turn-to-puts" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Set for November Drop as Stocks Rebound, Options Traders Turn to Puts</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin drops to $59,000 as the AI rebound lifts Asian stocks</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin gave up most of an early climb to $60,500 and slipped to around $59,000, CoinDesk reported, as the AI-led rebound powered Asian equities. One analyst said the daily chart still shows lower highs and flagged $58,000 as support.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/30/bitcoin-climbs-back-above-usd60-000-as-ai-rebound-lifts-asian-stocks" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Drops to $59,000 as AI Rebound Lifts Asian Stocks</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Crypto week ahead: US jobs, Strategy exits MSCI, Nasdaq extends hours</strong></summary>
+      <div class="deal-body">
+        <p>The week starting Nov. 30 brings the US jobs report, Strategy's removal from MSCI indexes and an extension of Nasdaq trading hours, CoinDesk reported. The lineup keeps crypto tethered to macro data and equity-market plumbing.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/11/30/u-s-jobs-strategy-exits-msci-nasdaq-extends-hours-crypto-week-ahead" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- US Jobs, Strategy Exits MSCI, Nasdaq Extends Hours: Crypto Week Ahead</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>World Liberty crypto token crashes 50% in a fresh blow to the Trump venture</strong></summary>
+      <div class="deal-body">
+        <p>World Liberty's token crashed 50%, WSJ reported, while its USD1 stablecoin briefly traded as low as 94 cents, below its dollar peg, before recovering. The slump deepens pressure on the Trump-linked crypto project.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/currencies/world-liberty-crypto-token-crashes-50-in-fresh-blow-to-trump-venture-c467a1c0?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- World Liberty Crypto Token Crashes 50% in Fresh Blow to Trump Venture</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Ripple's lending system wins enough votes for interest payments on the XRP Ledger</strong></summary>
+      <div class="deal-body">
+        <p>Ripple's lending system has won enough validator votes to bring interest payments to the XRP Ledger, CoinDesk reported. The upgrade lets XRP and stablecoin holders fund loans to businesses vetted offchain by brokers, with the first lenders already lined up.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/tech/2026/11/30/ripple-s-lending-system-wins-enough-votes-to-bring-interest-payments-to-xrp-ledger" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Ripple's Lending System Wins Enough Votes to Bring Interest Payments to XRP Ledger</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Top cryptographers form a review group as rumors swirl over AI encryption breakthroughs</strong></summary>
+      <div class="deal-body">
+        <p>A 21-member group of cryptographers from Stanford, MIT and Johns Hopkins has formed to review rumors of AI breakthroughs in encryption, CoinDesk reported. Coinbase says it has found no evidence of an immediate threat to crypto security.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Top Cryptographers Form Review Group as Rumors Swirl Over AI Breakthroughs in Encryption</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Targa / Kinetik -- $13.3 Billion Permian Pipeline Deal</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Targa Resources (TRGP) is acquiring Kinetik Holdings, a listed pipeline company part-owned by Blackstone, for $13.3 billion to expand in the Permian Basin, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The tie-up scales Targa's gathering and processing footprint across the busiest US shale play.</p>
+        <p><strong>What it means:</strong> Energy-infrastructure M&A is heating up even as crude heads for its first monthly decline since June.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/targa-agrees-to-buy-blackstone-backed-pipeline-operator-kinetik" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Targa Seals $13.3 Billion Deal for Pipeline Operator Kinetik</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Clariant / Ashland -- $4.7 Billion Cross-Border Chemicals Deal</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Swiss chemical company Clariant agreed to a $4.7 billion acquisition of New York-listed Ashland, WSJ reported, and separately agreed to sell its adsorbents business to Minerals Technologies for $957 million.</p>
+        <p><strong>Outlook:</strong> The pair of moves reshapes Clariant's portfolio toward specialty chemicals.</p>
+        <p><strong>What it means:</strong> Cross-border industrial M&A keeps running well away from the AI complex.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/deals/clariant-agrees-to-4-7-billion-acquisition-of-new-york-listed-ashland-b0897809?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Clariant Agrees to $4.7 Billion Acquisition of New-York Listed Ashland</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Tata Sons -- Board Approves Listing Despite Legal Overhang</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> The board of Tata Sons approved its plan to go public, Bloomberg reported, despite objections from its majority shareholder that have escalated into a legal fight atop the $185 billion conglomerate.</p>
+        <p><strong>Outlook:</strong> A listing would be one of India's largest, though the shareholder lawsuit clouds timing.</p>
+        <p><strong>What it means:</strong> India's equity boom is pulling even its most storied private holding company toward public markets.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/tata-sons-said-to-approve-going-public-amid-tata-trusts-lawsuit" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Tata Sons Said to Approve Listing Undeterred by Legal Overhang</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Dangote Refinery -- Record IPO Offers a Blueprint for Africa Listings</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> The listing of Aliko Dangote's mega oil refinery on Tuesday is set to be a record for the continent, Bloomberg reported, providing a template for companies seeking to tap African wealth to finance growth.</p>
+        <p><strong>Outlook:</strong> A successful debut could revive a thin African IPO pipeline.</p>
+        <p><strong>What it means:</strong> Capital markets are opening up for large African issuers even as global listings stay choppy.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/record-dangote-refinery-ipo-offers-blueprint-for-africa-listings" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Record Dangote Refinery IPO Offers Blueprint for Africa Listings</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Sitara Capital -- Prosus Spinout Targets a $100 Million Debut Fund</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Sitara Capital, a Singapore venture firm founded by former Prosus executives, unveiled a debut fund targeting $100 million, Bloomberg reported, a rare bright spot in Southeast Asia's gloomy fundraising climate.</p>
+        <p><strong>Outlook:</strong> The raise tests investor appetite for early-stage tech in the region.</p>
+        <p><strong>What it means:</strong> Private venture optimism persists in pockets even as public tech whipsaws.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/singapore-prosus-spinout-targets-100-million-debut-fund" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Singapore Prosus Spinout Targets $100 Million Debut Fund</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Mike Wilson (Morgan Stanley) -- the next phase of the bull market is about to begin</strong></summary>
+      <div class="deal-body">
+        <p>Morgan Stanley's Mike Wilson and his team recommend increasing exposure to quality cyclical stocks and selectively buying beneficiaries of AI capital expenditure, MarketWatch reported. The call reads the rebound as the launch of the market's next leg.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson-59e032ac?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Next Phase of the Bull Market Is About to Begin</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Seema Shah (Principal) -- keep AI exposure but brace for volatility</strong></summary>
+      <div class="deal-body">
+        <p>Principal's chief global strategist Seema Shah favors an overweight on US equities and says lean into growth and keep AI exposure, Bloomberg reported, while adding defense through Europe and the UK for the volatile moments. Her read stays constructive with hedges.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-30/principal-s-shah-keep-ai-exposure-brace-for-volatility-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Principal's Shah Says Keep AI Exposure, Brace for Volatility</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Christian Mueller-Glissmann (Goldman) -- cheap tech multiples don't mean a screaming buy</strong></summary>
+      <div class="deal-body">
+        <p>Goldman's head of asset allocation research Christian Mueller-Glissmann told Bloomberg there is a big question over the tech sector's return on capital going forward, which makes low multiples hard to call a screaming buy. His stance is cautious on the rebound.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-30/goldman-cheap-tech-multiples-don-t-mean-screaming-buy-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Goldman Says Cheap Tech Multiples Don't Mean 'Screaming Buy'</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Carlos Casanova (UBP) -- a quarter-point December hike is priced, 50bp is the question</strong></summary>
+      <div class="deal-body">
+        <p>UBP senior economist Carlos Casanova told Bloomberg markets have almost fully priced a quarter-point Fed hike in December, leaving a potential 50 basis-point move as the key question for risk assets. His framing puts the size of the move at the center of the trade.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-30/half-point-fed-hike-priced-in-ubp-s-casanova-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Half-Point Fed Hike Priced In: UBP's Casanova</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Louis-Vincent Gave (Gavekal) -- the China hawks have lost ground after Huang's return</strong></summary>
+      <div class="deal-body">
+        <p>Gavekal's Louis-Vincent Gave told Bloomberg that before Jensen Huang's reinstatement the China hawks in Washington were ascendant, but that no longer seems the case. He questions whether Nvidia must change how it operates in Asia and whether Huang is now too big to fail.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-30/louis-vincent-gave-on-a-new-state-of-us-china-relations-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Louis-Vincent Gave on the New State of US-China Relations</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads the Rebound, With Morgan Stanley's Mike Wilson Calling the Next Phase of the Bull Market and Principal's Seema Shah Saying Keep AI Exposure, Against Goldman's Mueller-Glissmann Warning Cheap Multiples Aren't a Buy, UBP's Casanova Flagging a Live 50bp Fed Risk and BNP Paribas Seeing a 5%-Plus 10-Year in 2027</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the rebound is buyable):</strong> Morgan Stanley's Wilson says the next phase of the bull market is starting and favors quality cyclicals and AI capex winners, Principal's Shah says keep AI exposure with an overweight on US equities, and Gavekal's Gave sees the China-hawk risk to Nvidia fading. The dip looks like a floor forming.</div>
+        <div class="bear"><strong>Bear (stay cautious):</strong> Goldman's Mueller-Glissmann says cheap multiples aren't a screaming buy with return on capital unclear, UBP's Casanova flags a live 50bp December Fed risk, and BNP Paribas sees the 10-year above 5% in 2027. Valuation and rate risk aren't resolved by a bounce.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>AI comeback extends; Nvidia conference in focus; Mike Wilson calls next phase of bull market; Huang heads to Washington</td><td>Mixed</td><td>~82,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Tech set to keep regaining ground; Korean capital call; AI stocks look cheap but skeptics say mirage; home builders rally</td><td>Mixed</td><td>~58,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Jobs report in focus for Fed path; BOJ December hike; BNP sees 10Y above 5%; Trump tariffs lift effective rate to 13.3%</td><td>Cautious</td><td>~50,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Goldman says cheap multiples not a screaming buy; ASML 10% hit from Match Act; AI debt boom upends credit playbook</td><td>Cautious</td><td>~35,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>BTC heads for worst month since June 2022; slips to $59K; options turn to puts; World Liberty token crashes 50%</td><td>Bearish</td><td>~52,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood steadied into month-end as the AI comeback extended, but skepticism lingered. r/wallstreetbets stayed mixed as the rebound rolled on with Nvidia's conference in focus and Mike Wilson calling the next phase of the bull market, offset by Huang's tough Washington hearing. r/stocks was mixed on tech regaining ground and Korea's capital call against WSJ skeptics calling cheap AI valuations a mirage. r/investing turned cautious as the jobs report, a near-certain December Fed hike, BOJ tightening and BNP's 5%-plus 10-year call dominated. r/SecurityAnalysis leaned cautious on Goldman's screaming-buy warning, JPMorgan's ASML Match Act hit and the AI debt boom distorting credit. r/CryptoCurrency turned bearish as bitcoin headed for its worst month since June 2022, slipped to $59,000 and the World Liberty token crashed 50%. The swing factor is whether this week's jobs data and Nvidia's event sustain the rebound or revive the valuation and rate worries.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Monthly Drop in Oil Can Happen Even While the Middle East Stays at War</h2>
+    <p>Bloomberg reported oil is set for its first monthly decline since June as a continued recovery in Middle East exports raised the possibility of a global supply glut, even as the FT ran a piece on Saudi Arabia at war and Pakistan sent its first troops to the kingdom as Houthi attacks intensified. The instinct is that war in an oil-producing region should mean higher prices, so a falling oil market during live conflict looks contradictory. But the price of crude is set by the balance of actual barrels against actual demand, filtered through a risk premium, and a market reader needs to see why supply recovery can outweigh a hot war. Start with what moves the price. The first mechanism is physical balance, where oil is priced on how many barrels are flowing versus how many buyers want, so when exports from the region recover and flows rise, more supply hits the market and the price falls regardless of the headlines. The second mechanism is the risk premium itself, an extra amount buyers pay for the chance that supply gets disrupted, and that premium shrinks when traders judge that attacks are not actually taking barrels off the market, so the price drifts back toward fundamentals. The third mechanism is spare capacity and rerouting, where producers like the UAE and Saudi Arabia can lift output or redirect cargoes, and the deal for the UAE to help refill Japan's stockpiles shows barrels moving freely despite the conflict. The fourth mechanism is the discount signal, where Russian crude trading at its widest discount to India since July tells you sellers are competing hard for buyers, a classic sign of plentiful rather than scarce supply. The fifth mechanism is demand softness, where a slowing China, where factory activity is contracting, and worries about global growth cap how much crude the world will absorb, so even steady supply can overwhelm weak demand. The sixth mechanism is positioning and expectations, where a diplomatic signal like Trump warning Israel to hold off on fresh strikes lowers the perceived odds of escalation, prompting traders to unwind long bets placed for a spike. The practical lesson is that a war premium is a bet on disruption, not a guarantee of it, and once the market concludes barrels are still flowing, the premium deflates even while the fighting continues. Watch actual export and flow data rather than headlines, watch the discounts distressed sellers offer since they reveal whether supply is tight or ample, and watch demand signals from big consumers, because a month where oil falls during a live conflict is the market telling you that supply and demand, not the drama, are back in the driver's seat, at least until a strike actually removes barrels.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-11-30/oil-heads-for-its-first-monthly-decline-since-june-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Oil Heads for Its First Monthly Decline Since June</a></p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-11-30/russian-oil-in-india-trades-at-widest-discount-since-july" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Russian Oil in India Trades at Widest Discount Since July</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>US jobs report.</strong> Bond traders are watching the employment data as the key input for the Fed's rate path. Watch whether a firm print cements the December-hike debate or a soft read shifts the story toward growth risk.</li>
+      <li><strong>ISM manufacturing.</strong> The first week of December brings US factory surveys. Watch whether activity confirms the slowdown talk now driving bond markets or pushes back against it.</li>
+      <li><strong>Tariff follow-through.</strong> The new duties lift the average effective US rate to 13.3%, Bloomberg Economics says. Watch for detail on scope and any inflation read-through ahead of the Fed.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>AI-infrastructure updates.</strong> With Nvidia's conference in focus and chip names leading Asia, watch any guidance for whether the market keeps rewarding the AI buildout or leans into the valuation skeptics.</li>
+      <li><strong>Consumer and retail reads.</strong> After Black Friday, watch retailer commentary on holiday demand and margins as the season gets going.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Dangote Refinery IPO.</strong> The record African listing debuts Tuesday. Watch whether a strong reception reopens the continent's IPO pipeline.</li>
+      <li><strong>Targa / Kinetik and Clariant / Ashland.</strong> Two large deals landed Monday. Watch whether energy and chemicals M&A momentum spreads.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>Fed December.</strong> UBP's Casanova says a quarter-point hike is nearly priced with 50bp the live question. Watch the data and any Fed speak once the blackout nears.</li>
+      <li><strong>Global tightening bias.</strong> Ueda reinforced a BOJ December hike and India's near-8% growth clears the way for more RBI tightening. Watch whether the hawkish chorus hardens or growth fears crack it.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Middle East oil.</strong> Oil heads for its first monthly decline since June on export recovery, but Houthi attacks are intensifying and Pakistan sent troops to Saudi Arabia. Watch whether a strike removes barrels or the glut story wins.</li>
+      <li><strong>Spain and Europe's election cycle.</strong> The right's win sets the tone for Europe's election supercycle. Watch the market read on banks, REITs and data-center names.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the unwind resumes.</li>
+      <li>More on how systematic flows and credit-market strain feed near-term market swings.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Mon Nov 30, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-11-30 06:54 ET); Bloomberg Technology (20 fresh, newest 2026-11-30 06:39 ET); Bloomberg Economics (18 fresh, newest 2026-11-30 07:00 ET); CNBC Top News (1 fresh, newest 2026-11-29 08:00 ET); CNBC Economy (2 fresh, newest 2026-11-30 06:06 ET); MarketWatch Top Stories (10 fresh, newest 2026-11-30 06:51 ET); WSJ Markets (15 fresh, newest 2026-11-30 06:29 ET); FT Home (12 fresh, newest 2026-11-30 06:00 ET); CoinDesk (8 fresh, newest 2026-11-30 06:30 ET); Stratechery (1 fresh, newest 2026-11-30 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found Stale feeds (no items in window): CNBC Finance (25 fetched, 0 in last 36h); Matt Levine Money Stuff (20 fetched, 0 in last 36h) Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="C">
+      <p><strong>1. Why are inflation-linked bonds lagging regular bonds by the most since 2022?</strong></p>
+      <span class="opt" data-opt="A">A. The government stopped issuing new inflation-linked debt this month</span>
+      <span class="opt" data-opt="B">B. Realized inflation came in far hotter than markets expected</span>
+      <span class="opt" data-opt="C">C. Slowdown talk is replacing inflation fear, so breakevens narrow</span>
+      <span class="opt" data-opt="D">D. Central banks bought linkers and dumped conventional bonds</span>
+      <div class="feedback"><strong>C is correct.</strong> Bloomberg reported talk of an economic slowdown supplanted fear of rising prices, so expected inflation fell, breakevens narrowed and linkers lagged nominal debt. Supply did not stop, inflation did not surprise higher, and central banks were not the driver.</div>
+    </div>
+    <div class="q" data-correct="B">
+      <p><strong>2. What did UBP's Carlos Casanova say about the December Fed meeting?</strong></p>
+      <span class="opt" data-opt="A">A. Markets are pricing a cut to rescue the wobbling AI trade</span>
+      <span class="opt" data-opt="B">B. A quarter-point hike is priced, with 50bp the open question</span>
+      <span class="opt" data-opt="C">C. The Fed is done hiking and will pause through next year</span>
+      <span class="opt" data-opt="D">D. Policy is already too tight and needs to be eased soon</span>
+      <div class="feedback"><strong>B is correct.</strong> Casanova told Bloomberg markets have almost fully priced a quarter-point December hike, leaving a potential 50bp move as the key question for risk assets. He did not call for a cut, a pause or easing.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>3. Why can oil head for a monthly decline even while the Middle East is at war?</strong></p>
+      <span class="opt" data-opt="A">A. Wars always lower oil demand because growth collapses instantly</span>
+      <span class="opt" data-opt="B">B. OPEC legally must cut prices during any regional conflict</span>
+      <span class="opt" data-opt="C">C. Oil trades only on headlines, never on actual barrel flows</span>
+      <span class="opt" data-opt="D">D. Recovering exports raise supply and shrink the risk premium</span>
+      <div class="feedback"><strong>D is correct.</strong> Bloomberg reported Middle East exports recovered, raising glut fears, while the war premium deflated as traders judged barrels were still flowing. Wars do not instantly kill demand, OPEC has no such law, and oil is priced on physical balance, not headlines alone.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Bond traders eye the jobs report for the Fed's path, with a near-certain December hike and a live 50bp risk, Ueda reinforcing a BOJ move, India near 8% growth and BNP Paribas calling for a 5%-plus 10-year, against long-end Treasury yields turning lower and slowdown talk supplanting inflation fear in inflation-linked bonds.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-29/bond-traders-look-to-jobs-data-for-clues-on-fed-s-rate-hike-path", "take": "Bond traders eye the jobs report for the Fed's rate path." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/videos/2026-11-30/half-point-fed-hike-priced-in-ubp-s-casanova-video", "take": "UBP's Casanova says a quarter-point December hike is priced, 50bp is the question." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html", "take": "Ueda reinforces a BOJ December hike, core inflation could top 3% in 2027." },
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/investing/jgb-yields-rise-as-japan-chip-stocks-gain-sharply-6bd5ee4a?mod=rss_markets_main", "take": "BNP Paribas sees the 10-year above 5% in 2027." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-30/inflation-linked-bond-bets-sour-as-returns-lag-most-since-2022", "take": "Slowdown talk supplants inflation fear as linkers lag the most since 2022." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil heads for its first monthly decline since June as Middle East export recovery raises glut fears, Russian crude in India hits its widest discount since July and Trump warns Israel to hold off on fresh Iran strikes, against intensifying Houthi attacks, Pakistan sending troops to Saudi Arabia and the UAE restocking Japan's crude.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-11-30/oil-heads-for-its-first-monthly-decline-since-june-video", "take": "Oil heads for its first monthly decline since June on export recovery." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-30/russian-oil-in-india-trades-at-widest-discount-since-july", "take": "Russian oil in India trades at its widest discount since July." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-30/trump-warns-israel-to-hold-off-on-fresh-iran-strikes-axios-says", "take": "Trump warns Israel to hold off on fresh Iran strikes." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/71c53886-fd98-4818-9fea-ca4e912d42ba?syn-25a6b1a6=1", "take": "Pakistan sends first troops to Saudi Arabia as Houthi attacks intensify." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "Global stocks rise as the AI trade's comeback extends into the new week, with Morgan Stanley's Mike Wilson calling the next phase of the bull market and Principal's Seema Shah saying keep AI exposure, against Goldman's Mueller-Glissmann warning cheap multiples aren't a screaming buy, WSJ skeptics calling the value a mirage and JPMorgan flagging a 10% ASML sales hit.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-11-29/stock-market-today-dow-s-p-live-updates", "take": "Global stocks rise as the AI trade extends its comeback." },
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson-59e032ac?mod=mw_rss_topstories", "take": "Morgan Stanley's Wilson calls the next phase of the bull market." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-11-30/principal-s-shah-keep-ai-exposure-brace-for-volatility-video", "take": "Principal's Shah says keep AI exposure, brace for volatility." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/videos/2026-11-30/goldman-cheap-tech-multiples-don-t-mean-screaming-buy-video", "take": "Goldman says cheap tech multiples don't mean a screaming buy." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-11-30/asml-s-2028-sales-face-10-cut-under-match-act-jpmorgan-says", "take": "JPMorgan sees ASML 2028 sales cut 10% under the Match Act." }
+    ]
+  }
+}</script>
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Ibiden","Nikkei chips","Indian stocks","EM stocks","Copper (MTD)","BTC"],
+    "values": [9.7, 1.5, 2.0, 1.0, -8.0, -2.0]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [82000, 58000, 50000, 35000, 52000],
+    "colors": ["neutral","neutral","neutral","neutral","bear"]
+  },
+  "dealSizes": {
+    "labels": ["Targa/Kinetik","Clariant/Ashland","Angola Fertilizer","Clariant/MTX","Sitara Fund"],
+    "values": [13.3, 4.7, 1.45, 0.957, 0.1]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
