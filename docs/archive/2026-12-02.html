@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Wed Dec 2, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-02</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Wednesday, December 2, 2026</h1>
+    <div class="meta">
+      <p>Markets open Wednesday mourning Warren Buffett, who died at 96, with tributes pouring in across Wall Street and Asia. The AI rebound that carried into December stalled overnight after Nvidia chief Jensen Huang's marathon congressional testimony, and strong US job openings pushed Treasury yields and Fed rate-hike bets higher into next week's meeting. Oil climbed while European gas buffers drained at their fastest pace in a decade.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "A global stock rally fueled by renewed enthusiasm for the AI trade began to falter after US lawmakers grilled Nvidia CEO Jensen Huang for 11 hours over diverted chips and an affair with an alleged Chinese spy, with Huang admitting under oath that Nvidia AI chips were smuggled into China and lawmakers accusing him of wilful blindness, leaving investors split between BlackRock turning bullish and neocloud names soaring against DOJ subpoenas, a disappointing Marvell forecast and John Authers listing five signs a bubble is ready to burst",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "Stocks Decline After Huang Testimony, Oil Climbs", "angle": "Reads the lawmakers' comments on Huang as the swing factor that cast doubt on the sector's recovery.", "lean": -30, "pull": "A global stock rally fueled by renewed enthusiasm for the AI trade began to falter after US lawmakers' comments about Nvidia CEO Jensen Huang cast doubt on the sector's recovery."},
+        {"outlet": "WSJ", "headline": "Asian Equities Off Their Highs After Nvidia CEO's Testimony", "angle": "Frames the testimony as raising the prospect of more regulatory scrutiny on the chipmaker.", "lean": -20, "pull": "Asian equities pared their gains as Jensen Huang's congressional testimony raised concerns there could be more regulatory scrutiny on the chip maker."},
+        {"outlet": "Financial Times", "headline": "Jensen Huang Admits Nvidia Chips Were Smuggled Into China", "angle": "Leans bearish on governance, highlighting the wilful-blindness charge from the committee chair.", "lean": -40, "pull": "Foreign affairs committee chair said the reinstated boss had demonstrated wilful blindness in the Congressional hearing."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasuries Extend Their Selloff as Strong US Job Openings Lift Yields and Fed Rate-Hike Bets Into Next Week's Meeting, With Sticky Korean Inflation and an Agile Hawkish RBA Against Apollo's Torsten Slok Warning a December Hike Would Be a Big Mistake, the BOE's Sarah Breeden Saying a Hike Isn't a Done Deal, Poland Holding Rates, Swiss Inflation Cooling and Australian Growth Missing</h3>
+      </div>
+      <p>The rates tape kept selling off as the US labor data came in firm. Bloomberg reported gold held a decline as strong US jobs data pushed the dollar and Treasury yields higher, affirming bets for a Fed rate hike next week, and WSJ said Treasurys extended their selloff in Asia as rallying equities and hike expectations weighed on bonds. The hawkish case got a data anchor: Bloomberg said US job openings rose in October to the highest in more than two years as layoffs fell, South Korea's inflation stayed sticky even as the BOK keeps a tightening bias, and RBA Governor Michele Bullock said the bank must stay agile with inflation still uncomfortably high. But the dovish pushback is just as named. Bloomberg reported Apollo's chief economist Torsten Slok said the Fed risks a big mistake with a December hike that could dent growth, BOE Deputy Governor Sarah Breeden said another UK hike is not a done deal, Poland's central bank is set to hold and push tightening into 2027, Swiss inflation slowed for the first time in four months, and Australia's growth missed at 1.9%. One camp sees firm demand cementing a hike; the other sees policymakers risking an overtightening error.</p>
+      <p>The bull read is Apollo's Slok warning a December hike would be a mistake, the BOE's Breeden calling a hike no done deal, Poland holding, cooling Swiss inflation and an Australian growth miss. The bear read is US job openings at a two-year-plus high, falling layoffs, sticky Korean inflation and the RBA still leaning hawkish.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the hike case is overstated):</strong> Apollo's Torsten Slok says a December hike risks a big mistake, the BOE's Sarah Breeden says another hike isn't a done deal, Poland is holding and pushing tightening into 2027, Swiss inflation cooled for the first time in four months, and Australian growth missed at 1.9%. The slowdown signals cap yields.</div>
+        <div class="bear"><strong>Bear (firm demand keeps the pressure on):</strong> US job openings rose to the highest in more than two years and layoffs fell, gold held its drop as the dollar and Treasury yields climbed, South Korea's inflation stayed sticky with the BOK hawkish, and the RBA says it must stay agile with inflation uncomfortably high. The data keeps a floor under yields into the Fed.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-02/gold-holds-drop-as-strong-us-jobs-data-keeps-rate-hike-bets-high" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Holds Drop as Strong US Jobs Data Bolster Rate-Hike Bets</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Climbs as European Gas Buffers Drain at Their Fastest Pace in a Decade, Gulf Producers Plan to Store More Crude Near Consumers Against Future Disruptions and Trump's Diesel Deal With Putin Collapses, Against Euro-Zone Inflation Easing From a Three-Year High and Steady Energy Prices Lifting Palm Oil</h3>
+      </div>
+      <p>Crude pushed higher as the supply picture turned fragile again. Bloomberg reported oil climbed alongside the market swings around Huang's testimony, and the winter risk is building fast. Bloomberg said Europe is burning through its natural gas inventories at the fastest pace in a decade, leaving the region exposed to potential price shocks later this winter and adding strain to already struggling economies. The structural hedging is telling too: Bloomberg reported Gulf state energy giants are likely to store more oil closer to their consumers as a safeguard against future disruptions, per Energy Aspects, and the FT said Trump's diesel deal with Putin is dead in the water as the last tanker changed course, removing a relief valve for inflation. But the inflation tail is finally easing. CNBC reported euro-zone inflation cooled from a three-year high even as a rate hike still looms, and Bloomberg said palm oil rose as Chinese and Indian buying and steady energy prices improved sentiment. One camp sees the premium draining as inflation cools; the other sees thin winter buffers and lost Russian barrels ready to flip the story.</p>
+      <p>The bull read is euro-zone inflation easing from a three-year high and steady energy prices supporting sentiment. The bear read is European gas buffers plunging at the fastest pace in a decade, Gulf producers storing crude against future disruptions and Trump's Putin diesel deal collapsing.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the pressure is easing):</strong> Euro-zone inflation cooled from a three-year high, palm oil rose on steady energy prices and renewed Chinese and Indian buying, and the broad energy complex has calmed from its conflict-driven peaks. The disinflation signal is finally showing through.</div>
+        <div class="bear"><strong>Bear (winter risk is live):</strong> Europe is draining its gas buffers at the fastest pace in a decade and sits exposed to price shocks, Gulf producers are storing crude closer to consumers against future disruptions per Energy Aspects, and Trump's diesel deal with Putin collapsed as the last tanker turned away. Any supply hit lands on a thin cushion.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-02/europe-s-gas-buffers-are-plunging-at-fastest-pace-in-a-decade" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Europe's Gas Buffers Are Plunging at Fastest Pace in a Decade</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>The AI Rebound Stalls as Lawmakers Grill Nvidia's Jensen Huang for 11 Hours and He Admits Chips Were Diverted to China, With BlackRock Turning Bullish on US Stocks, Neocloud Names Soaring and Korea's Chip Exports Surging 265%, Against DOJ Subpoenas, a Disappointing Marvell Forecast, OpenAI's Stalled $20 Billion Round and John Authers Listing Five Signs a Bubble Is Ready to Burst</h3>
+      </div>
+      <p>The December comeback ran straight into Washington. Bloomberg reported a global stock rally fueled by renewed AI enthusiasm began to falter after US lawmakers accused Nvidia CEO Jensen Huang of wilful blindness toward national security, and Huang admitted under oath that the company's AI chips were diverted into China, reversing years of denials. Bloomberg added the DOJ sent Nvidia subpoenas for help in chip-smuggling probes. The bulls still have plenty to point to: the FT reported BlackRock turned bullish on US stocks after the tech selloff, MarketWatch said neocloud names like CoreWeave and Nebius soared on reassuring Huang comments and fresh AI-infrastructure deals, CNBC said Korea's November chip shipments surged 265%, and Bloomberg noted US data-center construction topped $100 billion annualized for the first time. But the caution is named too. Bloomberg reported Marvell's sales forecast disappointed, signaling AI-chip demand may not be as strong as hoped, a former Anthropic staffer criticized the firm for accelerating a dangerous AI race, CoinDesk said OpenAI is struggling to close a $20 billion round after cutting its valuation, and Bloomberg Opinion's John Authers laid out five signs a bubble is ready to burst. One camp is buying the dip; the other says the policy, demand and funding cracks are widening.</p>
+      <p>The bull read is BlackRock turning bullish, neocloud names soaring, Korea's chip exports up 265% and data-center construction over $100 billion. The bear read is Huang's wilful-blindness grilling and chip-diversion admission, DOJ subpoenas, a soft Marvell forecast, OpenAI's stalled round and Authers flagging bubble signs.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (buy the dip):</strong> BlackRock turned bullish on US stocks after the correction, neocloud names CoreWeave and Nebius soared on AI-infrastructure deals, Korea's chip exports surged 265%, and US data-center construction topped $100 billion annualized for the first time. The buildout and the demand are still real.</div>
+        <div class="bear"><strong>Bear (the cracks are widening):</strong> Lawmakers accused Huang of wilful blindness and he admitted Nvidia chips were diverted to China, the DOJ sent subpoenas, Marvell's forecast disappointed, OpenAI is struggling to close its $20 billion round at a cut valuation, and Bloomberg's John Authers lists five signs a bubble is ready to burst. A testimony can reprice the whole complex.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-01/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stocks Decline After Huang Testimony, Oil Climbs</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Stocks falter after Jensen Huang's testimony casts doubt on the AI recovery</strong></summary>
+      <div class="deal-body">
+        <p>A global stock rally fueled by renewed AI enthusiasm began to falter, Bloomberg reported, after US lawmakers' comments about Nvidia (NVDA) CEO Jensen Huang cast doubt on the sector's recovery. Oil climbed and bonds held their losses as the mood turned cautious.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stocks Decline After Huang Testimony, Oil Climbs</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Warren Buffett, the 'Oracle of Omaha,' dies at 96</strong></summary>
+      <div class="deal-body">
+        <p>Warren Buffett, the former Berkshire Hathaway (BRK.B) chairman and perhaps the most successful investor of the past six decades, died at 96, WSJ reported. Japanese investors mourned one of their market's most influential foreign backers, Bloomberg added, but expect his legacy of boosting confidence in the nation's stocks to endure.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/warren-buffett-the-oracle-of-omaha-dies-at-96-16de725d?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Warren Buffett, the 'Oracle of Omaha,' Dies at 96</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Neocloud companies soar on reassuring Huang comments and AI-infrastructure deals</strong></summary>
+      <div class="deal-body">
+        <p>Shares of neocloud companies are soaring, MarketWatch reported, as reassuring remarks from Huang and fresh deal announcements pushed names like CoreWeave and Nebius Group higher. The pocket of strength ran against the broader cooling in the AI tape.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/shares-of-neocloud-companies-are-soaring-amid-promising-news-in-the-ai-infrastructure-space-8d875e21?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Shares of Neocloud Companies Are Soaring Amid Promising News in the AI Infrastructure Space</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Corporate insiders are buying the dip again, a bullish tell</strong></summary>
+      <div class="deal-body">
+        <p>Executives bought stock in their own companies in November at the highest rate in three years, MarketWatch reported, a pattern that historically precedes stronger market returns. The insider buying lands as the AI complex whipsaws.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/corporate-insiders-are-buying-the-dip-again-and-thats-a-good-sign-for-the-stock-market-84557ecf?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Corporate Insiders Are Buying the Dip Again, and That's a Good Sign for the Stock Market</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Stock bulls look wary of betting 2026 gains on a year-end rally</strong></summary>
+      <div class="deal-body">
+        <p>One of the sharpest de-risking episodes of the year has left equity investors with a seemingly attractive rebound setup, Bloomberg reported, but little time or incentive to chase it before year-end. The hesitation shows how fragile the recovery feels.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/bulls-look-wary-of-betting-gains-on-year-end-rally-taking-stock" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stock Bulls Look Wary of Betting 2026 Gains on Year-End Rally</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Ford to end vehicle production in Germany, taking up to $2.2 billion in charges</strong></summary>
+      <div class="deal-body">
+        <p>Ford (F) will end vehicle production at its Cologne Niehl plant and take up to $2.2 billion in charges, CNBC reported, impacting about 2,300 jobs. The plant builds two electric vehicles, and the move underscores the pressure on legacy EV programs in Europe.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/01/ford-vehicle-production-germany-charges.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Ford to End Vehicle Production in Germany, Take Up to $2.2 Billion in Charges</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Black Friday and Cyber Monday spending stays strong despite inflation</strong></summary>
+      <div class="deal-body">
+        <p>Consumers kept spending at high levels through the Black Friday to Cyber Monday promotional window, CNBC reported, even with lingering concerns about the economy. The resilient read supports retail demand into the holiday season.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/01/black-friday-cyber-monday-spending.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Black Friday and Cyber Monday Spending Stays Strong Despite Inflation</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> December's rebound is being tested by Washington rather than by data. The bull case is BlackRock turning bullish, neocloud names soaring, Korea's chip exports up 265%, data-center construction over $100 billion and insiders buying the dip. The bear case is Huang's wilful-blindness grilling and chip-diversion admission, DOJ subpoenas, a soft Marvell forecast and OpenAI's stalled funding round. Watch Friday's payrolls, next week's Fed meeting and whether the regulatory overhang on Nvidia keeps weighing on sentiment.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Single Congressional Hearing Can Stall a Whole Sector's Rebound</summary>
+      <p>Bloomberg reported a global stock rally fueled by renewed AI enthusiasm began to falter after US lawmakers accused Nvidia CEO Jensen Huang of wilful blindness toward national security and he admitted under oath that the company's chips were diverted to China. The instinct is that a closed-door hearing is political theater, so an entire sector sliding on testimony looks like an overreaction to noise. But a hearing changes what investors know about future rules, and policy risk is priced long before any law passes, so a market reader needs to see why eleven hours in a Washington room can reprice a trillion-dollar complex. Start with what the price assumes. AI leaders trade on a path of uninterrupted chip sales, expanding global demand and light-touch oversight, and the first mechanism is the regulatory-anchor channel, where a national-security grilling raises the odds of tighter export controls, licensing and enforcement, each of which caps the addressable market. The second mechanism is the legal-tail repricing, where DOJ subpoenas and an admission that curbs were breached open the door to fines, restrictions and management distraction, all of which carry a real present-value cost. The third mechanism is the demand-visibility hit, where if chips were diverted to China, a chunk of recorded demand may not survive stricter enforcement, so forward revenue looks softer than the backlog suggested. The fourth mechanism is the correlation trap, where the largest AI names dominate the indexes, so a wobble in the bellwether drags the whole tape through passive flows and risk models that treat the group as one position. The fifth mechanism is the credibility discount, where a CEO conceding years of denials were wrong forces investors to widen the uncertainty band around everything else management has said. The sixth mechanism is the narrative fragility, where a rebound built on renewed confidence is only as strong as that confidence, and a fresh governance shock can puncture it faster than a data point. The practical lesson is that in a momentum trade, policy and legal risk are not background noise but direct inputs to the multiple, and a hearing that reveals enforcement teeth can do more damage than a soft quarter. Watch whether the scrutiny stays on one company or spreads to the export-control regime for the whole industry, watch whether subpoenas turn into charges or settlements, and watch whether the move sticks past a day, because a rally that fades on testimony is the market admitting how much of the price rests on an assumption that the rules will not bite.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/nvidia-s-jensen-huang-arrives-on-capitol-hill-for-questioning" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia's Huang Accused of 'Willful Blindness' by Lawmakers</a></p>
+      <p class="deal-source"><a href="https://www.ft.com/content/efe15b29-ac21-474b-aa6a-9f64c636a450?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Jensen Huang Admits Nvidia Chips Were Smuggled Into China</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Jensen Huang admits under oath that Nvidia AI chips were diverted to China</strong></summary>
+      <div class="deal-body">
+        <p>Nvidia (NVDA) CEO Jensen Huang said under oath that the company's prized AI chips were diverted into China, Bloomberg reported, reversing years of denials of any breach of US trade curbs. Lawmakers said he showed wilful blindness toward national security after leaving devices unattended around a suspected Chinese spy.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Jensen Huang Says Nvidia AI Chips Were Diverted to China</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>DOJ sent Nvidia subpoenas for help in chip-smuggling probes</strong></summary>
+      <div class="deal-body">
+        <p>US authorities are ramping up scrutiny of advanced-chip smuggling to China, Bloomberg reported, sending Nvidia (NVDA) subpoenas in recent weeks for help with ongoing criminal investigations. The legal escalation widens the overhang beyond the congressional hearing.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- DOJ Sent Nvidia Subpoenas for Help in Chip Smuggling Probes</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Marvell's sales forecast disappoints, denting AI-chip demand hopes</strong></summary>
+      <div class="deal-body">
+        <p>Marvell Technology (MRVL) gave a current-quarter sales forecast that fell short of the highest analyst estimates, Bloomberg reported, signaling demand for AI chips may not be as strong as investors hoped. The miss added to the caution around the AI hardware story.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/marvell-gives-sales-forecast-that-fails-to-hit-high-expectations" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Marvell Gives Sales Forecast That Disappoints Investors</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>OpenAI struggles to close a $20 billion round after cutting its valuation</strong></summary>
+      <div class="deal-body">
+        <p>OpenAI is seeking up to $20 billion at a $1.25 trillion valuation and has struggled to close the round, CoinDesk reported, pushing its planned IPO into the first half of 2027. The strain keeps a financing question hanging over the AI leader.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/12/01/openai-struggles-to-close-usd20-billion-round-after-cutting-valuation" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- OpenAI Struggles to Close $20 Billion Round After Cutting Valuation</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Ex-Anthropic staffer criticizes the company for accelerating the AI race</strong></summary>
+      <div class="deal-body">
+        <p>A former Anthropic staffer said he left because he believes the firm is accelerating a competitive AI race that could prove dangerous, Bloomberg reported. The critique lands a day after CEO Dario Amodei urged slower, more cautious development.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/ex-anthropic-staffer-criticizes-company-for-accelerating-ai-race" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Ex-Anthropic Staffer Criticizes Company for Accelerating AI Race</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China restricts exports of humanoid robots and underlying tech</strong></summary>
+      <div class="deal-body">
+        <p>China will impose export controls on its most powerful humanoid robots and related technology, CNBC reported, its latest move to keep homegrown tech from going overseas. Bloomberg framed the robot curbs as Xi showing Trump that China has more cards to play ahead of the next trade truce.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- China Restricts Exports of Humanoid Robots and Underlying Tech</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US data-center construction spending eclipses $100 billion annualized</strong></summary>
+      <div class="deal-body">
+        <p>Monthly US construction spending on data centers topped $100 billion on an annualized basis for the first time in October, Bloomberg reported, underscoring the AI buildout's role as an economic growth driver. The figure shows the physical investment is still accelerating even as sentiment wobbles.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/us-construction-spending-on-data-centers-eclipses-100-billion" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Construction Spending on Data Centers Eclipses $100 Billion</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Tuesday December 1, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The signal of durable demand is neocloud names soaring, Korea's chip exports up 265%, data-center construction over $100 billion and BlackRock turning bullish. The counter-signal is Huang's chip-diversion admission, DOJ subpoenas, Marvell's soft forecast and OpenAI's stalled $20 billion round. The near-term tell is whether the Nvidia regulatory overhang keeps spreading or the infrastructure spending numbers reassure buyers into next week's Fed meeting.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Gold holds its drop as strong US jobs data bolster rate-hike bets</strong></summary>
+      <div class="deal-body">
+        <p>Gold held a decline as strong US jobs data pushed the dollar and Treasury yields higher, Bloomberg reported, affirming bets for a Fed rate hike next week. WSJ added Treasurys extended their selloff in Asia as rallying equities and hike expectations weighed on bonds.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/gold-holds-drop-as-strong-us-jobs-data-keeps-rate-hike-bets-high" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Holds Drop as Strong US Jobs Data Bolster Rate-Hike Bets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US job openings rise to highest since 2024 as layoffs drop</strong></summary>
+      <div class="deal-body">
+        <p>US job openings rose in October to 7.74 million, up 214,000 from September and the highest since May 2024, CNBC reported, while layoffs fell. The firm read points to stronger labor demand at the start of the fourth quarter and feeds the hawkish case.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/01/job-openings-report-october-2026.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Job Openings Rose in October to Highest Level in More Than Two Years</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Apollo's Torsten Slok says the Fed risks a 'big mistake' with a December hike</strong></summary>
+      <div class="deal-body">
+        <p>The Fed should keep rates steady next week to avoid a big mistake that could dent growth, Apollo chief economist Torsten Slok told Bloomberg. The call runs directly against the hike bets the jobs data have reinforced.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/apollo-s-slok-says-fed-risks-big-mistake-with-december-hike" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Apollo's Slok Says Fed Risks 'Big Mistake' With a December Hike</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Euro-zone inflation eases from a three-year high but a rate hike still looms</strong></summary>
+      <div class="deal-body">
+        <p>Euro-zone inflation eased from a three-year high, CNBC reported, though a rate hike still looms as the region digests an energy price shock tied to the Iran and Russia-Ukraine wars. The cooling print offers the ECB a little breathing room.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Euro Zone Inflation Eases From Three-Year High, but Rate Hike Still Looms</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Australia's growth slows to a more than one-year low, missing estimates</strong></summary>
+      <div class="deal-body">
+        <p>Australia's economy grew just 1.9% in the third quarter, a more than one-year low that missed estimates, CNBC reported, as rising imports eroded data-center-related spending and RBA hikes weighed. The soft print complicates the case for further tightening.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Australia's Growth Slows to More Than One-Year Low at 1.9% in Third Quarter</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Poland set to hold rates, pushing the tightening debate into 2027</strong></summary>
+      <div class="deal-body">
+        <p>Poland's central bank is set to hold rates and push a decision on potential hikes into next year, Bloomberg reported, weighing easing price pressures against slower growth and a weaker currency. The pause adds to the dovish signals running against the hawkish chorus.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/poland-to-hold-rates-with-case-for-tightening-pushed-into-2027" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Poland to Hold Rates With Case for Tightening Pushed Into 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hedge funds emerge as 'shadow dealers' in the government bond market</strong></summary>
+      <div class="deal-body">
+        <p>Governments with record borrowing needs are leaning on hedge funds, which are buying more of their bonds, Bloomberg reported, but there's no guarantee that demand endures when markets turn. The shift adds a fragility to funding just as yields climb.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/hedge-funds-emerge-as-shadow-dealers-in-government-bond-market" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Hedge Funds Emerge as 'Shadow Dealers' in Government Bond Market</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 1, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bear side points to US job openings at a two-year-plus high, falling layoffs, gold holding its drop as yields climb and sticky Korean inflation. The bull side points to Apollo's Slok warning against a December hike, the BOE's Breeden calling a hike no done deal, Poland holding, cooling Swiss inflation and an Australian growth miss. The swing factor is Friday's payrolls and next week's Fed meeting, since a firm print cements the hike debate while a soft read revives the overtightening worry.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Good Jobs News Can Be Bad News for Both Stocks and Bonds</summary>
+      <p>Bloomberg reported gold held its drop and Treasury yields rose after strong US jobs data affirmed bets for a Fed rate hike next week, and WSJ said Treasurys extended their selloff. The instinct is that a healthy labor market should be good for everything, so stocks wobbling and bonds falling on strong hiring data looks backwards. But markets price the Fed's reaction, not the raw number, and in a tightening regime good news for the economy can be bad news for asset prices, so a market reader needs to see the reaction-function channel at work. Start with what the Fed is weighing. The central bank is deciding whether to hike again, and the first mechanism is the reaction-function channel, where strong job openings and falling layoffs signal firm demand, which raises the odds the Fed keeps tightening to cool inflation, and tighter policy is a headwind for both bonds and stocks. The second mechanism is the discount-rate effect, where higher expected policy rates lift the yield used to value future cash flows, and a higher discount rate mechanically lowers the present value of stocks, hitting the longest-duration growth names hardest. The third mechanism is the bond-math channel, where rate-hike expectations push yields up and bond prices down directly, so a hawkish data point sells off Treasuries regardless of what equities do. The fourth mechanism is the real-rate squeeze, where gold and other non-yielding assets lose appeal as real rates rise, explaining why the metal held its drop even on a strong economy. The fifth mechanism is the good-news-is-bad-news regime, which only operates when inflation is the binding concern, because in a growth-scare regime the same strong data would lift stocks, so the sign of the reaction depends on what the Fed is most worried about. The sixth mechanism is the positioning overlay, where investors who had leaned toward rate cuts must unwind those bets when data surprise hawkish, amplifying the move across both markets. The practical lesson is that in a tightening regime, the market trades the policy implication of data, not the data itself, so a strong labor print can pressure stocks and bonds at once by pulling the Fed toward another hike. Watch whether the Fed's dominant worry is inflation or growth since that sets the sign of the reaction, watch real yields and the dollar for confirmation of the hawkish read, and watch whether a single strong number shifts rate-cut odds, because a day where good jobs news sinks both stocks and bonds is the market repricing the Fed, not doubting the economy.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/us-job-openings-rise-to-highest-in-more-than-two-years" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Job Openings Rise to Highest Since 2024, Layoffs Drop</a></p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-amid-equity-optimism-fed-rate-hike-outlook-37c8f46b?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Treasury Yields Rise Amid Equity Optimism, Fed Rate-Hike Outlook</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Treasuries extend their selloff as strong US job openings lift yields and Fed rate-hike bets into next week's meeting, with sticky Korean inflation and a hawkish RBA, against Apollo's Torsten Slok warning a December hike would be a mistake, the BOE's Sarah Breeden calling a hike no done deal, Poland holding and cooling Swiss inflation. Oil climbs as European gas buffers drain at the fastest pace in a decade and Trump's diesel deal with Putin collapses, against euro-zone inflation easing from a three-year high. The AI rebound stalls as lawmakers grill Nvidia's Jensen Huang and he admits chips were diverted to China, with BlackRock turning bullish and neocloud names soaring, against DOJ subpoenas, a soft Marvell forecast and John Authers flagging bubble signs; verdicts hold pending the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Oil: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 11/30</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/1</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/2</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/3</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/4</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Bitcoin whipsaws around $60,000 as Nvidia scrutiny stalls the AI rebound</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin swung between $59,500 and $61,400, CoinDesk reported, as Asian stocks reversed early gains on the Huang testimony and one analyst said November's ETF outflows show institutional demand has dried up. The token is tracking the AI tape's hesitation.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/12/02/bitcoin-whipsaws-around-usd60-000-as-nvidia-scrutiny-stalls-the-ai-rebound" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Whipsaws Around $60,000 as Nvidia Scrutiny Stalls the AI Rebound</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin bounces above $61,000 after its worst month since 2022 as ETF outflows hit a ninth day</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin advanced 2.6% off an overnight low near $57,800 as leverage returned and stocks barely moved, CoinDesk reported, rebounding from its worst month since 2022 even as ETF outflows reached a ninth straight day. The bounce looks fragile with corporate accumulation stalled.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/12/01/bitcoin-bounces-above-usd61-000-after-worst-month-since-2022-as-etf-outflows-hit-ninth-day" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Bitcoin Bounces Above $61,000 After Worst Month Since 2022; ETF Outflows Hit Ninth Day</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hedge funds have dumped their bitcoin shorts, and it's not necessarily bullish</strong></summary>
+      <div class="deal-body">
+        <p>A drop in CME futures shorts looks bullish on the surface, CoinDesk reported, but it mostly reflects the unwinding of a popular arbitrage trade that is also draining bitcoin ETFs. The flow signals de-risking rather than fresh conviction.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/12/02/hedge-funds-have-dumped-their-bitcoin-shorts-and-its-not-necessarily-bullish" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Hedge Funds Have Dumped Their Bitcoin Shorts and It's Not Necessarily Bullish</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC</strong></summary>
+      <div class="deal-body">
+        <p>Trump Media & Technology Group repaid $883.5 million in convertible notes by borrowing $450 million against its bitcoin, CoinDesk reported, and said it will look to turn more of its holdings into cash to fund operations. The move unwinds part of its crypto treasury bet.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Trump Media Borrows $450 Million Against Its Bitcoin to Pay Off Debt</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>WLFI surges as World Liberty Financial cuts ties with the Dolomite lending pool</strong></summary>
+      <div class="deal-body">
+        <p>World Liberty Financial said it repaid all debt secured by its WLFI token and withdrew all WLFI collateral from the Dolomite lending pool without selling any tokens, CoinDesk reported, sending the token higher. The move reverses last week's record-low slide.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/business/2026/12/01/wlfi-surges-as-trump-backed-world-liberty-financial-cuts-ties-with-dolomite-lending-pool" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- WLFI Surges as Trump-Backed World Liberty Financial Cuts Ties With Dolomite Lending Pool</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Binance serves North Korean hackers a court order via 23,444 tiny bitcoin payments</strong></summary>
+      <div class="deal-body">
+        <p>Binance served legal notices to North Korean hackers through 23,444 tiny bitcoin payments, CoinDesk reported, tracing the addresses and finding 94% already empty while 19 still held about $1.1 billion in bitcoin stolen in October. The novel delivery method tests how courts reach anonymous actors.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/markets/2026/12/02/binance-serves-north-korean-hackers-a-court-order-via-23-444-tiny-bitcoin-payments" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Binance Serves North Korean Hackers a Court Order via 23,444 Tiny Bitcoin Payments</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Lunate -- Targeting a $23 Billion Flagship Fundraise</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Abu Dhabi's Lunate is looking to raise at least $23 billion for its flagship funds, Bloomberg reported, with firms around the world expressing interest in backing them.</p>
+        <p><strong>Outlook:</strong> The raise would cement Lunate among the largest alternative managers to emerge from the Gulf.</p>
+        <p><strong>What it means:</strong> Sovereign-linked capital keeps scaling up even as public markets wobble.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-02/lunate-targets-new-fundraise-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Lunate Targets New Fundraise</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Softbank / BAT -- $1.5 Billion Equity Deal Boom Extends India's Revival</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> India's equity capital markets are extending their revival into December, Bloomberg reported, with almost $1.5 billion in block trades and institutional share sales this week led by Softbank and British American Tobacco.</p>
+        <p><strong>Outlook:</strong> Record foreign buying has fueled a rally that is now feeding a wave of secondary selling.</p>
+        <p><strong>What it means:</strong> India remains the standout destination for global equity flows.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/softbank-bat-headline-1-5-billion-equity-deal-boom-in-india" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Softbank, BAT Headline $1.5 Billion Equity Deal Boom in India</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Gold Fields / Northern Star -- Sweetened Cash Bid for Australia's Biggest Gold Miner</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Gold Fields sweetened its takeover bid for Northern Star Resources, Bloomberg reported, lifting the cash component of an earlier offer that the target had rejected.</p>
+        <p><strong>Outlook:</strong> The move tests whether a richer cash mix can bring the Australian miner to the table.</p>
+        <p><strong>What it means:</strong> Gold's strength is driving consolidation across the mining sector.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/gold-fields-raises-cash-part-of-bid-for-gold-miner-northern-star" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Fields Raises Cash Part of Bid for Miner Northern Star</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Uphold / DLT Finance -- Buying Into Europe's Tokenized-Securities Market</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Uphold agreed to buy DLT Finance, CoinDesk reported, expanding into regulated tokenized securities for European banks, brokers and fintechs.</p>
+        <p><strong>Outlook:</strong> The deal positions Uphold as tokenized stocks become a new exchange battleground, with WSJ reporting the NYSE and Nasdaq racing into the same space.</p>
+        <p><strong>What it means:</strong> Traditional and crypto rails are converging on tokenized assets.</p>
+        <p class="deal-source"><a href="https://www.coindesk.com/business/2026/12/01/uphold-buys-dlt-finance-to-expand-into-regulated-tokenized-securities-in-europe" target="_blank" rel="noopener noreferrer">Source: CoinDesk -- Uphold Buys DLT Finance to Expand Into Regulated Tokenized Securities in Europe</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Ford -- $2.2 Billion in Charges as It Ends German Vehicle Production</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Ford will end vehicle production at its Cologne Niehl plant and take up to $2.2 billion in charges, CNBC reported, affecting about 2,300 jobs tied to two electric vehicles.</p>
+        <p><strong>Outlook:</strong> The retrenchment reflects weak European EV demand and high local costs.</p>
+        <p><strong>What it means:</strong> Legacy automakers keep shrinking money-losing EV programs abroad.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/01/ford-vehicle-production-germany-charges.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Ford to End Vehicle Production in Germany, Take Up to $2.2 Billion in Charges</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>BlackRock -- turns bullish on US stocks after the tech selloff</strong></summary>
+      <div class="deal-body">
+        <p>BlackRock turned bullish on US stocks following the tech selloff, the FT reported, after downgrading its view in October. The world's biggest investment group now thinks broader AI adoption has boosted the market's appeal.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/de7565ef-fda3-454b-9ca0-894ae2c43bda?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- BlackRock Turns Bullish on US Stocks Following Tech Sell-Off</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Torsten Slok (Apollo) -- says the Fed risks a 'big mistake' with a December hike</strong></summary>
+      <div class="deal-body">
+        <p>Apollo chief economist Torsten Slok said the Fed should keep rates steady next week to avoid a big mistake that could dent growth, Bloomberg reported. The call pushes back on the hike bets the strong jobs data have reinforced.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/apollo-s-slok-says-fed-risks-big-mistake-with-december-hike" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Apollo's Slok Says Fed Risks 'Big Mistake' With a December Hike</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Marc Pinto (Janus Henderson) -- says AI investors will demand proof of returns in 2027</strong></summary>
+      <div class="deal-body">
+        <p>Janus Henderson's head of Americas equities Marc Pinto expects AI demand to stay strong into 2027, Bloomberg reported, but says investors will become more selective about which companies deploy the technology effectively. Revenue and returns will need to justify the capital spend.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-01/pinto-ai-investors-will-demand-proof-of-returns-in-2027-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Marc Pinto Says AI Investors Will Demand Proof of Returns in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>John Authers (Bloomberg Opinion) -- lists five signs a bubble is ready to burst</strong></summary>
+      <div class="deal-body">
+        <p>Bloomberg Opinion columnist John Authers laid out five key factors to watch for signs the AI bubble is about to burst. The checklist frames the recovery as still vulnerable to a sharper unwind.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-01/opinion-five-signs-a-bubble-is-ready-to-burst-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Five Signs a Bubble Is Ready to Burst</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Michele Bullock (RBA) -- says the bank must stay 'agile' with inflation uncomfortably high</strong></summary>
+      <div class="deal-body">
+        <p>RBA Governor Michele Bullock said the bank must remain agile as inflation is still uncomfortably high even as the housing slump accelerates and unemployment rises, Bloomberg reported. The stance comes just as Australian growth missed at 1.9%.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-01/bullock-says-rba-must-be-agile-as-inflation-uncomfortably-high" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bullock Says RBA Must Be 'Agile' on Inflation, Housing Risks</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads the December Wobble, With BlackRock Turning Bullish on US Stocks and Janus Henderson's Marc Pinto Seeing Strong AI Demand Into 2027, Against John Authers Listing Five Signs a Bubble Is Ready to Burst, Apollo's Torsten Slok Warning Against a Fed Hike and the RBA's Michele Bullock Keeping an Agile Hawkish Line</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the correction is buyable):</strong> BlackRock turned bullish on US stocks after the selloff, Janus Henderson's Marc Pinto sees AI demand strong into 2027, and corporate insiders bought the dip at the fastest rate in three years. The pullback looks like a floor forming.</div>
+        <div class="bear"><strong>Bear (stay cautious):</strong> Bloomberg's John Authers lists five signs a bubble is ready to burst, Apollo's Torsten Slok warns a Fed hike would be a big mistake, and the RBA's Michele Bullock keeps an agile hawkish line as growth slows. Governance, funding and policy risks aren't resolved by a bounce.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>AI rebound stalls on Huang testimony; neocloud names soar; Marvell forecast disappoints; insiders buy the dip</td><td>Mixed</td><td>~86,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Warren Buffett dies at 96; BlackRock turns bullish; Ford exits German production; Black Friday spending holds</td><td>Mixed</td><td>~63,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Strong job openings lift Fed-hike bets; Apollo's Slok warns against a hike; Buffett tributes; euro-zone inflation eases</td><td>Cautious</td><td>~54,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Huang admits chips diverted to China; DOJ subpoenas; OpenAI's stalled $20B round; Authers on bubble signs</td><td>Cautious</td><td>~38,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>BTC whipsaws around $60K as AI rebound stalls; ETF outflows hit ninth day; Trump Media borrows against BTC; WLFI surges</td><td>Bearish</td><td>~52,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood turned cautious as the AI rebound stalled and Wall Street mourned Warren Buffett. r/wallstreetbets stayed mixed as neocloud names soared against a soft Marvell forecast and the Huang grilling. r/stocks was mixed on Buffett tributes, BlackRock turning bullish and Ford's German exit. r/investing leaned cautious as strong job openings lifted Fed-hike bets even with Apollo's Slok warning against a hike. r/SecurityAnalysis stayed cautious on Huang's chip-diversion admission, DOJ subpoenas, OpenAI's stalled round and Authers's bubble checklist. r/CryptoCurrency stayed bearish as bitcoin whipsawed near $60,000 and ETF outflows hit a ninth day. The swing factor is Friday's payrolls, next week's Fed meeting and whether the Nvidia overhang keeps weighing on sentiment.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why Hedge Funds Becoming 'Shadow Dealers' in the Bond Market Matters for Everyone</h2>
+    <p>Bloomberg reported that governments with record borrowing needs are confronting a tricky new reality, as hedge funds buy more of their bonds but offer no guarantee that demand will endure when markets turn. The instinct is that a buyer is a buyer, so it should not matter whether a bank or a hedge fund absorbs new government debt. But who holds the bonds shapes how the market behaves under stress, and a shift from stable dealers to opportunistic funds changes the plumbing in ways a market reader needs to understand. Start with the old setup. Primary dealers, usually big banks, traditionally bought government bonds at auction and held inventory, acting as shock absorbers who stood ready to buy when others sold, and the first mechanism is the balance-sheet-capacity channel, where post-crisis rules made it costly for banks to warehouse bonds, so they stepped back and left a gap just as issuance exploded. The second mechanism is the substitution effect, where hedge funds filled that gap, often through the basis trade, buying cash bonds and shorting futures to earn a thin spread financed with heavy leverage. The third mechanism is the fair-weather-liquidity problem, where these funds provide deep demand in calm markets but are not obligated to keep buying, so their support can vanish exactly when it is needed most. The fourth mechanism is the leverage-unwind risk, where a sharp move in yields can force levered funds to sell to meet margin calls, turning them from buyers into sellers and amplifying the very move that scared them. The fifth mechanism is the concentration fragility, where if a handful of funds hold a large share of a crowded trade, their simultaneous exit can overwhelm the market, as the near-collapses in Treasury liquidity in recent stress episodes showed. The sixth mechanism is the feedback into funding costs, where if investors fear this demand is fickle, they demand a higher yield to hold government debt, raising borrowing costs for the state and, through benchmark rates, for households and companies. The practical lesson is that the stability of government bond markets depends not just on how much demand exists but on how committed that demand is, and a base of levered, profit-seeking funds is more fragile than one of regulated dealers. Watch who is absorbing new issuance and whether it is leveraged, watch repo and futures positioning for signs the basis trade is crowding, and watch how the market behaves on the next yield spike, because a bond market leaning on shadow dealers can look calm for a long time and then seize up fast when the funds that were buying all turn to sell at once.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/hedge-funds-emerge-as-shadow-dealers-in-government-bond-market" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Hedge Funds Emerge as 'Shadow Dealers' in Government Bond Market</a></p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-02/gold-holds-drop-as-strong-us-jobs-data-keeps-rate-hike-bets-high" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Holds Drop as Strong US Jobs Data Bolster Rate-Hike Bets</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>US payrolls (Friday).</strong> After job openings hit a two-year-plus high, the employment report is the key input for the Fed's next-week decision. Watch whether a firm print cements a hike or a soft read revives the overtightening worry.</li>
+      <li><strong>ISM and factory surveys.</strong> The first week of December brings US activity gauges. Watch whether they confirm the slowdown signals from Australia and Europe or push back against them.</li>
+      <li><strong>Data-center spending read-through.</strong> US construction on data centers topped $100 billion annualized. Watch whether the physical buildout keeps supporting growth as AI sentiment wobbles.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Marvell fallout.</strong> The soft forecast reset AI-chip demand expectations. Watch whether peers echo the caution or reassure on backlog.</li>
+      <li><strong>Canada's big banks.</strong> WSJ flagged the lenders set to cap a strong year. Watch whether 2027 outlooks justify the run-up in share prices.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>India equity block boom.</strong> Softbank and BAT headline almost $1.5 billion in sales this week. Watch whether record foreign buying keeps absorbing the supply.</li>
+      <li><strong>Lunate and Gold Fields.</strong> A $23 billion Gulf fundraise and a sweetened gold-miner bid are live. Watch for commitments and whether Northern Star engages.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>Fed next week.</strong> Markets lean toward a hike after strong openings, but Apollo's Slok warns against it. Watch the payrolls print and any late Fed signals.</li>
+      <li><strong>Global split.</strong> The RBA stays agile and hawkish while Poland holds, Switzerland cools and the BOE's Breeden calls a hike no done deal. Watch whether the hawkish chorus hardens or disinflation cracks it.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Nvidia and export controls.</strong> Huang's chip-diversion admission and DOJ subpoenas keep scrutiny live. Watch whether it spreads to the whole export-control regime.</li>
+      <li><strong>Energy and winter supply.</strong> European gas buffers are draining fast and Trump's Putin diesel deal collapsed. Watch whether a cold snap or supply hit lands on a thin cushion.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the unwind resumes.</li>
+      <li>More on how leveraged and systematic flows feed near-term swings in bonds and equities.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Wed Dec 2, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-02 03:12 ET); Bloomberg Technology (20 fresh, newest 2026-12-02 02:58 ET); Bloomberg Economics (20 fresh, newest 2026-12-02 03:29 ET); CNBC Top News (5 fresh, newest 2026-12-02 01:00 ET); CNBC Finance (3 fresh, newest 2026-12-02 01:18 ET); CNBC Economy (6 fresh, newest 2026-12-02 03:28 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-01 22:15 ET); WSJ Markets (17 fresh, newest 2026-12-02 03:27 ET); FT Home (11 fresh, newest 2026-12-02 02:33 ET); Matt Levine Money Stuff (1 fresh, newest 2026-12-01 14:29 ET); CoinDesk (25 fresh, newest 2026-12-02 03:14 ET); Stratechery (1 fresh, newest 2026-12-01 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="B">
+      <p><strong>1. Why did Treasury yields rise on December 1?</strong></p>
+      <span class="opt" data-opt="A">A. The Treasury auctioned a record slug of new bonds overnight</span>
+      <span class="opt" data-opt="B">B. Strong job openings lifted Fed rate-hike bets, so bonds sold off</span>
+      <span class="opt" data-opt="C">C. The Fed cut rates, sending investors fleeing from government debt</span>
+      <span class="opt" data-opt="D">D. Foreign buyers stepped back from a weak bond auction</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported job openings rose to the highest since 2024 and layoffs fell, affirming bets for a Fed hike, and selling bonds pushes prices down and yields up. There was no supply surge, rate cut or failed auction behind the move.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>2. What did Nvidia's Jensen Huang admit under oath to lawmakers?</strong></p>
+      <span class="opt" data-opt="A">A. His company raised prices on its most advanced AI chips</span>
+      <span class="opt" data-opt="B">B. Nvidia would stop selling any chips into the Chinese market</span>
+      <span class="opt" data-opt="C">C. He had warned the government about a suspected spy early</span>
+      <span class="opt" data-opt="D">D. His company's AI chips had been diverted into China</span>
+      <div class="feedback"><strong>D is correct.</strong> Bloomberg reported Huang said under oath that Nvidia's chips were diverted to China, reversing years of denials, and lawmakers accused him of wilful blindness. He did not raise prices, exit China or warn about the spy.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>3. Why can strong job openings weigh on stocks and bonds together?</strong></p>
+      <span class="opt" data-opt="A">A. Robust labor demand raises the odds the Fed keeps tightening</span>
+      <span class="opt" data-opt="B">B. More hiring means companies are about to post weaker earnings</span>
+      <span class="opt" data-opt="C">C. Job openings directly set the interest rate on Treasury bonds</span>
+      <span class="opt" data-opt="D">D. Rising vacancies force the government to borrow far more money</span>
+      <div class="feedback"><strong>A is correct.</strong> In an inflation-focused regime, firm labor data pull the Fed toward hikes, lifting the discount rate on stocks and pushing bond yields up at once. Openings do not set Treasury rates directly or signal weaker earnings or more borrowing.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasuries extend their selloff as strong US job openings lift yields and Fed rate-hike bets into next week's meeting, with sticky Korean inflation and a hawkish RBA, against Apollo's Torsten Slok warning a December hike would be a big mistake, the BOE's Sarah Breeden calling a hike no done deal, Poland holding, cooling Swiss inflation and an Australian growth miss.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-02/gold-holds-drop-as-strong-us-jobs-data-keeps-rate-hike-bets-high", "take": "Gold holds drop as strong US jobs data bolster rate-hike bets." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/01/job-openings-report-october-2026.html", "take": "US job openings rise to highest since 2024 as layoffs drop." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-01/apollo-s-slok-says-fed-risks-big-mistake-with-december-hike", "take": "Apollo's Slok says the Fed risks a big mistake with a December hike." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-02/poland-to-hold-rates-with-case-for-tightening-pushed-into-2027", "take": "Poland set to hold rates, pushing tightening into 2027." },
+      { "name": "CNBC", "lean": "bull", "url": "https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html", "take": "Australia's growth slows to a more than one-year low, missing estimates." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil climbs as European gas buffers drain at the fastest pace in a decade, Gulf producers plan to store more crude near consumers against future disruptions and Trump's diesel deal with Putin collapses, against euro-zone inflation easing from a three-year high and steady energy prices lifting palm oil.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-02/europe-s-gas-buffers-are-plunging-at-fastest-pace-in-a-decade", "take": "Europe's gas buffers are plunging at the fastest pace in a decade." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/3ddff704-e2ab-4dd4-a8ee-712efb04c567?syn-25a6b1a6=1", "take": "Trump's diesel deal with Putin is dead in the water as the last tanker turns away." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-02/mideast-looks-to-oil-storage-near-consumers-energy-aspects-says", "take": "Gulf producers plan to store more oil near consumers against disruptions." },
+      { "name": "CNBC", "lean": "bull", "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html", "take": "Euro-zone inflation eases from a three-year high." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "The AI rebound stalls as lawmakers grill Nvidia's Jensen Huang for 11 hours and he admits chips were diverted to China, with BlackRock turning bullish, neocloud names soaring and Korea's chip exports up 265%, against DOJ subpoenas, a disappointing Marvell forecast, OpenAI's stalled $20 billion round and John Authers listing five signs a bubble is ready to burst.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-01/stock-market-today-dow-s-p-live-updates", "take": "Stocks decline after Huang testimony casts doubt on the AI recovery." },
+      { "name": "Financial Times", "lean": "bull", "url": "https://www.ft.com/content/de7565ef-fda3-454b-9ca0-894ae2c43bda?syn-25a6b1a6=1", "take": "BlackRock turns bullish on US stocks following the tech selloff." },
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/shares-of-neocloud-companies-are-soaring-amid-promising-news-in-the-ai-infrastructure-space-8d875e21?mod=mw_rss_topstories", "take": "Neocloud companies soar on AI-infrastructure deals." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-01/marvell-gives-sales-forecast-that-fails-to-hit-high-expectations", "take": "Marvell's sales forecast disappoints, denting AI-chip demand hopes." },
+      { "name": "CoinDesk", "lean": "bear", "url": "https://www.coindesk.com/markets/2026/12/01/openai-struggles-to-close-usd20-billion-round-after-cutting-valuation", "take": "OpenAI struggles to close a $20 billion round after cutting valuation." }
+    ]
+  }
+}</script>
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["CoreWeave","Nebius","Marvell","Nvidia","Oil","BTC"],
+    "values": [8.0, 6.5, -5.5, -1.5, 1.4, -2.0]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [86000, 63000, 54000, 38000, 52000],
+    "colors": ["neutral","neutral","neutral","neutral","bear"]
+  },
+  "dealSizes": {
+    "labels": ["Lunate Fund","India Blocks","Ford Charges","Trump Media"],
+    "values": [23.0, 1.5, 2.2, 0.45]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
