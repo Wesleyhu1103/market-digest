@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Tue Dec 8, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-08</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Tuesday, December 8, 2026</h1>
+    <div class="meta">
+      <p>Markets sit one day from a Fed decision that's priced as a hike, with Treasury yields turning higher as the Nvidia bounce drains haven demand and the ECB's Philip Lane calling a December move "proportionate and measured." The AI trade steadied overnight after a four-day Nvidia slide, though General Counsel Tim Teter's testimony now openly contradicts Jensen Huang's 260 non-answers and the chipmaker races a Wednesday SEC filing deadline. Oil firms as Jeff Currie warns Hormuz risk is underpriced, cybersecurity stocks emerge as the rare tech haven, and the RBA holds while New Zealand and Colombia lean toward more tightening.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "Nvidia rebounded after a four-day slide and US stock futures pointed to a tech recovery, steadying the global AI trade during a lull in catalysts, even as the chipmaker scrambled to beat a Wednesday SEC filing deadline and fresh testimony from its general counsel contradicted Jensen Huang's string of non-answers to lawmakers",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "Stocks Rise as Nvidia Bounces After Four-Day Slide", "angle": "Frames the session as relief, with the Nvidia rebound easing pressure on the whole AI trade and pulling money out of havens.", "lean": 30, "pull": "Stocks rose as a rebound in Nvidia offered some relief to the artificial intelligence trade, with reduced demand for havens sending Treasuries lower."},
+        {"outlet": "WSJ", "headline": "Nasdaq Futures Rise as AI Trade Steadies", "angle": "Treats the bounce as a cautious return to risk during a gap in catalysts before Wednesday's events.", "lean": 15, "pull": "Investors cautiously returned to the artificial-intelligence trade during a lull in catalysts ahead of market-moving events later this week."},
+        {"outlet": "Financial Times", "headline": "US Tech Stocks Set to Edge Higher After Nvidia Sparks Sell-Off", "angle": "Positions the move as a modest rebound that follows, not ends, the latest bout of AI volatility.", "lean": 18, "pull": "Futures point to a modest rebound on Wall Street following the latest bout of volatility for the AI trade."},
+        {"outlet": "MarketWatch", "headline": "Nvidia Is Scrambling to Beat an SEC Filing Deadline. History Says Late Filers Struggle.", "angle": "Cuts against the bounce, warning the filing overhang tends to punish stocks well after the headline.", "lean": -35, "pull": "The research service Citrini finds late filers subsequently see their stock struggle."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasury Yields Turn Higher One Day Before a Fed Decision Priced as a Hike, With the Nvidia Bounce Draining Haven Demand and BNY's Ella Gude Favoring Bonds Over Stocks in 2027, Against the ECB's Philip Lane Calling a December Hike Proportionate, New Zealand Set to Resume Raising, Colombia Inflation Topping Forecasts and the RBA Pausing Its Aggressive Campaign</h3>
+      </div>
+      <p>The rates tape woke up as risk appetite returned. WSJ reported Treasury yields turned higher as investors pondered the Fed's policy outlook beyond an expected Wednesday hike, with eurozone yields falling on soft German data and fading supply. The dovish, duration-friendly camp still has voices: Bloomberg said BNY Advisors' Ella Gude sees bonds playing more of a traditional role in 2027 and the environment as less favorable for stock upside. But Bloomberg reported the Nvidia rebound cut demand for havens and sent Treasuries lower on the day, and the global signal keeps leaning hawkish. The ECB's Philip Lane told Bloomberg a December hike would be a "proportionate and measured" response, New Zealand is set to resume raising rates this week after a surprise October pause, and Colombia's inflation topped forecasts, adding pressure for more hikes. The offsetting dovish note is the RBA, which held unanimously to gauge the lag from its earlier tightening. One camp sees a Fed that's near done and bonds reclaiming their ballast role; the other sees a synchronized global hiking impulse that keeps a floor under yields into year-end.</p>
+      <p>The bull read is yields having room to fall as the Fed nears the end of its path and BNY's Ella Gude favors bonds over stocks in 2027. The bear read is a hike priced for Wednesday, Lane flagging an ECB move, New Zealand resuming and Colombia inflation running hot.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (yields have room to fall):</strong> BNY Advisors' Ella Gude sees bonds reclaiming a traditional ballast role in 2027 with less upside for stocks, German production slumped the most since 2024 and US small-business optimism hit a two-year low. A Fed near the end of its path and softening data give the long end room.</div>
+        <div class="bear"><strong>Bear (the hikes won't let yields fall):</strong> A Fed increase is priced for Wednesday, the ECB's Philip Lane calls a December hike proportionate and measured, New Zealand is set to resume raising and Colombia inflation topped forecasts. The Nvidia bounce already drained haven demand and sent Treasuries lower, keeping a floor under yields.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.wsj.com/economy/central-banking/u-s-treasury-yields-little-changed-as-market-ponders-feds-rate-path-beyond-expected-hike-2eca4ee6?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Treasury Yields Turn Higher; Eurozone Bond Yields Fall on German Data, Fading Supply</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Firms as Real Macro's Jeff Currie Warns Markets Underestimate Hormuz Disruption and Trafigura Posts Record Profits on Middle East Volatility, Against Expectations That Conditions Normalize in Weeks, Soft Festive Demand Signals and a Still-Crowded 2027 Glut Call</h3>
+      </div>
+      <p>Crude held a firmer tone as the supply-risk debate sharpened. Bloomberg reported copper climbed after a two-day drop ahead of the Fed, with metals whipsawed by broad market volatility, and the energy complex traded on a similar risk-on turn. The risk premium has a loud advocate: Bloomberg said Real Macro founder Jeff Currie warns oil and gas markets are underestimating the severity of disruption around the Strait of Hormuz, arguing conditions won't normalize in two to three weeks as many expect and that inventories are still drawing. The trading desks are already cashing in on the turmoil. FT reported Trafigura will hand $8 billion to its traders after Middle East conflict lifted volatility across energy and metals to record profits. But the demand side keeps leaking soft signals, with British consumers reining in festive spending and the crowded 2027 glut forecasts still hanging over the curve. One camp says normalization and a looming surplus drain the premium; the other says an active Hormuz risk with inventories falling is one escalation away from repricing the tape. The near-term tell is whether draws continue or the market gets its expected easing.</p>
+      <p>The bull read is oil firming only on Hormuz worries while demand softens and a 2027 glut call still weighs. The bear read is Currie warning the disruption is underpriced, inventories still drawing and Trafigura's record haul showing the volatility is real.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the glut wins):</strong> Markets largely expect Hormuz conditions to normalize within weeks, British consumers are reining in festive spending and the 2027 surplus forecasts still cap the curve. Without a fresh escalation that actually hits tanker traffic, the premium keeps leaking out of the price.</div>
+        <div class="bear"><strong>Bear (the war premium is live):</strong> Real Macro's Jeff Currie says oil and gas markets underestimate Hormuz disruption and inventories are still drawing, while Trafigura's record $8 billion trader payout shows the Middle East volatility is real. Any further escalation lands on a market positioned for easing.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/videos/2026-12-08/currie-says-gas-oil-markets-underestimate-hormuz-risks-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Currie Says Gas, Oil Markets Underestimate Hormuz Risks</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>The AI Trade Steadies as Nvidia Bounces From a Four-Day Slide, Against a Wednesday SEC Filing Deadline, Teter's Testimony Contradicting Huang's 260 Non-Answers, BofA's Sebastian Raedler Flagging the Capex Peak With Token Prices Down 50%, and JPMorgan Cutting Its Target on the World's Hottest AI Market</h3>
+      </div>
+      <p>The December wobble paused as the AI trade found its feet, but the Nvidia overhang stayed loud. Bloomberg reported Nvidia (NVDA) bounced after a four-day slide, offering relief to the broader AI complex, and WSJ said Nasdaq futures rose as investors cautiously returned during a lull in catalysts. The bearish case is piling up underneath the bounce. Bloomberg reported General Counsel Tim Teter's sworn testimony sharply contradicts Huang, who answered "I don't know" or "I don't recall" 260 times, while Teter pointed to the CEO's command of the information, and MarketWatch said Nvidia is scrambling to beat a Wednesday SEC deadline with research showing late filers tend to underperform. The demand side is cracking too: Bloomberg said BofA's Sebastian Raedler thinks the market is starting to sense the AI capex peak is closer than thought, with AI token prices down 50% on competition and revenues flat since late June, and MarketWatch reported JPMorgan finally cut its target on the world's hottest AI-linked market after it lost nearly half its value. The bulls still have threads. Cybersecurity stocks are emerging as a rare haven, Anthropic's pact turned Swiss lab-equipment maker Tecan into one of Europe's top stocks, and State Street's Ron O'Hanley argues AI investment goes well beyond infrastructure. One camp fades the names on governance and a sensed peak; the other buys the pullback and the winners beyond the chips.</p>
+      <p>The bull read is Nvidia bouncing, cybersecurity stocks acting as a haven and State Street's Ron O'Hanley seeing AI value beyond infrastructure. The bear read is a Wednesday filing deadline, Teter's testimony against Huang, Raedler's capex-peak call with tokens down 50% and JPMorgan cutting its AI-market target.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (buy the pullback):</strong> Nvidia bounced after a four-day slide, cybersecurity stocks are a rare haven with their ETF up 82% this year, Anthropic's pact made Tecan one of Europe's top performers and State Street's Ron O'Hanley says AI investment goes well beyond infrastructure. The winners beyond the chips keep working.</div>
+        <div class="bear"><strong>Bear (the peak is in view):</strong> Nvidia races a Wednesday SEC deadline, Teter's testimony contradicts Huang's 260 non-answers, BofA's Sebastian Raedler says the market senses the capex peak with AI token prices down 50% and revenues flat, and JPMorgan cut its target on the hottest AI market after a near-50% drop. Governance and demand doubts stack up.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-07/asian-stocks-to-drop-as-nvidia-woes-roil-ai-trade-markets-wrap" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stocks Rise as Nvidia Bounces After Four-Day Slide: Markets Wrap</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Stocks rise as Nvidia bounces after a four-day slide</strong></summary>
+      <div class="deal-body">
+        <p>Stocks rose as a rebound in Nvidia (NVDA) offered some relief to the AI trade, Bloomberg reported, with reduced demand for havens sending Treasuries lower. The turn eased the pressure that had dragged the complex for four straight sessions.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-07/asian-stocks-to-drop-as-nvidia-woes-roil-ai-trade-markets-wrap" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stocks Rise as Nvidia Bounces After Four-Day Slide: Markets Wrap</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SpaceX-Tesla merger fails to launch as the flight from tech continues</strong></summary>
+      <div class="deal-body">
+        <p>US stocks fell Monday as the collapse of merger talks between the two main pillars of Elon Musk's empire perpetuated a flight from technology, WSJ reported, with Tesla (TSLA) shares on course to slip again Tuesday. WSJ added the tie-up could still happen later, but for now leaves SpaceX to finance its AI build-out alone.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-flight-from-tech-continues-46639942?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stocks Fall as Flight From Tech Continues</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Cybersecurity stocks stand out as AI winners amid the hacking wave</strong></summary>
+      <div class="deal-body">
+        <p>A succession of system hacks by AI agents is raising safety concerns and weighing on many AI-linked stocks, Bloomberg reported, yet cybersecurity companies stand out as a potential beneficiary, with their ETF up 82% this year. The group is a rare haven as the broader tech tape wobbles.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/cybersecurity-stocks-are-ai-winners-as-hacks-expose-safety-risks" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Cybersecurity Stocks Are AI Winners as Hacks Expose Safety Risks</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Eli Lilly's next obesity drug beats Zepbound in a head-to-head trial</strong></summary>
+      <div class="deal-body">
+        <p>Eli Lilly's (LLY) retatrutide became the first next-generation obesity drug to beat Zepbound on weight loss in a direct late-stage trial, CNBC reported, with Lilly planning to file for FDA approval in the first quarter of 2027. The win extends Lilly's lead in the GLP-1 race.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/07/eli-lilly-retatrutide-zepbound-trial.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Eli Lilly's Next-Generation Obesity Drug Is First to Beat Zepbound on Weight Loss</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>GQG dumps most of its Adani Power shares in a $1.35 billion India sale</strong></summary>
+      <div class="deal-body">
+        <p>Funds managed by emerging-markets investor GQG Partners sold most of their holdings in India's Adani Power through trades worth about $1.35 billion, Bloomberg reported. The exit marks a notable retreat from a position GQG had long championed.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/gqg-dumps-most-of-its-adani-power-shares-in-1-35-billion-india-sale" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Apple earns the title of a super staple as buybacks and upgrades steady it</strong></summary>
+      <div class="deal-body">
+        <p>Apple (AAPL) is winning over investors with its steady upgrade cycle and share buybacks while the rest of Big Tech spends heavily on AI, MarketWatch reported, with one analyst dubbing it a "super staple." The framing captures a rotation toward cash-returning names as the AI trade churns.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/how-apples-stock-earned-the-title-of-super-staple-within-your-portfolio-according-to-an-analyst-2c027125?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- How Apple's Stock Earned the Title of 'Super Staple' Within Your Portfolio</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The week turned from caution to a cautious bounce, with Nvidia's rebound steadying the tape ahead of Wednesday's Fed and SEC filing deadline. The bull case is the Nvidia bounce, cybersecurity as a haven, Lilly's obesity win and Apple's steady upgrade cycle. The bear case is the Tesla-SpaceX collapse feeding a tech flight, Teter's testimony against Huang and BofA's capex-peak call. Watch Wednesday's Fed decision and the Nvidia filing.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Scramble to Beat an SEC Filing Deadline Hangs Over a Stock Even on an Up Day</summary>
+      <p>MarketWatch reported that Nvidia is scrambling to beat a Wednesday SEC filing deadline for its delayed quarterly statement, and cited research from Citrini finding that late filers subsequently see their stocks struggle, even as the shares bounced Monday. The instinct is that if a company hits its deadline, the delay becomes a non-event and the stock moves on. But the history of late filings tells a more layered story, and a reader needs to see why the overhang persists past the filing date itself. Start with what a late filing flags. The first mechanism is the selection effect, where companies that miss their normal reporting cadence are disproportionately ones with something complicated to resolve, so late filers as a group carry more unresolved risk than on-time filers. The second mechanism is the information-quality channel, where a statement produced under deadline pressure invites scrutiny of whether the numbers got the usual review, keeping investors cautious even after it lands. The third mechanism is the attestation signal, where the market watches not just whether the filing arrives but what the auditor says about prior periods, because a qualified or hedged opinion matters far more than the calendar. The fourth mechanism is the overhang-decay effect, where uncertainty lifts only gradually as subsequent clean filings accumulate, so one on-time submission doesn't fully restore the trust premium. The fifth mechanism is the forced-seller dynamic, where some index funds and mandates restrict holding non-compliant securities, so even a brief lapse can trigger mechanical selling that pressures the stock after the fact. The sixth mechanism is the governance-tail risk, where a delay tied to a conduct or control issue, as with the Huang matter, leaves investors pricing the possibility that more disclosures follow. The practical lesson is that a filing deadline is a threshold, not a finish line, and the stock can keep carrying a discount because the market is pricing the elevated base rate of trouble among late filers, not just the single document. Watch whether Nvidia files on time, watch the auditor's exact language on prior periods, and watch how many clean quarters it takes before the overhang fully clears, because the bounce can run well ahead of the resolution that actually removes the risk. A single up day is sentiment; the filing's substance is what reprices the trust discount.</p>
+      <p class="deal-source"><a href="https://www.marketwatch.com/story/nvidia-is-scrambling-to-beat-an-sec-filing-deadline-history-says-late-filers-see-their-stocks-struggle-fe25f508?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Nvidia Is Scrambling to Beat an SEC Filing Deadline. History Says Late Filers See Their Stocks Struggle.</a></p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/nasdaq-futures-rise-as-ai-trade-steadies-9c00a546?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Nasdaq Futures Rise as AI Trade Steadies</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Nvidia lawyer Teter's testimony counters Huang's memory failures</strong></summary>
+      <div class="deal-body">
+        <p>General Counsel Tim Teter's sworn testimony to lawmakers conflicts sharply with CEO Jensen Huang's responses a day earlier, Bloomberg reported, after Huang said "I don't know" or "I don't recall" 260 times while Teter pointed to Huang's command over a range of information. The gap sharpens questions about Nvidia's (NVDA) governance.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-08/nvidia-lawyer-testimony-counters-huang-s-memory-failures-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia Lawyer Testimony Counters CEO Huang's Memory Failures</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>BofA's Raedler says the market is starting to sense the AI boom's peak</strong></summary>
+      <div class="deal-body">
+        <p>The market is starting to sense that the peak of the AI capex cycle may be closer than previously thought, BofA's Sebastian Raedler told Bloomberg, recommending a rotation into beaten-down defensives. He noted AI token prices are down 50% on competition and revenues have flatlined since late June.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/bofa-s-raedler-says-market-is-starting-to-sense-ai-boom-s-peak" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- BofA's Raedler Says Market Is Starting to Sense AI Boom's Peak</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan finally cuts its target on the world's hottest AI market</strong></summary>
+      <div class="deal-body">
+        <p>JPMorgan cut its target on the world's hottest stock market after it lost nearly half its value, MarketWatch reported, while staying "constructive" on the global AI cycle. The bank flagged that the persistent threat of an AI capex slowdown is reshaping how investors value these markets.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-worlds-hottest-stock-market-has-lost-nearly-half-its-value-now-jpmorgan-is-finally-cutting-its-target-9550d209?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The World's Hottest Stock Market Has Lost Nearly Half Its Value. Now JPMorgan Is Finally Cutting Its Target.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia gave China assurances to win approval to buy Mellanox</strong></summary>
+      <div class="deal-body">
+        <p>Nvidia (NVDA) secured Chinese regulatory approval for its 2020 Mellanox acquisition by promising not to move the Israel-based company's resources to the US, General Counsel Tim Teter told lawmakers, Bloomberg reported. Teter also said Nvidia blocked some Super Micro deals over concerns about smuggled chips reaching unauthorized end users.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-07/nvidia-gave-china-assurances-to-win-approval-to-buy-israeli-firm" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia Gave China Assurances to Win Approval to Buy Israeli Firm</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China targets the US AI lead with new humanoid robot export controls</strong></summary>
+      <div class="deal-body">
+        <p>As the US tightens exports on its best chips, China is unveiling new export controls on its best robotics, Bloomberg reported, pulling the curtain on its humanoid robot capabilities. The move marks an escalation in the tech standoff beyond semiconductors.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-08/china-targets-us-ai-lead-with-new-humanoid-robot-export-controls" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China Targets US AI Lead With New Humanoid Robot Export Controls</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Chinese smugglers reroute AI chips through Europe</strong></summary>
+      <div class="deal-body">
+        <p>A US crackdown on illegal chip trading through South-East Asia has left Beijing's tech sector racing to shore up AI computing power, FT reported, with smugglers now rerouting AI chips through Europe. The shift shows export controls pushing the gray market onto new paths.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Chinese Smugglers Reroute AI Chips Through Europe</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Anthropic pact makes Swiss lab firm Tecan a top AI-drug stock</strong></summary>
+      <div class="deal-body">
+        <p>A link with Anthropic has helped transform struggling Swiss lab-equipment maker Tecan into one of the top-performing stocks in Europe, Bloomberg reported. The move shows applied-AI partnerships lifting names well outside the chip complex even as the AI trade wobbles.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/anthropic-pact-makes-lab-firm-tecan-top-stock-ai-drug-bets" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Anthropic Pact Makes Lab Firm Tecan a Top Stock on AI Drug Bets</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Tuesday December 8, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The signal of a steadying trade is the Nvidia bounce, cybersecurity acting as a haven and Tecan's Anthropic-driven surge. The counter-signal is Teter's testimony against Huang, the Wednesday filing deadline, Raedler's capex-peak call with tokens down 50% and JPMorgan cutting its AI-market target. The near-term tell is whether the filing clears the overhang or confirms the late-filer discount.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Treasury yields turn higher as the market ponders the Fed's path</strong></summary>
+      <div class="deal-body">
+        <p>Treasury yields turned higher as investors pondered the Fed's policy outlook beyond an expected Wednesday hike, WSJ reported, while eurozone yields fell on soft German data and fading supply. The move reflects a decision that's priced, with the 2027 path now the focus.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/economy/central-banking/u-s-treasury-yields-little-changed-as-market-ponders-feds-rate-path-beyond-expected-hike-2eca4ee6?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Treasury Yields Turn Higher; Eurozone Bond Yields Fall on German Data</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>ECB's Lane says a December hike would be a proportionate response</strong></summary>
+      <div class="deal-body">
+        <p>Should the ECB lift borrowing costs this month, the move would be "proportionate and measured," Chief Economist Philip Lane told Bloomberg. His framing firms expectations for a European hike next week and keeps the hawkish global signal alive.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/ecb-hike-this-month-would-be-proportionate-response-lane-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- ECB Hike This Month Would Be Proportionate Response, Lane Says</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The Fed's looming hike is the easy part; what comes next is harder</strong></summary>
+      <div class="deal-body">
+        <p>Raising rates may be the easiest decision the Fed makes for a while, CNBC reported, with the harder questions coming on how far the tightening runs and what the 2027 path looks like. The setup leaves the statement and projections doing most of the work Wednesday.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- The Fed's Looming Interest Rate Increase Is the Easy Part. What Comes Next Will Be Harder.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>RBA holds to gauge the impact of earlier aggressive tightening</strong></summary>
+      <div class="deal-body">
+        <p>Australia's central bank unanimously kept rates unchanged, Bloomberg reported, pausing the developed world's most aggressive tightening campaign to assess its impact on the economy and inflation. The hold adds a dovish counterpoint to the global hiking chorus.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/rba-holds-key-rate-to-gauge-impact-of-earlier-aggressive-hikes" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- RBA Holds Key Rate to Gauge Impact of Earlier Tightening</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>New Zealand set to resume raising rates as the currency languishes</strong></summary>
+      <div class="deal-body">
+        <p>New Zealand's central bank is poised to resume raising rates this week to rein in accelerating inflation, Bloomberg reported, following a surprise October pause that spooked investors and sparked a currency rout. The move keeps the hawkish regional signal going.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-07/new-zealand-set-to-resume-raising-rates-as-currency-languishes" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- New Zealand Set to Resume Raising Rates as Currency Languishes</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US small-business optimism falls to a two-year low on a glum outlook</strong></summary>
+      <div class="deal-body">
+        <p>Optimism at small US firms fell to a two-year low in November, Bloomberg reported, reflecting a sharp deterioration in the outlook for future business conditions. The soft read complicates the growth picture just as the Fed leans toward another hike.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/us-small-business-optimism-falls-to-two-year-low-on-glum-outlook" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Small Business Optimism Falls to Two-Year Low on Glum Outlook</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>German production slumps the most since 2024 on car-industry woes</strong></summary>
+      <div class="deal-body">
+        <p>German industrial production declined the most in two and a half years, Bloomberg reported, a dismal start to the final quarter for Europe's largest economy as auto woes bite. The miss complicates the ECB's case just as Lane signals a hike.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/german-production-slumps-most-since-2024-on-car-industry-woes" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- German Production Slumps the Most Since 2024 on Car Woes</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 5, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to yields having room to fall as the Fed nears the end of its path, BNY's Ella Gude favors bonds over stocks in 2027 and soft data like German production and US small-business optimism piles up. The bear side points to a Fed hike priced for Wednesday, Lane flagging an ECB move and New Zealand resuming hikes. The swing factor is Wednesday's Fed guidance, since a dovish 2027 path lets duration run while a hawkish projection pulls yields back up.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Yields Can Turn Higher Even as Soft Data Piles Up Before a Fed Meeting</summary>
+      <p>WSJ reported Treasury yields turned higher as investors pondered the Fed's path beyond an expected Wednesday hike, even as German production slumped and US small-business optimism hit a two-year low. The instinct is that weak data should push yields down, since a softening economy argues for easier policy, so a rising yield against soft prints looks contradictory. But yields on any given day reflect a tug-of-war between growth signals, inflation signals, risk appetite and positioning, and a reader needs to see how those forces can override a batch of weak numbers. Start with the risk-appetite channel. The first mechanism is the haven-flow reversal, where the Nvidia bounce pulled money back into stocks and out of Treasuries, so the bid that soft data might have created got swamped by investors selling safety. The second mechanism is the inflation-versus-growth split, where weak production data speaks to growth but the market is pricing a Fed that's hiking to contain inflation, so the policy-relevant signal points up even as activity softens. The third mechanism is the forward-guidance weight, where the meeting's projected 2027 path matters more than any single data point, and traders position for a hawkish dot plot by nudging yields higher into it. The fourth mechanism is the supply-and-positioning effect, where issuance calendars and the unwinding of haven trades move the back end independent of the macro headlines. The fifth mechanism is the global-spillover channel, where a firmer hawkish tone from the ECB's Lane and resumed hikes in New Zealand lift the floor on global rates, tugging US yields up in sympathy. The sixth mechanism is the already-priced effect, where a two-year low in sentiment may already sit in the curve, so it moves the tape only if it surprises relative to expectations. The practical lesson is that a yield is a composite price, and on a given day the dominant force can be risk appetite or guidance rather than the growth data a textbook would emphasize. Watch whether the two-year moves with the policy rate while the ten-year tracks growth and inflation expectations, watch how haven flows swing with the equity tape, and watch the Fed's 2027 projections, because the guidance, not the latest soft print, is what sets the direction into year-end.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/us-small-business-optimism-falls-to-two-year-low-on-glum-outlook" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Small Business Optimism Falls to Two-Year Low on Glum Outlook</a></p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-08/bny-s-gude-sees-bonds-more-favorable-than-stocks-in-2027-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bonds More Favorable Than Stocks in 2027, Says BNY's Gude</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Treasury yields turn higher one day before a Fed hike as the Nvidia bounce drains haven demand and BNY's Ella Gude favors bonds over stocks in 2027, against the ECB's Philip Lane calling a December hike proportionate, New Zealand resuming and Colombia inflation running hot. Oil firms as Real Macro's Jeff Currie warns Hormuz disruption is underpriced and Trafigura posts record profits, against normalization bets and soft festive demand. The AI trade steadies as Nvidia bounces from a four-day slide, against a Wednesday SEC filing deadline, Teter's testimony contradicting Huang, BofA's Raedler flagging the capex peak with tokens down 50% and JPMorgan cutting its AI-market target; verdicts hold pending the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Oil: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/7</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/8</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/9</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/10</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/11</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Can crypto survive the AI and quantum computing threat?</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin traders remain on edge following a bruising selloff over AI and quantum threats to encryption, Bloomberg reported, with OKX's Gracie Lin still optimistic on bitcoin's medium-term outlook and QuSecure's Rebecca Krauthamer warning that AI-driven security threats are accelerating. The split captures the market's unease.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-08/can-crypto-survive-the-ai-and-quantum-computing-threat-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Can Crypto Survive the AI and Quantum Computing Threat?</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin's doomsday clock ticks again on the AI encryption scare</strong></summary>
+      <div class="deal-body">
+        <p>The crypto industry is no stranger to doomsday predictions, MarketWatch wrote, and the AI encryption scare has set off another round, though bitcoin has bounced back from every prior crackdown and implosion. The piece weighs whether this threat is a blip or something worse.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/bitcoins-doomsday-clock-is-ticking-again-is-the-ai-encryption-scare-just-a-blip-or-something-worse-588195dd?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Bitcoin's Doomsday Clock Is Ticking Again. Is the AI Encryption Scare Just a Blip, or Something Worse?</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>AI and quantum discoveries present threats to the world's secrets</strong></summary>
+      <div class="deal-body">
+        <p>From spies to bankers, everyone is rushing to shore up encryption as AI models, quantum computing and cybersecurity events sharply speed up security timelines, Bloomberg reported. The feature lays out why the crypto scare is one piece of a much broader scramble.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/features/2026-12-08/ai-quantum-computing-discoveries-presents-threats-to-world-s-secrets" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Quantum Computing Discoveries Present Threats to World's Secrets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Stratechery parses the encryption breakthrough behind the crypto scare</strong></summary>
+      <div class="deal-body">
+        <p>Stratechery published a cryptography primer on what is and isn't known about recent breakthroughs, Ben Thompson wrote, covering elliptic-curve cryptography and how the NSA's privileged position is shifting. The analysis digs into the technical substance behind the AI-driven threat to Bitcoin.</p>
+        <p class="deal-source"><a href="https://stratechery.com/2026/encryption-and-ai-elliptic-curve-cryptography-nsa-nationalization/" target="_blank" rel="noopener noreferrer">Source: Stratechery -- Encryption and AI, Elliptic-Curve Cryptography, NSA Nationalization</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Financial Services roundup covers bitcoin and the 2026 housing market</strong></summary>
+      <div class="deal-body">
+        <p>WSJ's latest Financial Services Market Talk offered insights on bitcoin and the 2026 housing market, among other threads. The notes track how the encryption scare and rate backdrop are filtering into cross-asset positioning.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/financial-services-roundup-market-talk-9efd1fe4?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Financial Services Roundup: Market Talk</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>New York Times -- $330 Million Acquisition of Film Platform Letterboxd</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> The New York Times Co. will acquire the film-focused social platform Letterboxd for $330 million, CNBC reported, in a deal set to close in early 2027.</p>
+        <p><strong>Outlook:</strong> The purchase extends the Times' bundle of lifestyle and culture products beyond news, games and cooking.</p>
+        <p><strong>What it means:</strong> Media subscription players keep paying up for engaged niche communities even in a cautious tape.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/07/new-york-times-letterboxd-acquisition.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- New York Times to Acquire Film Review Platform Letterboxd</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>GQG Partners -- $1.35 Billion Exit From Adani Power</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Funds managed by GQG Partners sold most of their Adani Power holdings through trades worth about $1.35 billion, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The sale unwinds a large position GQG had defended through earlier Adani controversies.</p>
+        <p><strong>What it means:</strong> A marquee EM investor is trimming a high-conviction bet amid the global risk-off tone.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/gqg-dumps-most-of-its-adani-power-shares-in-1-35-billion-india-sale" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>CVC Capital -- Off-Price Venture With Modivo to Build a European Champion</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> CVC Capital Partners is in talks with Modivo to turn the Polish retailer's 5 billion zloty ($1.2 billion) off-price business into a European leader, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The venture would consolidate a fragmented discount-retail segment across the region.</p>
+        <p><strong>What it means:</strong> Private equity keeps hunting European consumer roll-ups despite soft festive spending.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/cvc-modivo-plan-off-price-venture-to-build-european-champion" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- CVC, Modivo Plan Off-Price Venture to Build European Champion</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Trafigura -- $8 Billion Trader Payout After Record Profits</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Trafigura will hand $8 billion to its traders after earnings soared, FT reported, as Middle East conflict raised volatility across energy and metals markets.</p>
+        <p><strong>Outlook:</strong> The payout rewards desks that profited from the whipsaw in oil, gas and metals.</p>
+        <p><strong>What it means:</strong> The commodity-trading cycle is minting record gains even as spot prices stay choppy.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/5dc73712-926c-4341-819f-7ddb9e545711?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Trafigura to Hand $8bn to Traders as Profits Hit Record</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US Government -- Talks With Glencore and First Quantum on a Copper Smelter</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Washington is in talks with Glencore and First Quantum to build a third US copper smelter, FT reported, as it seeks to expand domestic processing and break China's metals dominance.</p>
+        <p><strong>Outlook:</strong> The project would add refining capacity for a metal central to AI and defense supply chains.</p>
+        <p><strong>What it means:</strong> The state keeps stepping into critical-minerals capacity after rare earths, now eyeing copper.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/680e627d-7e14-4960-bbdc-e72efbb04d8b?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- US in Talks With Glencore and First Quantum to Build Copper Smelter</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Ella Gude (BNY Advisors) -- favors bonds over stocks for 2027</strong></summary>
+      <div class="deal-body">
+        <p>Ella Gude, head of investment strategy and asset allocation at BNY Advisors, told Bloomberg she sees a 2027 that is "less favorable for upside" in stocks and expects bonds to "play more of a traditional role." The call leans duration-friendly into a Fed week.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-08/bny-s-gude-sees-bonds-more-favorable-than-stocks-in-2027-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bonds More Favorable Than Stocks in 2027, Says BNY's Gude</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Sebastian Raedler (BofA) -- says the market is sensing the AI boom's peak</strong></summary>
+      <div class="deal-body">
+        <p>BofA's European equity strategy head Sebastian Raedler told Bloomberg the market is starting to sense the AI capex peak may be closer than thought, recommending a rotation into beaten-down defensives. He flagged AI token prices down 50% and revenues flat since late June.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-08/bofa-s-raedler-says-market-is-starting-to-sense-ai-boom-s-peak" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- BofA's Raedler Says Market Is Starting to Sense AI Boom's Peak</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan -- cuts its target on the world's hottest AI market but stays constructive</strong></summary>
+      <div class="deal-body">
+        <p>JPMorgan cut its target on the world's hottest stock market after a near-50% drop, MarketWatch reported, while remaining "constructive" on the global AI cycle. The bank acknowledged the persistent AI capex-slowdown threat is reshaping valuations.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-worlds-hottest-stock-market-has-lost-nearly-half-its-value-now-jpmorgan-is-finally-cutting-its-target-9550d209?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The World's Hottest Stock Market Has Lost Nearly Half Its Value. Now JPMorgan Is Finally Cutting Its Target.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Ron O'Hanley (State Street) -- says AI investment goes beyond infrastructure</strong></summary>
+      <div class="deal-body">
+        <p>State Street Chairman and CEO Ron O'Hanley told Bloomberg that AI investment should extend well beyond infrastructure, discussing his 2027 outlook, asset allocation and concentration risks in the AI trade. His framing points capital toward the applications layer.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-08/o-hanley-ai-investment-should-go-beyond-infrastructure-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- O'Hanley: AI Investment Goes Beyond Infrastructure</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Jeff Currie (Real Macro) -- says oil and gas markets underestimate Hormuz risk</strong></summary>
+      <div class="deal-body">
+        <p>Real Macro founder Jeff Currie told Bloomberg Television that oil and natural gas markets underestimate the severity of disruption around the Strait of Hormuz, expecting conditions to normalize too quickly. "We're still drawing inventories," he said, adding the situation has not improved.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-08/currie-says-gas-oil-markets-underestimate-hormuz-risks-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Currie Says Gas, Oil Markets Underestimate Hormuz Risks</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads the Fed Week, the Nvidia Bounce and the AI Capex Debate, With State Street's Ron O'Hanley Pointing Beyond Infrastructure Against BNY's Ella Gude Favoring Bonds, BofA's Sebastian Raedler Sensing the Peak, JPMorgan Cutting Its AI-Market Target and Jeff Currie Flagging Underpriced Hormuz Risk</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (lean back in):</strong> Nvidia bounced from a four-day slide, State Street's Ron O'Hanley says AI value extends well beyond infrastructure, cybersecurity names act as a haven and Anthropic's pact made Tecan a top European stock. The applications layer and the beneficiaries beyond the chips keep working through the wobble.</div>
+        <div class="bear"><strong>Bear (stay cautious):</strong> BNY's Ella Gude favors bonds over stocks in 2027, BofA's Sebastian Raedler says the market senses the capex peak with tokens down 50%, JPMorgan cut its target on the hottest AI market and Jeff Currie warns Hormuz risk is underpriced. The signals point toward rotation and higher tail risk, not a clean all-clear.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Nvidia bounce after four-day slide; Tesla-SpaceX collapse; Teter testimony vs Huang's 260 non-answers; obesity-drug win</td><td>Mixed</td><td>~84,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>AI trade steadies; BofA capex-peak call; JPMorgan AI-market target cut; cybersecurity as a rare haven</td><td>Cautious</td><td>~58,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Fed hike priced for Wednesday; yields turn higher; ECB's Lane flags a hike; RBA holds, NZ to resume</td><td>Cautious</td><td>~53,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Nvidia SEC filing deadline and late-filer discount; Apple super-staple framing; BNY bonds-over-stocks call</td><td>Cautious</td><td>~37,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Bitcoin doomsday clock; AI and quantum encryption threat; scramble to shore up defenses</td><td>Bearish</td><td>~64,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood turned less bleak as the AI trade steadied, though the Nvidia overhang stayed loud with the Fed one day out. r/wallstreetbets went mixed on the Nvidia bounce, the Tesla-SpaceX collapse and Teter's testimony against Huang. r/stocks stayed cautious on BofA's capex-peak call, JPMorgan's target cut and cybersecurity's haven run. r/investing leaned cautious on a priced Fed hike, yields turning higher and the ECB and New Zealand tightening signals. r/SecurityAnalysis stayed cautious on the SEC filing deadline and late-filer discount. r/CryptoCurrency went bearish on the AI and quantum encryption scare. The swing factor is Wednesday's Fed decision and the Nvidia filing.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why Conflicting Testimony From Two Executives Can Hurt a Stock More Than a Single Bad Admission</h2>
+    <p>Bloomberg reported that Nvidia General Counsel Tim Teter's sworn testimony to lawmakers sharply contradicts CEO Jensen Huang, who answered "I don't know" or "I don't recall" 260 times while Teter pointed to Huang's command over a range of information. The instinct is that one executive's vague answers are a personal performance problem, so a second executive filling in the detail should reassure investors. But when the two accounts conflict, the market often reads it as worse than either account alone, and a reader needs to see why contradiction inside a company compounds rather than resolves the risk. Start with what testimony certifies. The first mechanism is the credibility-gap channel, where if the CEO claims not to recall and the general counsel says the CEO was in command of the facts, at least one of those statements is hard to square, and investors must now price the possibility that the leadership is either not candid or not aligned. The second mechanism is the legal-exposure effect, where sworn statements that conflict invite scrutiny from regulators and plaintiffs' lawyers, since inconsistency is exactly what investigations probe, raising the odds of enforcement or litigation. The third mechanism is the control-environment signal, where a board and auditors rely on management speaking with one voice, so a public split suggests the internal information flow may be weaker than disclosed, which bears directly on the reliability of financial controls. The fourth mechanism is the disclosure-risk channel, where if the general counsel knew details the CEO disclaimed, the market worries about what else has not been surfaced, widening the uncertainty premium. The fifth mechanism is the key-person overhang, where conflicting testimony about the CEO's role feeds doubt about whether he stays, and a leadership question on a founder-led company compresses the multiple on its own. The sixth mechanism is the trust-discount effect, where equity valuations embed a premium for governance you can rely on, and visible internal contradiction chips at that premium regardless of the underlying business performance. The practical lesson is that markets are pricing the integrity of a company's information system, not just the facts of any one hearing, and two insiders telling different stories under oath signals that the system itself may be compromised. Watch whether the company reconciles the accounts or lets the gap stand, watch whether regulators or the board open a formal review, and watch the language in the delayed filing and any auditor sign-off, because a clean reconciliation can lift the overhang while an unresolved contradiction keeps the discount in place far longer than a single awkward hearing would.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-08/nvidia-lawyer-testimony-counters-huang-s-memory-failures-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia Lawyer Testimony Counters CEO Huang's Memory Failures</a></p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-07/nvidia-gave-china-assurances-to-win-approval-to-buy-israeli-firm" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia Gave China Assurances to Win Approval to Buy Israeli Firm</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>FOMC decision (Wednesday).</strong> A hike is largely priced, so the statement and the 2027 dot path matter more than the move. CNBC frames the hike as the easy part, with the harder questions on how far tightening runs. Watch whether a dovish signal lets duration run or a hawkish projection pulls yields back up.</li>
+      <li><strong>Eurozone and German read-through.</strong> German production slumped the most since 2024 and British consumers are reining in festive spending. Watch whether the ECB's hawkish signals square with a weak industrial picture.</li>
+      <li><strong>Global tightening chorus.</strong> The ECB is flagged by Lane to hike next week, New Zealand is set to resume and Colombia inflation topped forecasts, against an RBA pause. Watch whether the divergence feeds back into US rate expectations.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Nvidia SEC filing (Wednesday deadline).</strong> The delayed statement and auditor assurances are the key event, with research showing late filers tend to underperform. Watch the language on prior periods and whether it reconciles Teter and Huang.</li>
+      <li><strong>Chips and the AI winners beyond the builders.</strong> BofA's capex-peak call and JPMorgan's target cut frame the bear case, against cybersecurity haven names and Tecan's Anthropic surge. Watch for signs the cycle is holding or cracking.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>NYT-Letterboxd and CVC-Modivo.</strong> A $330 million media buy and a European off-price venture are live. Watch for terms, financing and closing timelines.</li>
+      <li><strong>GQG Adani exit and Trafigura payout.</strong> A $1.35 billion EM unwind and a record $8 billion trader haul signal where positioning is turning. Watch for follow-on flows.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>Fed Wednesday, ECB and RBNZ ahead.</strong> Lane flags a December ECB hike while New Zealand resumes raising. Watch the 2027 guidance from each.</li>
+      <li><strong>Warsh communication shift.</strong> WSJ and CNBC track the new Fed chair's strategy of saying less. Watch whether a leaner statement adds or removes market uncertainty.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Nvidia, chip smuggling and export controls.</strong> FT reports Chinese smugglers rerouting AI chips through Europe and China unveiling humanoid-robot export controls. Watch for new policy signals.</li>
+      <li><strong>Hormuz and oil.</strong> Jeff Currie warns markets underprice the disruption and inventories are still drawing. Watch whether conditions normalize or an escalation reprices the curve.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the unwind resumes.</li>
+      <li>More on how 23-hour trading and thin overnight liquidity affect execution for volatile mega-caps.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Tue Dec 8, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-08 06:45 ET); Bloomberg Technology (20 fresh, newest 2026-12-08 06:54 ET); Bloomberg Economics (20 fresh, newest 2026-12-08 06:00 ET); CNBC Top News (2 fresh, newest 2026-12-07 12:15 ET); CNBC Finance (3 fresh, newest 2026-12-07 15:42 ET); CNBC Economy (2 fresh, newest 2026-12-08 05:00 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-08 06:46 ET); WSJ Markets (19 fresh, newest 2026-12-08 06:27 ET); FT Home (10 fresh, newest 2026-12-08 06:34 ET); Matt Levine Money Stuff (1 fresh, newest 2026-12-07 14:09 ET); Stratechery (2 fresh, newest 2026-12-08 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="A">
+      <p><strong>1. How did Teter's testimony relate to Huang's appearance before lawmakers?</strong></p>
+      <span class="opt" data-opt="A">A. It contradicted Huang, who said "I don't know" or "I don't recall" 260 times</span>
+      <span class="opt" data-opt="B">B. It confirmed Huang's account that he lacked key operational details</span>
+      <span class="opt" data-opt="C">C. It cleared Nvidia of any role in the Mellanox approval deal</span>
+      <span class="opt" data-opt="D">D. It was sealed and never released to House investigators</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg reported Teter's sworn testimony conflicts sharply with Huang, pointing to the CEO's command of information after Huang gave 260 non-answers. Teter's testimony was released, described Mellanox assurances to China rather than clearing Nvidia, and did not back Huang's memory lapses.</div>
+    </div>
+    <div class="q" data-correct="C">
+      <p><strong>2. What is the market pricing for the Fed's Wednesday decision?</strong></p>
+      <span class="opt" data-opt="A">A. A surprise hold paired with the end of balance-sheet runoff</span>
+      <span class="opt" data-opt="B">B. A large cut to counter the recent tech-driven selloff</span>
+      <span class="opt" data-opt="C">C. A rate hike, with the focus on the 2027 path</span>
+      <span class="opt" data-opt="D">D. An emergency inter-meeting move to support growth</span>
+      <div class="feedback"><strong>C is correct.</strong> WSJ reported Treasury yields turned higher as investors pondered the Fed's outlook beyond an expected Wednesday hike, and CNBC called the hike the easy part. There was no sign of a cut, a hold with runoff changes or an emergency action.</div>
+    </div>
+    <div class="q" data-correct="B">
+      <p><strong>3. Why does BofA's Sebastian Raedler think the market is sensing the AI peak?</strong></p>
+      <span class="opt" data-opt="A">A. Hyperscalers suddenly canceled most of their chip orders</span>
+      <span class="opt" data-opt="B">B. AI token prices are down 50% and revenues have flatlined since June</span>
+      <span class="opt" data-opt="C">C. Regulators imposed a global cap on data-center construction</span>
+      <span class="opt" data-opt="D">D. Nvidia reported a surprise quarterly loss in its filing</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported Raedler cited AI token prices down 50% on competition and revenues flat since late June, recommending a rotation into defensives. There was no mass order cancellation, construction cap or Nvidia loss behind the call.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasury yields turn higher one day before a Fed hike as the Nvidia bounce drains haven demand and BNY's Ella Gude favors bonds over stocks in 2027, against the ECB's Philip Lane calling a December hike proportionate, New Zealand set to resume raising and Colombia inflation topping forecasts, with the RBA pausing.",
+    "sources": [
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/economy/central-banking/u-s-treasury-yields-little-changed-as-market-ponders-feds-rate-path-beyond-expected-hike-2eca4ee6?mod=rss_markets_main", "take": "Treasury yields turn higher as the market ponders the Fed's path beyond an expected hike." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-12-08/bny-s-gude-sees-bonds-more-favorable-than-stocks-in-2027-video", "take": "BNY's Ella Gude sees bonds more favorable than stocks in 2027." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-08/ecb-hike-this-month-would-be-proportionate-response-lane-says", "take": "ECB's Lane says a December hike would be a proportionate response." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-07/new-zealand-set-to-resume-raising-rates-as-currency-languishes", "take": "New Zealand set to resume raising rates this week." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-08/rba-holds-key-rate-to-gauge-impact-of-earlier-aggressive-hikes", "take": "RBA holds to gauge the impact of earlier aggressive tightening." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil firms as Real Macro's Jeff Currie warns markets underestimate Hormuz disruption and Trafigura posts record profits on Middle East volatility, against expectations that conditions normalize in weeks, soft festive demand and a still-crowded 2027 glut call.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/videos/2026-12-08/currie-says-gas-oil-markets-underestimate-hormuz-risks-video", "take": "Currie says oil and gas markets underestimate Hormuz disruption as inventories draw." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/5dc73712-926c-4341-819f-7ddb9e545711?syn-25a6b1a6=1", "take": "Trafigura to hand $8bn to traders as Middle East conflict lifts volatility to record profits." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-08/copper-climbs-after-two-day-drop-ahead-of-fed-decision-on-rates", "take": "Copper climbs after a two-day drop as metals stay whipsawed by broad volatility." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "The AI trade steadies as Nvidia bounces from a four-day slide, against a Wednesday SEC filing deadline, Teter's testimony contradicting Huang, BofA's Sebastian Raedler flagging the capex peak with tokens down 50%, and JPMorgan cutting its target on the world's hottest AI market.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-07/asian-stocks-to-drop-as-nvidia-woes-roil-ai-trade-markets-wrap", "take": "Stocks rise as Nvidia bounces after a four-day slide, easing the AI trade." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/videos/2026-12-08/nvidia-lawyer-testimony-counters-huang-s-memory-failures-video", "take": "Teter's testimony contradicts Huang's 260 non-answers to lawmakers." },
+      { "name": "MarketWatch", "lean": "bear", "url": "https://www.marketwatch.com/story/nvidia-is-scrambling-to-beat-an-sec-filing-deadline-history-says-late-filers-see-their-stocks-struggle-fe25f508?mod=mw_rss_topstories", "take": "Nvidia scrambles to beat an SEC deadline as history warns late filers struggle." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-08/bofa-s-raedler-says-market-is-starting-to-sense-ai-boom-s-peak", "take": "BofA's Raedler says the market is sensing the AI capex peak with tokens down 50%." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-08/cybersecurity-stocks-are-ai-winners-as-hacks-expose-safety-risks", "take": "Cybersecurity stocks stand out as AI winners amid the hacking wave." }
+    ]
+  }
+}</script>
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Tecan","Cybersecurity ETF","Nvidia","Apple","Tesla","Adani Power"],
+    "values": [9.0, 3.5, 2.5, 1.0, -3.0, -6.0]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [84000, 58000, 53000, 37000, 64000],
+    "colors": ["neutral","neutral","neutral","neutral","bear"]
+  },
+  "dealSizes": {
+    "labels": ["Trafigura Payout","GQG Adani Exit","CVC Modivo","NYT Letterboxd"],
+    "values": [8.0, 1.35, 1.2, 0.33]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
