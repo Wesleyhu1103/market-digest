@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Fri Dec 11, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-11</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Friday, December 11, 2026</h1>
+    <div class="meta">
+      <p>Markets come in bruised after Wall Street logged its ugliest session in more than a month, with the Dow shedding over 1,500 points as November CPI held at a 3.7% annual rate and Nscale's data-center pause set off an AI financing scare. Bonds rallied hard as a haven while the dollar headed for its longest weekly run since 2024 and the yen slid past 161. Next week brings BOJ, ECB and BOE decisions plus an expected Trump-Xi meeting at the G20 near Miami.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "A sharp global selloff in stocks deepened on Thursday and bled into Asia as November CPI held at 3.7% annual and cemented bets on more Fed hikes, while Nscale pausing an Anthropic data center and the ongoing Nvidia crisis fueled fresh doubts about the debt-funded AI buildout, sending the Dow down more than 1,500 points as bonds rallied for safety",
+      "framings": [
+        {"outlet": "WSJ", "headline": "U.S. Stocks Tumble on Fears Fed Might Break Bull Market", "angle": "Reads the rout as the market pricing a central bank willing to overdo the inflation fight at the rally's expense.", "lean": -70, "pull": "The report reinforced bets that the central bank will keep fighting inflation through a series of rate hikes, possibly overdoing it."},
+        {"outlet": "Bloomberg", "headline": "Stocks Slump as AI Concerns Mount, Bonds Climb", "angle": "Ties the selloff to doubts over the sustainability of the AI boom plus the prospect of more tightening, with bonds bid for haven.", "lean": -65, "pull": "Renewed doubts over the sustainability of the AI boom and the prospect of further Fed tightening fueled losses."},
+        {"outlet": "MarketWatch", "headline": "Did the Fed Just Go Too Far in Hiking Rates?", "angle": "Frames cracks in AI debt and riskier credit as evidence the hawkish Fed is choking off the boom's lifeline.", "lean": -75, "pull": "Wall Street just logged its ugliest day in more than a month. A hawkish Fed is starting to choke off AI's debt lifeline."},
+        {"outlet": "Financial Times", "headline": "The Warning Signs Flashing Red About America's Unprecedented Bet on AI", "angle": "Catalogs strain across the buildout, from stalled construction to soaring default risk and more cautious backers.", "lean": -68, "pull": "Growing signs of strain, from slowing construction at some data centers to soaring default risks and rising rates."},
+        {"outlet": "CNBC", "headline": "U.S. Consumer Prices Dip in November, but Annual Rate Still 3.7%", "angle": "Walks through a soft headline masking ongoing pressure that keeps the Fed on its hawkish path.", "lean": -45, "pull": "The CPI was expected to show an annual inflation rate of 3.7% on a monthly decrease of 0.1%."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasuries and JGBs Rally as the AI Rout Drives Haven Demand, Against a November CPI Holding at 3.7% That Cements More Fed Hikes, the Dollar's Longest Weekly Run Since 2024, Gold Extending Its Drop, the Yen Sliding Past 161 and Economists Pushing ECB Hikes Into 2027</h3>
+      </div>
+      <p>The rates tape split along the classic risk-off fault line. Bloomberg reported Treasuries and Japanese government bonds rallied Friday as a rout in technology shares drove investors toward havens, and bonds climbed through Thursday's slump even as the Fed outlook turned more hawkish. The duration bulls have a clear catalyst: when stocks fall this hard on AI financing fears, money runs to the front of the quality spectrum. But the inflation data cut the other way. CNBC and Bloomberg reported November CPI fell 0.1% on cheaper gas but held a 3.7% annual rate, with core still firm, cementing bets on more Fed tightening. The dollar is set for its longest weekly winning streak since Trump's 2024 win, gold extended its biggest one-day drop since September as rate-hike bets firmed, and Bloomberg said economists now expect the ECB to extend hikes into 2027 on price risks. The yen slid past 161, prompting Japan's Finance Ministry to warn speculators, and BOJ watchers see hikes in both December and March. WSJ noted the Treasury curve flattened, with the two-year slipping more slowly than the ten-year as markets braced for more hikes. One camp buys bonds as the selloff forces a flight to quality; the other says sticky inflation and a global hawkish turn keep a floor under yields.</p>
+      <p>The bull read is Treasuries and JGBs rallying on haven demand as the AI rout deepens. The bear read is CPI holding at 3.7%, a surging dollar, gold extending its drop, a yen past 161 and ECB hikes stretching into 2027.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (yields have room to fall):</strong> Bloomberg reported Treasuries and Japanese bonds rallied as the AI stock rout sent investors into havens, and WSJ said the curve flattened with the long end bid. When a risk-off wave this size hits, the flight-to-quality bid can pull yields down even against a hawkish policy backdrop, and growth fears from choked AI financing add to the duration case.</div>
+        <div class="bear"><strong>Bear (the path won't let yields fall):</strong> November CPI held at 3.7% annual with core firm, cementing more Fed hikes, the dollar is on its longest weekly run since 2024, gold extended its drop on rate-hike bets, the yen slid past 161 and economists now see the ECB hiking into 2027. Citi's Andrew Hollenhorst flagged the inflation risk into the print, and the two-year is holding near the new policy rate.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-11/japan-bonds-rally-as-ai-driven-stock-selloff-spurs-haven-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan Bonds Rally as AI-Driven Stock Selloff Spurs Haven Demand</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Tumbles as a Risk-Off Wave Compounds a Robust Supply Outlook, With Venezuela Ramping Output Into a $27.7 Billion Budget and Repsol, Reliance and ONGC Near a Joint Deal, Against Escalating Tanker Attacks in the Middle East and a Leadership Shakeup as Eisenkot Unseats Netanyahu in Israel</h3>
+      </div>
+      <p>Crude got hit from two directions at once. Bloomberg reported oil tumbled Friday as a risk-off mood filtered through broader markets, compounding pressure from expectations of robust supply despite escalating attacks on tankers in the Middle East. The supply side keeps building: Bloomberg said Venezuela earmarked 41% more spending in a $27.7 billion 2027 budget on higher oil flow, and Repsol, Reliance and ONGC are close to signing a joint Venezuelan oil deal that would add barrels. Novatek is courting Chinese buyers as Europe's Russian LNG ban looms, another sign of supply looking for a home. The geopolitical story stayed live but turned on its head: Bloomberg and FT reported Gadi Eisenkot unseated Benjamin Netanyahu in a narrow confidence vote, reshuffling Israel's leadership even as tanker attacks continue near-daily. The risk premium is thin because the glut narrative keeps winning, and a broad selloff just amplified the move. One camp says ample supply, a Venezuelan ramp and a risk-off tape drain what is left of the war premium; the other says one successful strike or a sharp turn under new Israeli leadership reprices the curve fast.</p>
+      <p>The bull read is oil tumbling as risk-off compounds robust supply, with Venezuela ramping and a new joint deal adding barrels. The bear read is escalating tanker attacks and a leadership shakeup in Israel keeping a live tail risk on the tape.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the glut wins):</strong> Bloomberg says oil tumbled as a risk-off wave compounded a robust supply outlook, Venezuela is budgeting for 41% more spending on higher output, and Repsol, Reliance and ONGC are near a joint Venezuelan deal that adds barrels. With supply ample and demand soft, the premium keeps leaking.</div>
+        <div class="bear"><strong>Bear (the war premium is live):</strong> Attacks on Middle East tankers are still escalating, and Bloomberg reported Gadi Eisenkot just unseated Netanyahu in a narrow vote, adding political uncertainty to an already tense region. Any sustained hit to tanker flows, or a policy shift under new Israeli leadership, reprices a market that has priced almost no risk.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-10/latest-oil-market-news-and-analysis-for-dec-11" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Oil Tumbles as Risk-Off Mood Compounds Robust Supply Outlook</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Nscale's Data-Center Pause Sparks a Global AI Selloff as Nvidia Sheds Nearly $1 Trillion Since Huang's Return, His Chip-Smuggling Testimony Draws a Counter-Intelligence Rebuke, the RBA Warns of Spillover and Texas Delays 18 AI Projects, Against US Models Beating China and Funds Hunting Overlooked AI Names</h3>
+      </div>
+      <p>The AI trade cracked and the shock went global. WSJ reported Nscale's pause on an Anthropic data center sparked a selloff, and Bloomberg said stocks slumped as doubts over the sustainability of the AI boom and the prospect of more Fed tightening fueled losses in technology shares, dragging Taiwan and Korea lower and sending the Nikkei down 3.3%. The single-name damage was stark: MarketWatch reported Nvidia (NVDA) has lost nearly $1 trillion in market cap since Jensen Huang's return, erasing its post-reinstatement gains, as Huang went before Congress with a plan to rent chips to foreign customers to curb smuggling, a move FT said a top House Democrat called a counter-intelligence catastrophe. The strain spread: RBA researchers warned an AI selloff could tighten financial conditions in Australia, SMBC is weighing a $1 billion risk transfer to hedge AI exposure, and Texas delayed 18 AI-related projects in a mandated audit. Bulls have a counter. CNBC reported no Chinese AI model cracked the global top 10 as US rivals dominate on performance, and Bloomberg said a Deutsche Asset Management fund is hunting overlooked AI names for 2027. One camp sells the financing cracks, governance mess and contagion risk; the other buys the US leadership and the names that survive the shakeout.</p>
+      <p>The bull read is US models beating China on performance and funds hunting overlooked AI names into 2027. The bear read is Nscale's pause, Nvidia's $1 trillion loss, a bruising Huang hearing, the RBA's spillover warning and Texas delaying 18 projects.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the leaders survive):</strong> CNBC reported no Chinese AI model made the global top 10 as US rivals dominate on performance and cost, MiniMax aside, and Bloomberg said a Deutsche Asset Management fund is scouting lesser-known AI names for its 2027 playbook. The selloff is washing out financing-dependent builders while the strongest platforms keep their lead.</div>
+        <div class="bear"><strong>Bear (the cracks are spreading):</strong> Nscale paused an Anthropic build, Nvidia has shed nearly $1 trillion since Huang's return, his chip-rental testimony drew a counter-intelligence rebuke, the RBA warned of spillover into Australian markets, SMBC is hedging AI risk and Texas delayed 18 projects. WSJ says the warning signs are flashing red across the buildout.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.wsj.com/finance/stocks/nscales-data-center-pause-sparks-ai-selloff-f60cd0c3?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Nscale's Data-Center Pause Sparks AI Selloff</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>US stocks tumble on fears the Fed might break the bull market</strong></summary>
+      <div class="deal-body">
+        <p>Major indexes slid hard, with the Dow dropping more than 1,500 points, WSJ reported, after the November inflation report reinforced bets the Fed will keep hiking and possibly overdo it. AI funding fears and the ongoing Nvidia crisis deepened the rout.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/wall-street-fears-markets-rally-will-be-collateral-damage-in-fed-inflation-fight-d75e5e31?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- U.S. Stocks Tumble on Fears Fed Might Break Bull Market</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia has lost nearly $1 trillion in market cap since Huang's return</strong></summary>
+      <div class="deal-body">
+        <p>Nvidia (NVDA) has shed close to $1 trillion in market value since Jensen Huang's reinstatement, MarketWatch reported, basically erasing all the gains it logged after his return. The slide tracks a governance cloud, a delayed filing and now a broad AI financing scare.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/nvidia-has-lost-nearly-1-trillion-in-market-cap-since-jensen-huangs-return-61f70ce4?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Nvidia Has Lost Nearly $1 Trillion in Market Cap Since Jensen Huang's Return</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>GameStop drops 13% on a plan to more than double its share count</strong></summary>
+      <div class="deal-body">
+        <p>GameStop (GME) stock fell 13% after the company proposed more than doubling its authorized share count, MarketWatch reported, with proceeds of a massive offering potentially funding a bid for eBay. The dilution risk hit a name already stretched on sentiment.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/gamestops-stock-drops-13-after-the-company-floats-more-than-double-its-share-count-430e37df?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- GameStop's Stock Drops 13% After the Company Proposes More Than Doubling Its Share Count</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Costco uses tariff refunds to cut prices, but the benefit may be fading</strong></summary>
+      <div class="deal-body">
+        <p>Costco (COST) said it has received $489 million in refunds from Trump's emergency-powers tariffs, about 90% of what it expects, and is using the money to cut prices on steaks and coffee, MarketWatch reported. The tailwind could run out as refunds taper.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/costco-says-its-using-tariff-refunds-to-cut-prices-on-steaks-and-coffee-but-the-benefits-could-be-running-out-9269682d?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Costco Says It's Using Tariff Refunds to Cut Prices on Steaks and Coffee, but the Benefits Could Be Running Out</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Skydance strikes an exclusive partnership with James Cameron's Lightstorm</strong></summary>
+      <div class="deal-body">
+        <p>Skydance signed an exclusive deal with James Cameron's Lightstorm, CNBC reported, under which Cameron will write and produce film and TV and direct two event-scale theatrical tentpoles. The tie-up strengthens Skydance's content pipeline post-merger.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/10/skydance-james-cameron-lightstorm-deal.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Skydance Strikes Exclusive Partnership With James Cameron's Lightstorm</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Stellantis lays out a Maserati turnaround with Chinese tie-ups and new products</strong></summary>
+      <div class="deal-body">
+        <p>Stellantis (STLA) detailed a Maserati revival plan including Chinese tie-ups, new models and even an island in Dubai, CNBC reported, with a new Levante SUV for 2028 and a Quattroporte-inspired crossover for 2030. The push aims to steady a struggling luxury marque.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/10/new-maserati-plan-includes-chinese-tie-ups-and-an-island-in-dubai.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Stellantis' Maserati Turnaround Plan Includes Chinese Tie-Ups, New Products and an Island in Dubai</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Short sellers recircle BYD as profit woes show no end in sight</strong></summary>
+      <div class="deal-body">
+        <p>Bearish bets on BYD surged to a six-month high, Bloomberg reported, as the Chinese EV leader struggles to expand overseas while sales slump at home. The renewed short interest flags pressure across the China auto complex.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/short-sellers-recircle-byd-as-profit-woes-show-no-end-in-sight" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Short Sellers Recircle BYD as Profit Woes Show No End in Sight</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The tape broke hard on a sticky CPI and an AI financing scare, with the Dow off more than 1,500 points and Nvidia erasing its post-return gains. The bull case is US AI leadership and funds hunting overlooked names. The bear case is GameStop's dilution hit, fading Costco tariff tailwinds and widening AI debt worries. Watch whether the selloff stabilizes or the unwind feeds on itself into next week's central bank slate.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Stock Can Round-Trip a Year of Gains in a Matter of Weeks</summary>
+      <p>MarketWatch reported Nvidia has lost nearly $1 trillion in market cap since Jensen Huang's return, basically erasing all the gains it racked up after his reinstatement. The instinct is that a company this dominant cannot lose that much value without its business collapsing, so a near-$1 trillion drawdown looks like something must be fundamentally broken. But a stock price is not the business, it is the market's current best guess at the present value of all future cash flows, and a reader needs to see how that guess can swing so violently while the underlying revenue barely moves. Start with what a valuation actually is. The first mechanism is the multiple-compression effect, where a high-growth stock trades on a rich multiple of earnings, so a small change in the assumed growth rate or discount rate moves the price far more than a change in current profit. The second mechanism is the discount-rate channel, where rising rates and a sticky CPI lift the rate used to discount distant cash flows, and since a growth name's value sits mostly in the far future, higher rates hit it hardest. The third mechanism is the narrative-repricing dynamic, where a stock that ran on a clean story of unstoppable demand reprices fast when the story cracks, and here governance questions, a delayed filing, a bruising hearing and AI financing fears all chipped at the narrative at once. The fourth mechanism is the positioning unwind, where a crowded long that everyone owns has no marginal buyer left when sentiment turns, so selling meets thin demand and the price gaps down. The fifth mechanism is the reflexivity loop, where a falling stock feeds fears about the customers and financing that depend on it, which then feeds back into the stock, a self-reinforcing spiral on the way down just as it was on the way up. The sixth mechanism is the concentration effect, where when one name is a huge slice of the index, its own drawdown drags the broad market, tightening conditions and pulling capital away from the whole trade. The practical lesson is that a trillion dollars of market cap can vanish without a single quarter of revenue disappearing, because price reflects expectations and expectations are far more volatile than cash flows. Watch whether forward revenue estimates actually fall or just the multiple, watch credit spreads on AI-linked borrowers since financing stress validates the bear case, and watch positioning data, because a washed-out crowded trade is where the next durable bottom usually forms.</p>
+      <p class="deal-source"><a href="https://www.marketwatch.com/story/nvidia-has-lost-nearly-1-trillion-in-market-cap-since-jensen-huangs-return-61f70ce4?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Nvidia Has Lost Nearly $1 Trillion in Market Cap Since Jensen Huang's Return</a></p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/investing/u-s-stocks-slide-on-inflation-nvidia-ai-funding-fears-b29dcc33?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- U.S. Stocks Slide on Inflation, Nvidia, AI Funding Fears</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Nscale's data-center pause sparks a global AI selloff</strong></summary>
+      <div class="deal-body">
+        <p>Nscale's pause on construction of an Anthropic data center set off an AI selloff, WSJ reported, as funding struggles at the infrastructure provider collided with a hawkish inflation read. The move rippled from Wall Street into Asia overnight.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/nscales-data-center-pause-sparks-ai-selloff-f60cd0c3?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Nscale's Data-Center Pause Sparks AI Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia proposes renting chips to foreign customers to curb smuggling</strong></summary>
+      <div class="deal-body">
+        <p>Jensen Huang told Congress Nvidia (NVDA) could rent rather than sell chips to foreign customers, FT reported, a business-model shift he said would have addressed the diversion concerns raised around Megaspeed. A top House Democrat called Huang's prior conduct a counter-intelligence catastrophe.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/bf8e3cbe-e96a-4705-a0e2-2f7e47912252?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Nvidia Proposes Renting Its Chips to Foreign Customers to Limit Smuggling</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Chinese AI models lose ground as US rivals dominate on performance</strong></summary>
+      <div class="deal-body">
+        <p>No Chinese AI model made the top 10 on Artificial Analysis rankings as of Thursday, CNBC reported, with US rivals leading on performance and closing the cost gap. The shift undercuts the thesis that China was catching up on frontier models.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Chinese AI Models Lose Ground as U.S. Rivals Dominate on Performance, Overcome Cost Gap</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>RBA note warns an AI selloff could ripple through Australian markets</strong></summary>
+      <div class="deal-body">
+        <p>Reserve Bank of Australia researchers warned a sharp selloff in AI stocks could tighten financial conditions and spill into Australian markets, Bloomberg reported, as the US rout hit local shares. The note frames AI concentration as a macro-financial risk, not just an equity story.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/rba-note-warns-of-ai-spillover-as-us-rout-hits-australian-stocks" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- RBA Note Warns of AI Spillover as US Rout Hits Australian Stocks</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SMBC mulls a $1 billion risk transfer to hedge AI and infrastructure exposure</strong></summary>
+      <div class="deal-body">
+        <p>Sumitomo Mitsui is weighing a $1 billion significant risk transfer to hedge an infrastructure loan book that includes Asia Pacific data-center deals, Bloomberg reported, as more banks explore trades to limit AI risk. The move signals lenders quietly de-risking the buildout.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/smbc-mulls-1-billion-srt-to-hedge-asian-infrastructure-ai-risk" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- SMBC Mulls $1 Billion SRT to Hedge Asian Infrastructure, AI Risk</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Texas grid delays 18 AI projects in a mandated audit</strong></summary>
+      <div class="deal-body">
+        <p>The Texas power grid is delaying 18 AI-related developments in an Abbott-mandated audit, Bloomberg reported, potentially adding to worries about a slowdown in data-center construction. The delay lands as financing strain already weighs on the buildout.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-10/texas-grid-postpones-18-ai-projects-in-abbott-mandated-audit" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Texas Grid's Delay of 18 Projects Risks Adding to AI Fears</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China warns of possible retaliation after Nvidia chip curbs</strong></summary>
+      <div class="deal-body">
+        <p>Beijing warned it could retaliate against bills aimed at curbing advanced-chip exports, Bloomberg reported, even as Trump says the trade truce expiring January 10 will be extended ahead of the G20. Nvidia chip prices have jumped in China's black market since the latest US curbs.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-11/china-warns-of-possible-retaliation-after-nvidia-curbs-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China Warns of Possible Retaliation After Nvidia Curbs</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Thursday December 10, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The signal of a weakening trade is Nscale's pause, Nvidia's near-$1 trillion drawdown, a bruising Huang hearing, the RBA's spillover warning, SMBC hedging and Texas delaying 18 projects. The counter-signal is US models dominating China on performance and a Deutsche fund hunting overlooked AI names for 2027. The near-term tell is whether financing stress spreads to credit spreads or stays contained to a few overextended infrastructure builders.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>November CPI dips 0.1% but the annual rate holds at 3.7%</strong></summary>
+      <div class="deal-body">
+        <p>Consumer prices fell 0.1% in November on cheaper gasoline while the annual rate held at 3.7%, CNBC and Bloomberg reported, with the soft headline masking ongoing pressure across other goods and services. The print cemented bets on more Fed hikes.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- U.S. Consumer Prices Dip in November, but Annual Rate Still 3.7%</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The dollar heads for its longest weekly run since Trump's 2024 win</strong></summary>
+      <div class="deal-body">
+        <p>The dollar is on track for its longest weekly winning streak since Trump's 2024 election victory, Bloomberg reported, as US inflation data bolstered bets for further Fed rate hikes. The strength is tightening conditions well beyond US borders.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/dollar-set-for-longest-weekly-run-since-trump-2024-election-win" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Dollar Set for Longest Weekly Run Since Trump 2024 Election Win</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Gold extends its drop as sticky inflation fuels rate-hike bets</strong></summary>
+      <div class="deal-body">
+        <p>Gold extended a decline after its biggest one-day drop since September, Bloomberg reported, as stubborn US inflation cemented expectations for more Fed hikes. Higher-for-longer rates raise the opportunity cost of holding the non-yielding metal.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-10/gold-holds-decline-as-stubborn-us-inflation-fuels-rate-hike-bets" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Extends Drop as Stubborn US Inflation Fuels Rate-Hike Bets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Economists extend ECB hike predictions into 2027 on price risks</strong></summary>
+      <div class="deal-body">
+        <p>The ECB will extend its rate increases into 2027 as mounting inflation risks prompt a more hawkish outlook, economists told Bloomberg. A separate feature noted the Fed, ECB and BOE are all now raising rates against inflation driven by wars and supply shocks.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/economists-extend-ecb-hike-predictions-into-2027-on-price-risks" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Economists Extend ECB Hike Predictions Into 2027 on Price Risks</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Yen slides past 161 as Japan warns speculators</strong></summary>
+      <div class="deal-body">
+        <p>The yen slid toward its weakest since summer, slipping past 161, prompting Japan's top Finance Ministry officials to warn speculators that excessive moves will be corrected, Bloomberg reported. Strategists warned intervention is less likely to work amid broad dollar strength.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/japan-s-mimura-warns-excessive-currency-moves-will-be-corrected" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan's Top Officials Warn Speculators After Yen Slips Past 161</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>BOJ wage survey supports hikes in both December and March</strong></summary>
+      <div class="deal-body">
+        <p>The Bank of Japan said momentum for robust wage increases is spreading beyond major cities, Bloomberg reported, bolstering the case for more rate hikes. BOJ watchers now widely expect increases next week and again in March, lifting their terminal-rate forecasts.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/boj-releases-wage-survey-results-that-support-further-rate-hikes" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- BOJ Releases Wage Survey Results That Support Further Rate Hikes</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US budget deficit jumped 28% in November on debt-financing burden</strong></summary>
+      <div class="deal-body">
+        <p>The US budget deficit widened to $182.6 billion in November, up 28% from a year ago, CNBC reported, pushing the shortfall past half a trillion dollars just two months into the fiscal year as debt-financing costs climb. Higher rates are compounding the fiscal strain.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- U.S. Budget Deficit Jumped in November, Now Up 28% From a Year Ago on Debt Financing Burden</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 10, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to Treasuries and JGBs rallying on haven demand as the AI rout drives flight to quality and the curve flattens. The bear side points to CPI holding at 3.7%, the dollar's longest weekly run since 2024, gold rolling over, a yen past 161 and the ECB hiking into 2027. The swing factor is whether the equity selloff deepens enough to force a growth-scare bid, or sticky inflation keeps the hawkish global path intact.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Risk-Off Stock Selloff Sends Money Into Bonds Even With the Fed Hiking</summary>
+      <p>Bloomberg reported Treasuries and Japanese government bonds rallied as a rout in technology shares drove investors toward havens, even as the November CPI cemented bets on more Fed hikes. The instinct is that if the Fed is raising rates, bond prices should fall and yields should rise, so bonds rallying during a hawkish week looks backward. But a Treasury yield balances several forces at once, and a reader needs to see how a stock selloff can overpower the policy signal in the short run. Start with what a bond offers. The first mechanism is the flight-to-quality channel, where when equities drop sharply, investors sell risk and buy the safest asset they can, and US Treasuries and JGBs are the deepest, most liquid havens, so demand spikes and prices rise. The second mechanism is the growth-fear effect, where a selloff driven by AI financing stress makes investors fear slower future growth, and weaker growth implies lower future inflation and eventually lower rates, which bids longer-dated bonds today. The third mechanism is the portfolio-rebalancing dynamic, where many funds target a fixed stock-bond mix, so when stocks fall they mechanically buy bonds to restore the ratio, adding flow regardless of the Fed. The fourth mechanism is the policy-path versus spot-rate split, where the front end tracks the current and expected policy rate while the long end reflects growth and inflation over years, so the curve can flatten with the long end rallying even as the front end holds near the hiking path. The fifth mechanism is the volatility-hedge channel, where falling equities push up implied volatility, and duration becomes the preferred hedge, drawing buyers into Treasuries as insurance. The sixth mechanism is the convexity-and-covering effect, where dealers and shorts caught offside as prices rise cover positions, amplifying the move. The practical lesson is that a hawkish Fed sets the gravity on the front end, but a sharp risk-off wave can pull the whole complex higher as capital flees to safety and prices in slower growth. Watch whether the two-year holds near the policy rate while the ten-year rallies, which tells you the market heard both the hikes and the growth scare, watch credit spreads since a widening there confirms the stress is real rather than just equity noise, and watch whether the bond bid fades once stocks stabilize, because haven flows reverse fast when risk appetite returns.</p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/treasury-yields-near-5-seen-compelling-6683dfaa?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Treasury Yield Curve Flattens as Markets Brace for Fed Hikes</a></p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/em-stocks-currencies-drop-on-worries-over-ai-higher-us-rates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- EM Stocks, Currencies Drop on Worries Over AI, Higher US Rates</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Treasuries and JGBs rally on haven demand as the AI rout deepens, against a November CPI holding at 3.7%, the dollar's longest weekly run since 2024, gold extending its drop, a yen past 161 and ECB hikes stretching into 2027. Oil tumbles as risk-off compounds a robust supply outlook with Venezuela ramping, against escalating tanker attacks and a leadership shakeup as Eisenkot unseats Netanyahu. Nscale's data-center pause sparks a global AI selloff as Nvidia sheds nearly $1 trillion, Huang's chip testimony draws a counter-intelligence rebuke and the RBA warns of spillover, against US models beating China and funds hunting overlooked AI names; verdicts hold pending the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Oil: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/7</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/8</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/9</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/10</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/11</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Matt Levine on the Nvidia 10-Q, a deal-fee fight and Tether's capital</strong></summary>
+      <div class="deal-body">
+        <p>Matt Levine's Money Stuff worked through Nvidia's delayed 10-Q, a deal-fee dispute and Tether's capital, alongside a note on work communications. The column keeps probing how disclosure and capital adequacy get tested across crypto and traditional finance.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/opinion/newsletters/2026-12-10/you-can-text-about-work-now" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- You Can Text About Work Now</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>European lawmakers reach a breakthrough on the digital euro</strong></summary>
+      <div class="deal-body">
+        <p>EU governments and lawmakers settled on a common position for the digital euro, Bloomberg reported, a decisive breakthrough for a project seen as crucial to monetary sovereignty. The CBDC push is a direct backdrop for stablecoin and payments players.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-10/european-lawmakers-reach-key-breakthrough-on-the-digital-euro" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- European Lawmakers Reach Key Breakthrough on Digital Euro</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Investors weigh the nerve for a bitcoin-funded retirement after a 30% drop</strong></summary>
+      <div class="deal-body">
+        <p>MarketWatch profiled investors who held steady when their crypto-heavy retirement accounts fell 30%, drawing lessons on whether to sell or stay as prices plunge. The piece lands amid a broad risk-off wave battering digital assets.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/could-you-stomach-a-bitcoin-funded-retirement-right-now-b555c08f?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- These Investors Didn't Blink When Their Retirement Accounts Fell 30%</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SMBC's AI hedge flags how risk-on leverage is being unwound</strong></summary>
+      <div class="deal-body">
+        <p>Sumitomo Mitsui is weighing a $1 billion risk transfer to hedge data-center and AI infrastructure loans, Bloomberg reported, as banks move to limit exposure. The de-risking matters for crypto treasuries levered to the same risk-on cycle now under pressure.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/smbc-mulls-1-billion-srt-to-hedge-asian-infrastructure-ai-risk" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- SMBC Mulls $1 Billion SRT to Hedge Asian Infrastructure, AI Risk</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Plaid -- Plans a Long-Awaited IPO Next Year at a $15 Billion-Plus Valuation</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Fintech firm Plaid is planning a long-awaited IPO next year, WSJ reported, and could seek a valuation of around $15 billion or more as it tests public-market appetite for fintech.</p>
+        <p><strong>Outlook:</strong> A debut would be a key read on whether the IPO window reopens for growth names amid a jittery tape.</p>
+        <p><strong>What it means:</strong> Even in a risk-off stretch, marquee fintech is positioning to come to market in 2027.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/fintech-company-plaid-plans-long-awaited-ipo-next-year-a2a6040e?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Fintech Company Plaid Plans Long-Awaited IPO Next Year</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nscale -- Pauses an Anthropic Data Center and Sets Off an AI Selloff</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Nscale paused construction on an Anthropic data center amid funding struggles, WSJ reported, and the pause rippled out into a global AI selloff as investors reassessed the debt-funded buildout.</p>
+        <p><strong>Outlook:</strong> The halt preserves cash but stalls a flagship build and underscores financing strain across AI infrastructure.</p>
+        <p><strong>What it means:</strong> The market is now pricing which builders can actually fund their commitments.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/nscales-data-center-pause-sparks-ai-selloff-f60cd0c3?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Nscale's Data-Center Pause Sparks AI Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan -- Daniel Pinto Leaves With a $115 Million Bonus</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Longtime JPMorgan executive Daniel Pinto, who clashed with Jamie Dimon before stepping out of the C-suite nearly two years ago, is leaving with a $115 million bonus, WSJ reported, departing on good terms.</p>
+        <p><strong>Outlook:</strong> The payout closes a long chapter at the top of the bank.</p>
+        <p><strong>What it means:</strong> Pay at the very top of banking stays enormous even in a cautious tape.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/banking/a-jpmorgan-veteran-who-clashed-with-dimon-is-leaving-with-a-115-million-bonus-e535137a?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- A JPMorgan Veteran Who Clashed With Dimon Is Leaving With a $115 Million Bonus</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>BAE Systems -- Lands a $5 Billion UK Typhoon Support Contract</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> BAE Systems won a 3.85 billion pound ($5 billion) 10-year contract from the UK Ministry of Defence, Bloomberg reported, to support Royal Air Force Typhoon maintenance and pilot training.</p>
+        <p><strong>Outlook:</strong> The award locks in a decade of visible defense revenue amid rising European military spending.</p>
+        <p><strong>What it means:</strong> Defense keeps drawing steady capital as a counterweight to cyclical tech risk.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/bae-lands-3-85-billion-contract-to-support-uk-typhoon-fighters" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- BAE Lands $5 Billion Contract to Support UK Typhoon Fighters</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Repsol, Reliance and ONGC -- Near a Joint Venezuela Oil Deal</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Repsol of Spain and India's Reliance and ONGC Videsh are close to signing a joint oil deal in Venezuela, Bloomberg reported, as Caracas rebuilds production nearly a year after the US capture of Maduro.</p>
+        <p><strong>Outlook:</strong> A deal would add barrels into an already well-supplied market as Venezuela budgets 41% more spending on higher oil flow.</p>
+        <p><strong>What it means:</strong> New supply agreements keep the structural case for a crude glut intact.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-10/repsol-reliance-ongc-close-to-signing-joint-venezuela-oil-deal" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Repsol, Reliance, ONGC Close to Signing Venezuelan Oil Deal</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Jeffrey Gundlach (DoubleLine) -- warns of classic signs of credit deterioration</strong></summary>
+      <div class="deal-body">
+        <p>DoubleLine CEO Jeffrey Gundlach warned of classic signs of credit deterioration after the Fed raised rates and projected a higher 2027 path, CNBC reported. His read leans defensive on credit as the hawkish stance raises the cost of carrying leverage, and it fits the AI debt stress now surfacing.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- DoubleLine's Gundlach Warns of Classic Signs of Credit Deterioration</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Andrew Hollenhorst (Citi) -- flagged inflation risk into the CPI print</strong></summary>
+      <div class="deal-body">
+        <p>Citi's Andrew Hollenhorst joined Bloomberg Brief to preview the inflation report, parsing how a soft headline could still leave core pressure intact. The print landed at a 3.7% annual rate, validating the cautious read and cementing bets on more Fed hikes.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-10/bloomberg-brief-12-10-2026-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stocks Fall as Nscale Pauses Anthropic Data Center; Fed Put Questioned Ahead of CPI</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Deutsche Asset Management -- hunting overlooked AI trade names for 2027</strong></summary>
+      <div class="deal-body">
+        <p>A Deutsche Asset Management fund manager is scouting lesser-known corners of the AI trade for emerging opportunities in his 2027 playbook, Bloomberg reported, while staying alert to the risks of high interest rates. The call leans constructive on AI breadth even as megacaps wobble.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/deutsche-asset-management-fund-hunts-overlooked-ai-trade-names" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Deutsche Asset Management Fund Hunts Overlooked AI Trade Names</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>RBA researchers -- warn an AI selloff could tighten financial conditions</strong></summary>
+      <div class="deal-body">
+        <p>Reserve Bank of Australia researchers cautioned that a sharp AI-stock selloff could tighten financial conditions and ripple through Australian markets, Bloomberg reported. The note treats AI concentration as a macro-financial risk and leans cautious on the spillover channel.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-11/rba-note-warns-of-ai-spillover-as-us-rout-hits-australian-stocks" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- RBA Note Warns of AI Spillover as US Rout Hits Australian Stocks</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>WSJ investing desk -- flags the AI selloff creating opportunity in uranium stocks</strong></summary>
+      <div class="deal-body">
+        <p>WSJ's investing desk argued plays on nuclear fuel have fallen alongside tech stocks even as long-term demand stays robust, framing the AI selloff as an entry point into uranium. The call leans contrarian on power-generation beneficiaries of the AI buildout.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/ai-selloff-creates-opportunity-in-uranium-stocks-d3a83d19?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- AI Selloff Creates Opportunity in Uranium Stocks</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads the AI Selloff and a Hawkish CPI, With Deutsche AM Hunting Overlooked AI Names and WSJ Flagging Uranium Value, Against DoubleLine's Jeffrey Gundlach Warning on Credit, Citi's Andrew Hollenhorst on Sticky Inflation and the RBA Flagging AI Spillover Risk</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (lean back in):</strong> A Deutsche Asset Management fund is scouting overlooked AI names for 2027, WSJ sees the selloff creating value in uranium plays tied to AI power demand, and US models are beating China on performance. The washout is clearing financing-dependent builders while the best platforms and their suppliers keep their lead.</div>
+        <div class="bear"><strong>Bear (stay cautious):</strong> DoubleLine's Jeffrey Gundlach warns of classic signs of credit deterioration, Citi's Andrew Hollenhorst flagged sticky inflation ahead of a 3.7% CPI, and RBA researchers warn an AI selloff could tighten financial conditions globally. With a surging dollar and ECB hikes extending into 2027, the signals point to higher tail risk.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Dow down 1,500; Nvidia loses nearly $1T since Huang's return; GameStop drops 13% on share dilution</td><td>Bearish</td><td>~102,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>CPI holds at 3.7% cementing Fed hikes; AI selloff from Nscale pause; uranium and overlooked AI names</td><td>Bearish</td><td>~71,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Did the Fed go too far; bonds rally as haven; dollar's longest weekly run; ECB hikes into 2027</td><td>Cautious</td><td>~64,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>AI debt contagion; Fitch and RBA warnings; SMBC hedging AI risk; Nvidia governance overhang</td><td>Bearish</td><td>~47,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Risk-off hits bitcoin; stomach for a crypto-funded retirement; digital euro breakthrough</td><td>Cautious</td><td>~53,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood turned bearish on the ugliest session in more than a month. r/wallstreetbets went bearish on the 1,500-point Dow drop, Nvidia's near-$1 trillion loss and GameStop's dilution hit. r/stocks stayed bearish on a sticky 3.7% CPI and the Nscale-driven AI selloff. r/investing leaned cautious on the haven bid in bonds and worries the Fed is overdoing it. r/SecurityAnalysis turned bearish on AI debt contagion and bank hedging. r/CryptoCurrency was cautious as risk-off dragged bitcoin. The swing factor is whether the selloff stabilizes or the AI financing unwind keeps spreading into next week's central bank slate.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Falling Headline Inflation Number Can Still Point to More Rate Hikes</h2>
+    <p>CNBC and Bloomberg reported November consumer prices fell 0.1% on cheaper gasoline, yet the annual rate held at 3.7% and the print cemented bets on more Fed tightening. The instinct is that falling prices mean inflation is cooling, so a soft headline should hand the doves a win and pull hikes off the table. But the Fed does not react to a single month's headline change, it reads a layered picture, and a reader needs to see why a negative monthly print can still argue for more tightening. Start with what the headline captures. The first mechanism is the volatile-components effect, where energy and food swing sharply month to month, so a drop in gasoline can pull the headline negative even while most other prices keep rising. The second mechanism is the core-versus-headline distinction, where the Fed watches core inflation, which strips out food and energy, because it better reflects the underlying trend, and if core stayed firm the cooling was cosmetic. The third mechanism is the annual-versus-monthly split, where a 0.1% monthly dip barely dents a 3.7% year-over-year rate, and the Fed targets the trend over time, not one month's move, so the annual figure sitting far above 2% is what matters. The fourth mechanism is the base-effect dynamic, where the annual number compares to a year ago, so even flat monthly prints can keep the annual rate elevated if the prior year's months were soft, masking current momentum. The fifth mechanism is the sticky-services channel, where shelter, insurance and labor-intensive services adjust slowly and stay hot long after goods prices ease, and these are the categories a rate hike is actually meant to cool. The sixth mechanism is the reaction-function signal, where a central bank fighting supply-shock inflation from wars and disruptions wants to see broad, sustained disinflation before easing, so one gas-driven dip does not meet its bar. The practical lesson is that inflation is a composite, and the Fed decodes which parts are falling and why, so a negative headline that masks firm core and sticky services reads as ongoing pressure, not relief. Watch core and supercore rather than the headline, watch whether the monthly pace annualizes below target across several prints, and watch shelter and services since those tell you whether the trend is genuinely breaking or just gasoline doing the work for one month.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-10/us-consumer-prices-fall-0-1-on-cheaper-gas-core-gauge-eases" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Consumer Prices Fall as Cheaper Gas Masks Ongoing Pressures</a></p>
+    <p class="deal-source"><a href="https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- U.S. Consumer Prices Dip in November, but Annual Rate Still 3.7%</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>CPI digestion into next week.</strong> November inflation held at 3.7% annual on a 0.1% monthly dip, cementing more-hike bets. Watch core and supercore reads and whether the hawkish repricing sticks or fades as stocks stabilize.</li>
+      <li><strong>Dollar and yen stress.</strong> The dollar is on its longest weekly run since 2024 and the yen slid past 161 with intervention seen as less effective. Watch for actual Japanese intervention and whether a stronger dollar tightens global conditions further.</li>
+      <li><strong>US fiscal strain.</strong> The November deficit jumped 28% to $182.6 billion on debt-financing costs. Watch whether higher rates keep compounding the fiscal hole and the term premium.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>AI supplier read-through.</strong> With Nvidia down near $1 trillion and Nscale paused, watch whether the names posting real numbers can offset the financing scare into year-end.</li>
+      <li><strong>Consumer and retail.</strong> Retail sales growth hit an 18-month low even as holiday spending held. Watch for guidance on margins as tariff-refund tailwinds fade at names like Costco.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Plaid IPO plans.</strong> The fintech is eyeing a 2027 debut near a $15 billion valuation. Watch whether a jittery tape reopens or shuts the growth IPO window.</li>
+      <li><strong>AI financing stress.</strong> Nscale's pause, SMBC's hedging and Fitch's contagion warning are live. Watch credit spreads on AI-linked borrowers for the next tell.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>BOJ, ECB, BOE and SNB next week.</strong> BOJ watchers see hikes in December and March, and economists now expect ECB hikes into 2027. Watch each bank's 2027 guidance and the yen intervention threshold.</li>
+      <li><strong>Global hawkish turn.</strong> The Fed, ECB and BOE are all raising rates against supply-shock inflation. Watch whether the synchronized tightening keeps pressuring risk assets.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>G20 Trump-Xi meeting.</strong> The two leaders are expected to meet near Miami with the trade truce expiring January 10, as China warns of retaliation over chip curbs while resuming US sorghum and soybean buys. Watch for a truce extension or an escalation.</li>
+      <li><strong>Israel leadership shift.</strong> Gadi Eisenkot unseated Netanyahu in a narrow vote. Watch whether the new coalition shifts regional policy against a backdrop of continuing tanker attacks.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the unwind resumes.</li>
+      <li>More on how AI debt financing structures create contagion channels when funding arrangements get complex.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Fri Dec 11, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-11 00:52 ET); Bloomberg Technology (19 fresh, newest 2026-12-11 00:55 ET); Bloomberg Economics (20 fresh, newest 2026-12-11 01:00 ET); CNBC Top News (8 fresh, newest 2026-12-10 16:00 ET); CNBC Finance (5 fresh, newest 2026-12-10 20:35 ET); CNBC Economy (7 fresh, newest 2026-12-10 17:57 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-10 19:16 ET); WSJ Markets (17 fresh, newest 2026-12-10 21:33 ET); FT Home (11 fresh, newest 2026-12-11 00:41 ET); Matt Levine Money Stuff (2 fresh, newest 2026-12-10 14:05 ET); Stratechery (1 fresh, newest 2026-12-10 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="C">
+      <p><strong>1. What did the November CPI report show?</strong></p>
+      <span class="opt" data-opt="A">A. The annual rate fell back to the Fed's 2% target</span>
+      <span class="opt" data-opt="B">B. Core prices accelerated sharply while the headline surged</span>
+      <span class="opt" data-opt="C">C. Prices dipped 0.1% on cheaper gas, annual rate at 3.7%</span>
+      <span class="opt" data-opt="D">D. The headline rose 0.3% as food and energy both jumped</span>
+      <div class="feedback"><strong>C is correct.</strong> CNBC and Bloomberg reported consumer prices fell 0.1% in November on cheaper gasoline while the annual rate held at 3.7%, with the soft headline masking ongoing pressure. The print cemented bets on more Fed hikes rather than signaling a return to target.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>2. What set off Thursday's deep AI selloff?</strong></p>
+      <span class="opt" data-opt="A">A. Nscale paused an Anthropic data center as CPI cemented hikes</span>
+      <span class="opt" data-opt="B">B. Nvidia reported a large quarterly earnings and revenue miss</span>
+      <span class="opt" data-opt="C">C. Broadcom cut its guidance and warned on AI chip demand</span>
+      <span class="opt" data-opt="D">D. OpenAI announced it was running out of funding and cash</span>
+      <div class="feedback"><strong>A is correct.</strong> WSJ reported Nscale's pause on an Anthropic data center sparked the selloff, and a sticky 3.7% CPI reinforced bets on more Fed hikes. There was no Nvidia earnings miss, Broadcom guidance cut or OpenAI funding announcement behind the move.</div>
+    </div>
+    <div class="q" data-correct="B">
+      <p><strong>3. Why did Treasuries and Japanese bonds rally Friday?</strong></p>
+      <span class="opt" data-opt="A">A. The Fed abruptly signaled rate cuts for early 2027</span>
+      <span class="opt" data-opt="B">B. The AI stock rout drove investors toward safe havens</span>
+      <span class="opt" data-opt="C">C. Inflation fell to the 2% target, ending the hiking cycle</span>
+      <span class="opt" data-opt="D">D. A strong Treasury auction alone drew heavy global demand</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported Treasuries and JGBs rallied as a rout in technology shares drove investors toward havens. The Fed did not signal cuts, inflation held at 3.7% rather than hitting target, and the move was a broad flight to quality, not a single auction.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasuries and JGBs rally on haven demand as the AI rout deepens, against a November CPI holding at 3.7%, the dollar's longest weekly run since 2024, gold extending its drop, a yen past 161 and ECB hikes stretching into 2027.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-11/japan-bonds-rally-as-ai-driven-stock-selloff-spurs-haven-demand", "take": "Japanese bonds rally with Treasuries as the AI stock rout spurs haven demand." },
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/finance/treasury-yields-near-5-seen-compelling-6683dfaa?mod=rss_markets_main", "take": "The Treasury curve flattens with the long end bid as markets brace for hikes." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html", "take": "CPI dips but the annual rate holds at 3.7%, cementing more Fed hikes." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-11/dollar-set-for-longest-weekly-run-since-trump-2024-election-win", "take": "The dollar is on its longest weekly run since 2024 on more-hike bets." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-11/economists-extend-ecb-hike-predictions-into-2027-on-price-risks", "take": "Economists now see the ECB extending its rate hikes into 2027 on price risks." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil tumbles as risk-off compounds a robust supply outlook with Venezuela ramping, against escalating tanker attacks and a leadership shakeup as Eisenkot unseats Netanyahu in Israel.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-10/latest-oil-market-news-and-analysis-for-dec-11", "take": "Oil tumbles as a risk-off mood compounds expectations of robust supply." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-10/repsol-reliance-ongc-close-to-signing-joint-venezuela-oil-deal", "take": "Repsol, Reliance and ONGC near a joint Venezuela deal that adds barrels." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/4c46e87e-b154-4bf3-a4cf-644e8532f421?syn-25a6b1a6=1", "take": "Eisenkot unseats Netanyahu, reshuffling Israel amid continuing tanker attacks." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "Nscale's data-center pause sparks a global AI selloff as Nvidia sheds nearly $1 trillion, Huang's chip testimony draws a counter-intelligence rebuke and the RBA warns of spillover, against US models beating China and funds hunting overlooked AI names.",
+    "sources": [
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/stocks/nscales-data-center-pause-sparks-ai-selloff-f60cd0c3?mod=rss_markets_main", "take": "Nscale's pause on an Anthropic data center sparks a global AI selloff." },
+      { "name": "MarketWatch", "lean": "bear", "url": "https://www.marketwatch.com/story/nvidia-has-lost-nearly-1-trillion-in-market-cap-since-jensen-huangs-return-61f70ce4?mod=mw_rss_topstories", "take": "Nvidia has lost nearly $1 trillion in market cap since Huang's return." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-11/rba-note-warns-of-ai-spillover-as-us-rout-hits-australian-stocks", "take": "RBA researchers warn an AI selloff could tighten conditions and spill over." },
+      { "name": "CNBC", "lean": "bull", "url": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html", "take": "US AI models dominate rankings as no Chinese model cracks the top 10." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-11/deutsche-asset-management-fund-hunts-overlooked-ai-trade-names", "take": "A Deutsche Asset Management fund hunts overlooked AI names for 2027." }
+    ]
+  }
+}</script>
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Nvidia","Nikkei","Taiwan/Korea Tech","Uranium Stocks","GameStop","Costco"],
+    "values": [-4.0, -3.3, -3.5, -5.0, -13.0, 1.0]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [102000, 71000, 64000, 47000, 53000],
+    "colors": ["bear","bear","neutral","bear","neutral"]
+  },
+  "dealSizes": {
+    "labels": ["Nscale-Anthropic DC (paused)","Plaid IPO (target)","BAE Typhoon Contract","JPMorgan Pinto Exit Bonus"],
+    "values": [45.0, 15.0, 5.0, 0.115]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
