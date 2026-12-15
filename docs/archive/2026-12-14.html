@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Mon Dec 14, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-14</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Monday, December 14, 2026</h1>
+    <div class="meta">
+      <p>The week opens with a central bank super-week ahead, as the BOJ, ECB, BOE and SNB all decide against a Fed that just turned openly hawkish. US futures ticked up on a fragile attempt to rebuild beaten-down tech into year-end, even as the two-to-ten Treasury curve flattened to a two-year low and the dollar extended its longest run in two years. A record $7.7 trillion options expiry Friday and Oracle earnings this afternoon frame the next five sessions.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "Beaten-down technology shares staged a fragile year-end recovery attempt to open a central bank super-week, with the AI bubble debate still raging as Wall Street banks forecast double-digit 2027 gains, chip-backed debt deals topped $200 billion, SoftBank went on the defensive and skeptics warned the market still isn't scared enough",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "US Stock Futures Rise as Fragile Recovery Holds", "angle": "Reads Monday as a cautious stabilization, testing whether oversold tech can mount a year-end bounce.", "lean": 30, "pull": "US stock futures rose in cautious trading to kick off an event-packed week that will test whether beaten-down technology shares can stage a year-end recovery."},
+        {"outlet": "Financial Times", "headline": "US Stocks to Shake Off AI Jitters With Double-Digit Gains in 2027", "angle": "Leads with Wall Street banks betting the tech sell-off has run its course and penciling in bullish targets.", "lean": 55, "pull": "Big lenders bet that the tech sell-off has run its course with bullish forecasts."},
+        {"outlet": "WSJ", "headline": "Your Hot Growth Stocks Are Officially in the Bargain Bin", "angle": "Frames the drawdown as cheap but flags the AI boom's weakest link, keeping the mood wary.", "lean": -15, "pull": "Plus, the AI boom's weakest link."},
+        {"outlet": "Financial Times", "headline": "Markets Are Not Scared Enough", "angle": "Argues fear is spreading but true capitulation hasn't arrived, so the downside may not be done.", "lean": -45, "pull": "Fear is spreading but capitulation is a ways off."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>The Two-to-Ten Treasury Curve Flattens to a Two-Year Low and Morgan Stanley's Mike Wilson Calls Peak Hawkishness a Second Fat Pitch for Stocks, Against the Dollar's Longest Winning Streak in Two Years, the Bank of England Fueling Back-to-Back Hike Bets and a Tankan at Its Highest Since 1991 Backing a BOJ Move This Week</h3>
+      </div>
+      <p>The rates tape opens the super-week torn between a dovish turn in US expectations and a hawkish global slate. WSJ reported the two-to-ten Treasury yield spread tightened to 12.3 basis points after touching a two-year low of 11.7, as risk-on sentiment weighed on the front end. MarketWatch said Morgan Stanley's Mike Wilson thinks peak hawkishness is serving up a second fat pitch for stocks, pointing to falling two-year yields and reserve-banking signals that suggest the top is in for hawkish Fed expectations. Goldman Sachs' Sharon Bell told Bloomberg that falling inflation is the single most important driver for European equities and bonds into 2027. But the policy side keeps pushing the other way. Bloomberg said the dollar has racked up its longest winning streak in two years as higher rates fuel demand, confounding bears who called for the end of dollar hegemony. The Bank of England, per Bloomberg Economics, has done nothing in five weeks to push back on back-to-back hike bets, and Japan's Tankan rose to its highest since 1991, reinforcing expectations the BOJ hikes this week with more to come. Fed's Neel Kashkari reiterated the central bank is committed to cooling inflation. One camp buys the US dovish inflection; the other says a surging dollar and a globally hawkish slate keep a floor under yields.</p>
+      <p>The bull read is a curve flattening to a two-year low, falling two-year yields and Mike Wilson calling peak hawkishness a fat pitch. The bear read is the dollar's longest run in two years, the BOE fueling back-to-back hikes and a 35-year-high Tankan backing a BOJ move.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the hawkish peak is in):</strong> WSJ reported the two-to-ten spread hit a two-year low as the front end rallied, and MarketWatch said Morgan Stanley's Mike Wilson sees peak hawkishness as a second fat pitch, citing falling two-year yields. Goldman's Sharon Bell argues cooling inflation is the dominant driver for rates and equities in 2027, and NAB doubled its RBA easing call. The scare is pulling the terminal rate lower.</div>
+        <div class="bear"><strong>Bear (the world is tightening):</strong> Bloomberg said the dollar notched its longest winning streak in two years as higher rates fuel demand. Bloomberg Economics reported the BOE is fueling back-to-back hike bets, Japan's Tankan hit its highest since 1991 to back a BOJ hike this week, India's CPI breached 6% for a second month to cement more RBI tightening, and Fed's Kashkari reaffirmed the inflation fight. The global anchor stays hawkish.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.marketwatch.com/story/morgan-stanley-strategist-says-peak-hawkishness-is-serving-up-a-second-fat-pitch-for-stocks-e6f6bc9e?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Morgan Stanley Strategist Says Peak Hawkishness Is Serving Up a Second Fat Pitch for Stocks</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>The Geopolitical Risk File Splits as Trade Détente Builds With a G20 Opening, a US-Vietnam Deal and China Thawing Toward the EU and ASML's Supply Chain, Against a New Phase in Iran's Covert War, a UK Military Chief Warning Putin Is Highly Likely to Intensify Ukraine Attacks and Russian Cyber Strikes on Energy</h3>
+      </div>
+      <p>The geopolitical tape pulls in two directions as the G20 convenes. On the cooling side, Bloomberg Economics reported the US and Vietnam are set to sign a trade deal to avert a 35% tariff, Canada and India concluded broad negotiations to strip tariffs on more than 95% of trade, and FT said Xi urged the EU against de-Sinicising trade with a rare acknowledgment of Beijing's imbalances. Bloomberg added that China lifted sanctions on a German company in ASML's supply chain, a sign of thawing EU tensions, though FT noted US-China AI dialogue has stalled ahead of a Xi-Trump meeting in Miami. But the escalation file grew. WSJ reported a bungled attack signals a new phase in Iran's covert war. FT said the UK's top military chief warned Putin is highly likely to intensify Ukraine attacks and escalate hybrid warfare against NATO, and Greater Manchester mayor Andy Burnham said Russian spies attacked the UK energy sector this summer. Bloomberg reported Australia's cyberassault escalated with an Origin Energy hack and Woolworths disruptions dragging into Christmas. One camp says trade diplomacy is draining tension; the other says state-backed conflict and cyberwarfare keep a tail risk live.</p>
+      <p>The bull read is trade détente with a US-Vietnam deal, a Canada-India reset and China thawing toward the EU. The bear read is a new phase in Iran's covert war, a UK warning on Putin's escalation and Russian cyber strikes on energy infrastructure.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (diplomacy is draining tension):</strong> Bloomberg Economics reported the US and Vietnam are set to sign a tariff-averting trade deal and Canada and India reset ties through a sweeping pact, while Bloomberg said China lifted sanctions on an ASML supplier and FT noted Xi struck a conciliatory tone with the EU at the G20. Each handshake lowers the odds of a disruptive trade or conflict shock.</div>
+        <div class="bear"><strong>Bear (the conflict premium is alive):</strong> WSJ said a bungled attack marks a new phase in Iran's covert war, FT reported the UK's military chief warned Putin is highly likely to intensify Ukraine attacks and escalate hybrid warfare, and FT added Russian FSB-linked spies struck the UK energy sector. Bloomberg flagged Australia's widening hacks hitting Origin and Woolworths. State-backed conflict and cyber risk can reprice markets fast.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Putin 'Highly Likely' to Intensify Ukraine Attacks, Says UK Military Chief</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Beaten-Down AI Shares Attempt a Year-End Rebound With Anthropic Drawing a Fresh Wave of Buy Ratings, OpenAI's Astra 6.3 Recovering From a Stumble and Wall Street Banks Forecasting Double-Digit 2027 Gains, Against SoftBank's AI Gamble Under Threat, a $200 Billion Chip-Backed Debt Pile and Warnings the Market Still Isn't Scared Enough</h3>
+      </div>
+      <p>The AI trade tried to find a floor to open the week. Bloomberg reported US futures rose as beaten-down tech attempted a year-end recovery, European chip stocks edged higher as AI sentiment steadied, and emerging-market stocks rebounded on a tech rally. The bull file filled out: Bloomberg said Anthropic is drawing a fresh wave of buy ratings as underwriter research curbs end, and OpenAI's latest Astra 6.3 model is off to a strong start after an earlier stumble that prompted an apology from Sam Altman. Federated Hermes' Steve Chiavarone told Bloomberg oversold cyclicals and AI names are a buying opportunity with no recession in sight, and FT reported Wall Street banks forecast double-digit US gains in 2027 on a view that the sell-off has run its course. But the bear file is loud. FT said SoftBank bet the house on AI and its gamble is now under threat from collapsing share prices and credit-market warnings, that hyperscaler valuations are flattered by a depreciation illusion, and that chip-backed AI debt deals have surpassed $200 billion with lenders exposed to depreciation risk. FT's markets column warned investors are not scared enough, and Argonaut Capital's Barry Norris said the AI capex boom could end in a deflationary bust. One camp buys the washout; the other sells the financing and valuation cracks.</p>
+      <p>The bull read is a fragile tech rebound, Anthropic buy ratings, Astra 6.3 recovering and banks calling double-digit 2027 gains. The bear read is SoftBank on the defensive, a $200 billion chip-backed debt pile and warnings from FT and Barry Norris that the reckoning isn't priced.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (buy the washout):</strong> Bloomberg reported Anthropic is piling up buy ratings as research curbs end, OpenAI's Astra 6.3 rebounded strongly, and Federated's Steve Chiavarone sees oversold AI names as a buying opportunity with no recession ahead. FT said Wall Street banks forecast double-digit 2027 gains on a view the sell-off has run its course. The strongest franchises keep their lead as weak hands clear out.</div>
+        <div class="bear"><strong>Bear (the cracks are structural):</strong> FT reported SoftBank's all-in AI bet is under threat from falling share prices and credit warnings, hyperscaler valuations lean on a depreciation illusion, and chip-backed AI debt has topped $200 billion with real depreciation risk. FT's markets column says capitulation hasn't come, and Argonaut's Barry Norris warns the capex boom could end in a deflationary bust. The financing math is the weak link.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.ft.com/content/3bac88d9-d504-4993-a8c6-8f86d4f58540?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Markets Are Not Scared Enough</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>US stock futures rise as a fragile recovery holds into a busy week</strong></summary>
+      <div class="deal-body">
+        <p>US stock futures ticked up in cautious trading to open an event-packed week, Bloomberg reported, testing whether beaten-down technology shares can stage a year-end recovery. WSJ added futures rose ahead of a packed slate of central bank decisions, US inflation data and major earnings.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-13/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Stock Futures Rise as Fragile Recovery Holds</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Oracle earnings unlikely to save its worst year since 2001</strong></summary>
+      <div class="deal-body">
+        <p>Oracle's (ORCL) report this afternoon is expected to show strong revenue growth, Bloomberg reported, yet that alone is unlikely to lift a stock on pace for its worst annual performance in 25 years. The setup makes guidance on AI-cloud margins the key tell.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/oracle-growth-unlikely-to-save-stock-from-worst-year-since-2001" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Oracle Growth Unlikely to Save Stock From Worst Year Since 2001</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bill Ackman steers clear of Nvidia and favors three other tech giants</strong></summary>
+      <div class="deal-body">
+        <p>Bill Ackman said he is avoiding Nvidia (NVDA) because predicting its gross margin over the next five years is likely to get harder, MarketWatch reported, and named three tech giants he finds easier to bet on. The stance underscores how clouded even bulls find the AI leader's forward economics.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/bill-ackman-is-steering-clear-of-nvidias-stock-and-says-these-three-tech-giants-are-much-easier-to-bet-on-d4c0de1c?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Bill Ackman Is Steering Clear of Nvidia's Stock</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A Syracuse mall wipes out even the triple-A slice of a $430 million bond</strong></summary>
+      <div class="deal-body">
+        <p>All five principal-bearing classes of a $430 million commercial property bond backed by the Destiny USA mall in Syracuse were wiped out, MarketWatch reported, including the triple-A tranche that is supposed to be Wall Street's safest bet. The loss deepens stress signals across commercial real estate credit.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-triple-a-slice-of-a-bond-is-supposed-to-be-wall-streets-safest-bet-a-struggling-syracuse-mall-proves-otherwise-7649a10f?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Triple-A Slice of a Bond Is Supposed to Be Wall Street's Safest Bet</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Big funds back away from US stocks ahead of a record $7.7 trillion options expiry</strong></summary>
+      <div class="deal-body">
+        <p>Large funds are trimming US stock exposure just before a record $7.7 trillion options expiration, MarketWatch reported, with Citadel Securities watching the event as strategist Scott Redler flags weakening internals and buyers stalling out. The positioning sets up a volatile Friday.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/big-funds-are-backing-away-from-u-s-stocks-just-ahead-of-a-record-7-7-trillion-options-event-6f52904e?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Big Funds Are Backing Away From U.S. Stocks Just Ahead of a Record $7.7 Trillion Options Event</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hermès gets a rare sell call as Barclays turns negative on luxury</strong></summary>
+      <div class="deal-body">
+        <p>Barclays cut its view on Europe's luxury-goods sector to negative and downgraded two bellwethers, Bloomberg reported, handing Hermès a rare sell rating as analysts see more pain in 2027. The call flags that a brutal year for luxury may not have bottomed.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/hermes-gets-rare-sell-call-as-barclays-sees-more-pain-for-luxury" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Hermès Gets Rare Sell Call as Barclays Sees More Pain for Luxury</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A rare Nasdaq-100 pattern flashes as Apple shows signs of breakdown</strong></summary>
+      <div class="deal-body">
+        <p>A Nasdaq-100 pattern that has appeared only in four bear markets since 1990 has flashed again, MarketWatch reported, with even Apple (AAPL) now showing signs of a technical breakdown. Each prior instance preceded a selloff, raising the stakes for the rebound attempt.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/a-rare-nasdaq-100-pattern-has-only-flashed-in-four-bear-markets-since-1990-and-now-even-apple-is-showing-signs-of-breakdown-f65bc1f4?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- A Rare Nasdaq-100 Pattern Has Only Flashed in Four Bear Markets Since 1990</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The rebound is fragile and the internals are mixed. The bull case is a tech bid steadying with Anthropic buy ratings, oversold cyclicals and banks calling double-digit 2027 gains. The bear case is a triple-A CMBS wipeout, Bill Ackman avoiding Nvidia, a Barclays luxury downgrade and a rare Nasdaq-100 bear pattern with Apple wobbling. Watch whether the bounce survives Friday's record $7.7 trillion options expiry or the weakening internals win out.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Record Options Expiry Can Whip the Tape Even When News Is Quiet</summary>
+      <p>MarketWatch reported big funds are backing away from US stocks ahead of a record $7.7 trillion options expiration on Friday, with Citadel Securities watching for a major event. The instinct is that an expiry is just paperwork, contracts settling with no reason to move the underlying shares. But a quarterly expiry of this scale can move the whole market, and a reader needs to see the dealer mechanics underneath. Start with who sits on the other side of retail and institutional options. The first mechanism is the dealer-hedging channel, where market makers who sold options hold offsetting stock positions and must rebalance them constantly as prices and time shift, so their buying and selling is mechanical rather than opinion-driven. The second mechanism is the gamma effect, where near big strike prices the amount of stock dealers must trade for a given move balloons, so a small index wiggle can force outsized hedging flows that amplify the move. The third mechanism is the pin-risk dynamic, where heavy open interest at a strike can act like a magnet, holding the index near that level into settlement as dealers trade against every drift away from it. The fourth mechanism is the expiry-reset problem, where once the contracts roll off, the hedges supporting that pin vanish, and the market can suddenly move freely in the days after, which is why the week following a big expiry often sees a regime change in volatility. The fifth mechanism is the positioning-overlay issue, where this expiry lands with funds already trimming exposure and internals weakening, so the mechanical flows hit a thinner, more fragile book. The sixth mechanism is the calendar-concentration effect, where quarterly triple-witching expiries bundle index, stock and futures options together, concentrating the rebalancing into a single session and magnifying volume. The practical lesson is that an options expiry is not neutral housekeeping, it is a scheduled surge of forced, price-insensitive trading that can suppress or explode volatility depending on where the open interest sits. Watch the big round-number strikes on the S&P and Nasdaq to gauge where pinning pressure concentrates, watch whether dealers are long or short gamma since that flips whether their flows dampen or amplify moves, and watch the sessions right after expiry, when the hedges unwind and the market is free to express the direction it was leaning the whole time.</p>
+      <p class="deal-source"><a href="https://www.marketwatch.com/story/big-funds-are-backing-away-from-u-s-stocks-just-ahead-of-a-record-7-7-trillion-options-event-6f52904e?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Big Funds Are Backing Away From U.S. Stocks Just Ahead of a Record $7.7 Trillion Options Event</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>OpenAI's Astra 6.3 off to a strong start after an earlier stumble</strong></summary>
+      <div class="deal-body">
+        <p>OpenAI's latest Astra 6.3 model delivered strong benchmark results and drew praise from early users, Bloomberg reported, recovering from a disappointing launch weeks earlier that prompted an apology from CEO Sam Altman. The rebound eases some doubts about the frontier model roadmap.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/openai-astra-6-3-off-to-strong-start-after-prior-model-s-stumble" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- OpenAI Astra 6.3 Off to Strong Start After Earlier Stumble</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Anthropic draws a fresh wave of buy ratings as research curbs end</strong></summary>
+      <div class="deal-body">
+        <p>Bullish recommendations on Anthropic are piling up, Bloomberg reported, as banks that underwrote its record IPO end their research blackout and tout the company's market dominance and growth. CEO Dario Amodei separately told CBS the US must overtake China on AI and said none of its models are too dangerous to release.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/anthropic-scores-fresh-wave-of-buy-ratings-as-research-curbs-end" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Anthropic Scores Fresh Wave of Buy Ratings as Research Curbs End</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Chip-backed AI debt deals surpass $200 billion</strong></summary>
+      <div class="deal-body">
+        <p>Deals backed by AI chips have surpassed $200 billion, FT reported, a new asset class set to outpace data-center debt in coming years, though lenders could be exposed to the risk of hardware depreciation. WSJ called 2027 the year of the chip-backed bond, with shorter-term financing helping the market adjust.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Chip-Backed AI Debt Deals Surpass $200bn</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SoftBank bet the house on AI and its gamble is under threat</strong></summary>
+      <div class="deal-body">
+        <p>Collapsing share prices and credit-market warning signals are forcing Masayoshi Son's SoftBank onto the defensive, FT reported, after an all-in bet on artificial intelligence. The strain shows how quickly leverage and valuation can turn against the boom's biggest backers.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/9a22fea9-e9da-4a3e-b09e-592d91b2d919?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- SoftBank Bet the House on AI. Now Its Gamble Is Under Threat</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>FT argues hyperscaler valuations lean on a depreciation illusion</strong></summary>
+      <div class="deal-body">
+        <p>Big tech's price-to-earnings ratios look artificially low because aggressive asset lives suppress reported depreciation, FT argued, flattering hyperscaler earnings. The piece says the illusion makes the cloud giants look cheaper than their cash economics justify.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/3e9d5554-0c97-4af5-99f5-a051fc6078ff" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Hyperscaler Valuations Are Not OK</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Meta services recover after a global Facebook, Instagram and WhatsApp outage</strong></summary>
+      <div class="deal-body">
+        <p>Meta (META) said its services were recovering Monday after users across Asia, Europe and the US reported widespread disruptions to Facebook, WhatsApp and Instagram, Bloomberg reported. The outage lands amid rising worries about AI-amplified cyber threats to critical infrastructure.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/instagram-facebook-whatsapp-user-reports-signal-broad-outage" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Instagram, Facebook, WhatsApp Recovering From Global Outage</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A key Nvidia China partner cuts financing for chip purchases</strong></summary>
+      <div class="deal-body">
+        <p>Server supplier H3C halved a credit guarantee for subsidiaries' chip orders, FT reported, as companies prepare for tighter US controls on Nvidia (NVDA) hardware. The move signals how export policy is starting to pinch China-facing AI demand.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/d465f39d-13d1-492d-8e24-7030dde260b0?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Key Nvidia China Partner Cuts Financing for Chip Purchases</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Monday December 14, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of a recovery is Astra 6.3 rebounding, Anthropic buy ratings as curbs end, European chip stocks steadying and banks forecasting double-digit 2027 gains. The signal of structural stress is SoftBank on the defensive, a $200 billion chip-backed debt pile with depreciation risk, FT's depreciation-illusion warning and H3C cutting Nvidia financing. The near-term tell is whether Oracle's guidance this afternoon validates the cloud-AI revenue story or confirms the weakest-link worry.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>The dollar confounds bears with its longest winning streak in two years</strong></summary>
+      <div class="deal-body">
+        <p>One year after the "Sell America" trade sparked warnings of the end of dollar hegemony, the greenback is soaring, Bloomberg reported, racking up its longest winning streak in two years as higher rates fuel demand. The strength is tightening conditions well beyond US borders.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-13/calls-to-sell-america-give-way-to-global-rush-into-the-dollar" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Calls to 'Sell America' Give Way to Global Dollar Rush</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bank of England rhetoric fuels expectations of back-to-back hikes</strong></summary>
+      <div class="deal-body">
+        <p>The Bank of England had five weeks to push back on the prospect of back-to-back hikes and markets think Governor Bailey and colleagues chose firmly not to, Bloomberg Economics reported. The signal firms up the case for another UK hike this week in the super-week lineup.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/bank-of-england-boe-fuels-expectation-interest-rate-hikes" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bank of England Rhetoric Fuels Expectation of Back-to-Back Hikes</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Japan's Tankan hits its highest since 1991, bolstering a BOJ hike</strong></summary>
+      <div class="deal-body">
+        <p>Confidence among Japan's large manufacturers rose to its highest level since 1991, Bloomberg reported, reinforcing expectations the Bank of Japan raises rates later this week with more to come next year. PM Takaichi vowed to keep bond issuance at a level that won't disturb markets after a sales-tax cut passed.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-13/boj-s-key-business-sentiment-gauge-rises-supporting-rate-hike" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Tankan Rises to Highest Since 1991, Bolsters Case for BOJ Hike</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The two-to-ten Treasury yield curve flattening continues</strong></summary>
+      <div class="deal-body">
+        <p>The two-to-ten Treasury yield spread narrowed to 12.3 basis points after hitting a two-year low of 11.7 earlier in the day, WSJ reported, as risk-on sentiment weighed on the front end. The flattening reflects markets pricing a nearer peak in hawkish Fed expectations.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/jgbs-fall-as-risk-on-sentiment-weighs-fe273555?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Two- to 10-Year Treasury Yield Curve Flattening Continues</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>India's November CPI jumps to 6.17%, cementing the case for more hikes</strong></summary>
+      <div class="deal-body">
+        <p>India's inflation breached the upper limit of the RBI's 2%-6% tolerance band for a second straight month in November, CNBC and Bloomberg reported, reinforcing the case for further tightening even after a jumbo hike. The print could lead to two more rate increases.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- India's Retail Inflation Jumps to 6.17% in November</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Fed's Kashkari says officials will work to bring down inflation</strong></summary>
+      <div class="deal-body">
+        <p>Minneapolis Fed President Neel Kashkari said the central bank is committed to cooling inflation, Bloomberg reported, keeping the hawkish message intact. His comments land as the Lisa Cook hearing tests the Fed's independence, with CNBC noting the DOJ has no case against her.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-13/fed-s-kashkari-says-officials-will-work-to-bring-down-inflation" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Fed's Kashkari Says Officials Will Work to Bring Down Inflation</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The US and Vietnam set to sign a trade deal to avert a 35% tariff</strong></summary>
+      <div class="deal-body">
+        <p>The US and Vietnam are set to sign a trade deal Monday, Bloomberg Economics reported, weeks after Washington threatened higher tariffs on the nation. The pact removes one near-term tariff risk as the G20 opens and a Xi-Trump meeting looms in Miami.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/us-vietnam-trade-deal-trump-washington-hanoi-aims-to-avert-tariff" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US, Vietnam Set for Trade Deal as Hanoi Aims to Avert 35% Tariff</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 12, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to the two-to-ten curve flattening to a two-year low, falling two-year yields and Mike Wilson calling peak hawkishness. The bear side points to the dollar's longest run in two years, the BOE fueling back-to-back hikes, a 35-year-high Tankan backing a BOJ move and India's CPI cementing more RBI tightening. The swing factor is whether the US dovish inflection outweighs a globally synchronized hawkish super-week.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Rising Dollar Can Feed on Itself When Rates Stay High</summary>
+      <p>Bloomberg reported the dollar has racked up its longest winning streak in two years as higher US rates fuel demand, confounding bears who a year ago warned of the end of dollar hegemony. The instinct is that a currency's value tracks a country's trade balance or its political standing, so a strong dollar must mean America is winning on trade. But the move is driven mostly by interest-rate differentials and self-reinforcing flows, and a reader needs to see how a rate gap turns into a momentum trade. Start with where global money parks. The first mechanism is the carry channel, where capital chases the highest safe yield, so when the Fed holds rates above peers, investors sell lower-yielding currencies to buy dollars and collect the spread, pushing the dollar up. The second mechanism is the hedging-cost effect, where a wider rate gap makes it expensive for foreign holders of US assets to hedge their dollar exposure, so many leave it unhedged, which is itself dollar buying. The third mechanism is the reflexive-momentum dynamic, where a rising dollar rewards everyone already long it, drawing in trend-followers whose buying pushes it higher still, detached from fundamentals. The fourth mechanism is the commodity-and-EM feedback, where a stronger dollar raises the local-currency cost of dollar-denominated debt and imported commodities for emerging markets, forcing some to buy dollars to service obligations, which tightens the squeeze. The fifth mechanism is the safe-haven overlay, where in a risk-off tape like last week's AI scare, money rushes into dollar cash regardless of yield, so the currency gains from both the rate gap and the fear. The sixth mechanism is the policy-divergence anchor, where other central banks that cut or lag the Fed widen the differential further, as a dovish turn abroad is as dollar-positive as a hawkish Fed at home. The practical lesson is that a currency can trend far past what trade flows justify when a rate gap, hedging behavior and momentum reinforce each other. Watch the two-year yield spread between the US and its peers, since that differential is the engine, watch emerging-market currencies and dollar debt for signs of a stress feedback loop, and watch whether a central bank super-week narrows or widens the gap, because synchronized foreign hikes could finally take some fuel out of the move.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-13/calls-to-sell-america-give-way-to-global-rush-into-the-dollar" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Calls to 'Sell America' Give Way to Global Dollar Rush</a></p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-14/the-dollar-is-confounding-bears-as-higher-rates-fuel-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- The Dollar Is Confounding Bears as Higher Rates Fuel Demand</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Monday open of a central bank super-week. The two-to-ten curve flattened to a two-year low and Mike Wilson called peak hawkishness a fat pitch, against the dollar's longest run in two years, the BOE fueling back-to-back hikes and a 35-year-high Tankan backing a BOJ move. Trade détente built with a US-Vietnam deal and a G20 opening, against a new phase in Iran's covert war and a UK warning on Putin's escalation. AI shares attempted a year-end rebound with Anthropic buy ratings and Astra 6.3, against SoftBank on the defensive, $200 billion of chip-backed debt and warnings the market isn't scared enough; verdicts populate after the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/14</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/15</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/16</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/17</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/18</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>A strong dollar and higher rates keep pressure on speculative risk assets</strong></summary>
+      <div class="deal-body">
+        <p>Bloomberg reported the dollar is on its longest winning streak in two years as higher rates fuel demand, a backdrop that typically drains liquidity from the most speculative corners of markets, including digital assets. The rate-driven greenback bid is a headwind for crypto until the hawkish global slate softens.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-14/the-dollar-is-confounding-bears-as-higher-rates-fuel-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- The Dollar Is Confounding Bears as Higher Rates Fuel Demand</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>FT warns markets are not scared enough as fear spreads but capitulation lags</strong></summary>
+      <div class="deal-body">
+        <p>FT's markets column argued fear is spreading but a true capitulation is still a ways off, a caution that applies squarely to crypto and other high-beta risk assets that led the recent drawdown. The piece implies the washout in speculative segments may not be finished.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/3bac88d9-d504-4993-a8c6-8f86d4f58540?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Markets Are Not Scared Enough</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Chip-backed AI debt market tops $200 billion, raising structured-credit stakes</strong></summary>
+      <div class="deal-body">
+        <p>FT reported chip-backed AI debt deals have surpassed $200 billion, a fast-growing structured-credit asset class that increasingly ties crypto-adjacent risk sentiment to the health of AI financing. Depreciation risk in the collateral is the key vulnerability lenders now carry.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Chip-Backed AI Debt Deals Surpass $200bn</a></p>
+      </div>
+    </details>
+    <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; CoinDesk feed returned HTTP 429 (Too Many Requests); crypto-specific items were unavailable this run, so coverage is drawn from macro and credit crossovers.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Borouge -- Taps Barclays, Citi and Morgan Stanley for a UAE Share Sale Up to $4 Billion</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Abu Dhabi plastics producer Borouge is working with Barclays, Citigroup and Morgan Stanley on a share sale that could raise as much as $4 billion, Bloomberg reported citing people familiar.</p>
+        <p><strong>Outlook:</strong> A sale this size would be one of the region's largest equity events and tests appetite for Gulf listings into 2027.</p>
+        <p><strong>What it means:</strong> Middle East capital markets keep pulling in global banks even as Western equity issuance stays choppy.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/abu-dhabi-borouge-taps-barclays-citi-morgan-stanley-for-uae-share-sale" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Borouge Taps Barclays, Citi, Morgan Stanley for UAE Share Sale</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hapag-Lloyd -- Revises Its Offer for Israeli Carrier Zim</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Shipping giant Hapag-Lloyd revised its offer for Israeli carrier Zim, WSJ reported, hoping new terms ease the Israeli government's national-security concerns.</p>
+        <p><strong>Outlook:</strong> Clearing the security hurdle would pave the way for a cross-border consolidation in container shipping.</p>
+        <p><strong>What it means:</strong> National-security review is now a central gating factor for strategic transport deals.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/shipping-giant-hapag-lloyd-revises-offer-for-israeli-carrier-zim-deb8c872?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Shipping Giant Hapag-Lloyd Revises Offer for Israeli Carrier Zim</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Carlsberg -- Launches IPO of Its India Business at a $2.65 Billion Valuation</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Carlsberg is listing its India business at up to a $2.65 billion valuation, WSJ reported, offering as many as 86.4 million shares in the IPO.</p>
+        <p><strong>Outlook:</strong> The listing taps strong demand for India consumer assets and unlocks value from a high-growth unit.</p>
+        <p><strong>What it means:</strong> India remains a standout IPO market as global issuers carve out local franchises.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/carlsberg-launches-ipo-of-india-business-0ad2dd93?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Carlsberg's India Business Seeks $2.65 Billion Valuation in IPO</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nexfibre -- £2 Billion Netomnia Broadband Deal Blocked by the UK Watchdog</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Liberty Global-backed Nexfibre's £2 billion ($2.6 billion) deal to buy Netomnia was blocked by the UK watchdog, Bloomberg reported, a blow to a tie-up hailed as a turning point for the country's alt-net fiber market.</p>
+        <p><strong>Outlook:</strong> The block leaves the UK's fragmented fiber challengers without the scale the merger promised.</p>
+        <p><strong>What it means:</strong> Regulators are willing to kill consolidation even in a struggling infrastructure segment.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/liberty-global-backed-2-billion-broadband-deal-blocked-by-uk" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Liberty Global-Backed £2 Billion Broadband Deal Blocked</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Wall Street -- Eyes an OpenAI IPO After US Listings Hit a $258 Billion Record</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> After a trio of debuts sent annual US listing volume to a record $258 billion, Wall Street is eyeing an OpenAI IPO to keep the streak going, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> An OpenAI listing would be a landmark test of public appetite for frontier AI amid the bubble debate.</p>
+        <p><strong>What it means:</strong> The IPO pipeline is betting the AI trade still has a public-market bid despite the drawdown.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-14/wall-street-eyes-openai-ipo-after-us-listings-hit-258-billion-record" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Wall Street Eyes OpenAI IPO After US Listings Hit $258 Billion Record</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Mike Wilson (Morgan Stanley) -- calls peak hawkishness a second fat pitch</strong></summary>
+      <div class="deal-body">
+        <p>Morgan Stanley's Mike Wilson told MarketWatch he can already see signs, from falling two-year yields to reserve-banking operations, that the top is in for hawkish Fed expectations, framing it as a second fat pitch for stocks. The call leans constructive on duration and equities into year-end.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/morgan-stanley-strategist-says-peak-hawkishness-is-serving-up-a-second-fat-pitch-for-stocks-e6f6bc9e?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Morgan Stanley Strategist Says Peak Hawkishness Is Serving Up a Second Fat Pitch for Stocks</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Steve Chiavarone (Federated Hermes) -- sees oversold stocks as a buying opportunity</strong></summary>
+      <div class="deal-body">
+        <p>Federated Hermes global equities CIO Steve Chiavarone told Bloomberg that oversold cyclicals and AI stocks represent attractive opportunities, adding he sees no signs of a US recession in the year ahead. The view leans firmly bullish on the beaten-down tape.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-14/attractive-opportunities-in-oversold-stocks-chiavarone-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Oversold Stocks Represent Attractive Opportunities, Says Federated's Chiavarone</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Barry Norris (Argonaut Capital) -- warns the AI capex boom could end in a deflationary bust</strong></summary>
+      <div class="deal-body">
+        <p>Argonaut Capital founder Barry Norris told Bloomberg he questions whether companies spending enormous sums on AI can ever earn enough to justify it, warning falling token prices and open-source competition threaten frontier-model economics. He frames the capex boom as a possible deflationary bust, a bearish structural call.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-14/is-ai-having-its-dot-com-moment-mxmt13xx" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Is AI Having Its Dot-Com Moment?</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bill Ackman (Pershing Square) -- steers clear of Nvidia, favors three other giants</strong></summary>
+      <div class="deal-body">
+        <p>Bill Ackman said he is avoiding Nvidia because its gross margin over the next five years is hard to predict, MarketWatch reported, and pointed to three tech giants he finds easier to bet on. The stance is selectively bullish on megacap tech but cautious on the AI chip leader.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/bill-ackman-is-steering-clear-of-nvidias-stock-and-says-these-three-tech-giants-are-much-easier-to-bet-on-d4c0de1c?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Bill Ackman Is Steering Clear of Nvidia's Stock</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Sharon Bell (Goldman Sachs) -- says falling inflation is the key driver for Europe</strong></summary>
+      <div class="deal-body">
+        <p>Goldman Sachs senior European equity strategist Sharon Bell told Bloomberg that if inflation trends down next year, as she expects, it will be super supportive of both rates and equity markets. The call leans constructive on European risk into 2027.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-14/cooling-inflation-key-for-europe-markets-goldman-s-bell-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Cooling Inflation Key for Europe Markets, Goldman's Bell Says</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads a Fragile Rebound and a Hawkish Super-Week, With Morgan Stanley's Mike Wilson Calling Peak Hawkishness a Fat Pitch, Federated's Steve Chiavarone Buying Oversold Names and Goldman's Sharon Bell Constructive, Against Argonaut's Barry Norris Warning of a Deflationary Bust and Bill Ackman Avoiding Nvidia</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (lean back in):</strong> Morgan Stanley's Mike Wilson sees peak hawkishness as a second fat pitch with the two-year yield falling, Federated's Steve Chiavarone is buying oversold cyclicals and AI names with no recession in sight, and Goldman's Sharon Bell says cooling inflation turns super-supportive for Europe. Anthropic's fresh buy ratings and banks' double-digit 2027 targets back a year-end recovery.</div>
+        <div class="bear"><strong>Bear (stay cautious):</strong> Argonaut's Barry Norris warns the AI capex boom could end in a deflationary bust, Bill Ackman is steering clear of Nvidia on murky margins, and FT says SoftBank's gamble is under threat while markets are not scared enough. With the dollar at its longest run in two years and $200 billion of chip-backed debt carrying depreciation risk, the downside may not be done.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Fragile tech rebound; Oracle earnings tonight; Bill Ackman avoiding Nvidia; oversold bounce debate</td><td>Mixed</td><td>~89,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Central bank super-week; dollar's longest run in two years; growth stocks in the bargain bin</td><td>Cautious</td><td>~66,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>2-10 curve flattening to two-year low; Fed hawkish with Kashkari; Lisa Cook hearing</td><td>Cautious</td><td>~60,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>SoftBank AI gamble under threat; hyperscaler depreciation illusion; $200B chip-backed debt; triple-A CMBS wipeout</td><td>Bearish</td><td>~52,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Quiet tape under a strong dollar; markets not scared enough; risk-off spillover</td><td>Cautious</td><td>~47,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood is cautiously trying to turn. r/wallstreetbets is mixed on the fragile bounce, Oracle's print tonight and the Ackman-Nvidia debate. r/stocks leans cautious ahead of a hawkish super-week and a surging dollar. r/investing stays cautious on the curve flattening against a committed Fed. r/SecurityAnalysis holds bearish on SoftBank, the depreciation illusion, chip-backed debt and the triple-A CMBS wipeout. r/CryptoCurrency is cautious with the dollar heavy and CoinDesk dark. The swing factor is whether the super-week validates a dovish US inflection or a record options expiry and global hikes reignite the selloff.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Depreciation Choice Can Make the Same AI Company Look Cheap or Expensive</h2>
+    <p>FT argued that hyperscaler valuations are flattered by a depreciation illusion, where big tech's price-to-earnings ratios look artificially low because of how the giants account for their massive data-center spending. The instinct is that depreciation is a dry accounting footnote with no bearing on what a stock is worth, since cash spent is cash spent regardless of how it is booked. But the choice of depreciation schedule directly shapes reported earnings, and because PE ratios divide price by those earnings, it can make the same company look cheap or dear, so a reader needs to see the mechanics. Start with what depreciation is. The first mechanism is the expense-spreading channel, where a company that buys billions in servers and chips does not expense it all at once but spreads the cost over the asset's assumed useful life, so a longer assumed life means a smaller annual charge and higher reported profit. The second mechanism is the useful-life assumption, where management chooses how many years to depreciate the hardware, and stretching that estimate from, say, four years to six instantly lifts earnings without changing a dollar of cash spent. The third mechanism is the PE-flattery effect, where higher reported earnings in the denominator pull the PE ratio down, making the stock screen as a bargain even though its cash economics are unchanged. The fourth mechanism is the obsolescence mismatch, where AI chips can lose usefulness far faster than the accounting life assumes as newer generations arrive, so the real economic depreciation is heavier than the books show and true earnings are overstated. The fifth mechanism is the capex-treadmill problem, where if hardware actually wears out or goes obsolete quickly, the company must keep spending just to stand still, so reported profit that ignores that reinvestment overstates free cash flow. The sixth mechanism is the credit-crossover risk, where the same optimistic asset lives underpin chip-backed debt deals that FT says now top $200 billion, so if real depreciation is faster than assumed, both the equity and the collateral behind the bonds are mispriced together. The practical lesson is that depreciation is not neutral bookkeeping, it is a judgment call that moves earnings and therefore every valuation multiple built on them. Watch the disclosed useful-life assumptions in tech filings and whether companies are extending them, since that is a quiet earnings lever, watch the gap between reported net income and free cash flow for how much reinvestment the profit ignores, and watch whether lenders financing chips use the same generous lives, because a shared assumption means a shared vulnerability if hardware ages faster than the models claim.</p>
+    <p class="deal-source"><a href="https://www.ft.com/content/3e9d5554-0c97-4af5-99f5-a051fc6078ff" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Hyperscaler Valuations Are Not OK</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>US inflation data.</strong> WSJ flagged US inflation prints due this week against a Fed that just turned hawkish. Watch whether services and AI-linked items keep the pressure on and feed the more-hikes debate.</li>
+      <li><strong>Dollar and global rate gaps.</strong> The dollar is on its longest run in two years as higher rates fuel demand. Watch whether a synchronized super-week narrows the differential or extends the greenback's streak.</li>
+      <li><strong>Fed independence.</strong> The Lisa Cook hearing runs Monday with CNBC noting the DOJ has no case; Kashkari reaffirmed the inflation fight. Watch for fresh Fed speak and any political fallout.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Oracle tonight.</strong> Strong revenue growth is expected but unlikely to save its worst year since 2001. Watch AI-cloud margin and backlog guidance as the key read-through for the buildout.</li>
+      <li><strong>Consumer and retail.</strong> CNBC reported AI is reshaping how shoppers find gifts this season. Watch holiday-demand commentary and whether margins hold.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Record $7.7 trillion options expiry Friday.</strong> Big funds are trimming exposure and Citadel Securities is watching. Watch for pinning and the post-expiry regime change in volatility.</li>
+      <li><strong>IPO pipeline.</strong> Carlsberg India at a $2.65 billion valuation, Borouge up to $4 billion and OpenAI listing chatter are live after a $258 billion record year. Watch pricing and demand.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>BOJ, ECB, BOE and SNB super-week.</strong> The BOJ is expected to hike with the Tankan at a 35-year high, the BOE is fueling back-to-back hike bets and the ECB decides too. Watch each bank's 2027 guidance.</li>
+      <li><strong>Global hawkish turn.</strong> India's CPI cements more RBI hikes while NAB brought forward RBA cuts. Watch whether divergence or synchronized tightening sets the tone for risk assets.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>G20 and a Xi-Trump meeting in Miami.</strong> Xi struck a conciliatory EU tone and a US-Vietnam deal is set to sign, but FT says US-China AI dialogue has stalled. Watch whether trade détente holds.</li>
+      <li><strong>Iran covert war and Ukraine escalation.</strong> WSJ flagged a new phase in Iran's covert war and FT reported a UK warning that Putin is highly likely to intensify Ukraine attacks. Watch for cyber and conflict headlines that reload the risk premium.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the unwind resumes.</li>
+      <li>More on how chip-backed debt and depreciation assumptions create contagion channels between AI equity and credit.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Mon Dec 14, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-14 06:42 ET); Bloomberg Technology (20 fresh, newest 2026-12-14 06:41 ET); Bloomberg Economics (19 fresh, newest 2026-12-14 06:56 ET); CNBC Top News (1 fresh, newest 2026-12-13 08:00 ET); CNBC Economy (3 fresh, newest 2026-12-14 06:07 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-14 06:57 ET); WSJ Markets (16 fresh, newest 2026-12-14 06:58 ET); FT Home (12 fresh, newest 2026-12-14 05:32 ET); Stratechery (1 fresh, newest 2026-12-14 06:45 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Stale feeds (no items in window): CNBC Finance (25 fetched, 0 in last 36h); Matt Levine Money Stuff (20 fetched, 0 in last 36h) Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="C">
+      <p><strong>1. Why does Morgan Stanley's Mike Wilson call this a "second fat pitch" for stocks?</strong></p>
+      <span class="opt" data-opt="A">A. The Fed cut rates by a half point at its December meeting</span>
+      <span class="opt" data-opt="B">B. Oil collapsed and reignited a broad consumer spending boom</span>
+      <span class="opt" data-opt="C">C. Signs suggest peak hawkishness, with two-year yields falling</span>
+      <span class="opt" data-opt="D">D. Corporate earnings beat estimates across every S&P sector</span>
+      <div class="feedback"><strong>C is correct.</strong> MarketWatch reported Wilson sees signs, from falling two-year yields to reserve-banking operations, that the top is in for hawkish Fed expectations. The Fed did not cut, there was no oil-driven spending boom, and earnings did not beat across every sector.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>2. What milestone have chip-backed AI debt deals passed, per FT?</strong></p>
+      <span class="opt" data-opt="A">A. $200 billion, a new class outpacing data-center debt</span>
+      <span class="opt" data-opt="B">B. $50 billion, still trailing traditional data-center lending</span>
+      <span class="opt" data-opt="C">C. $1 trillion, matching the entire high-yield bond market</span>
+      <span class="opt" data-opt="D">D. $10 billion, a niche corner of structured credit so far</span>
+      <div class="feedback"><strong>A is correct.</strong> FT reported chip-backed AI debt deals have surpassed $200 billion, a new asset class set to outpace data-center debt, with lenders exposed to depreciation risk. The $50 billion, $1 trillion and $10 billion figures are all wrong.</div>
+    </div>
+    <div class="q" data-correct="B">
+      <p><strong>3. What does Japan's Tankan at its highest since 1991 signal?</strong></p>
+      <span class="opt" data-opt="A">A. The BOJ will cut rates to counter a manufacturing slump</span>
+      <span class="opt" data-opt="B">B. It reinforces expectations the BOJ hikes rates this week</span>
+      <span class="opt" data-opt="C">C. Japanese inflation has fallen back below the 2% target</span>
+      <span class="opt" data-opt="D">D. The yen will weaken sharply against the dollar this quarter</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported manufacturer confidence rose to its highest since 1991, reinforcing expectations the BOJ raises rates this week with more to come. It is not a signal to cut, a sign of sub-target inflation, or a yen forecast.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "The two-to-ten Treasury curve flattens to a two-year low and Morgan Stanley's Mike Wilson calls peak hawkishness a fat pitch, against the dollar's longest run in two years, the BOE fueling back-to-back hikes and a 35-year-high Tankan backing a BOJ move.",
+    "sources": [
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/morgan-stanley-strategist-says-peak-hawkishness-is-serving-up-a-second-fat-pitch-for-stocks-e6f6bc9e?mod=mw_rss_topstories", "take": "Mike Wilson says peak hawkishness is a second fat pitch as two-year yields fall." },
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/finance/jgbs-fall-as-risk-on-sentiment-weighs-fe273555?mod=rss_markets_main", "take": "The two-to-ten spread hit a two-year low as the front end rallied." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-13/calls-to-sell-america-give-way-to-global-rush-into-the-dollar", "take": "The dollar notches its longest winning streak in two years on higher rates." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-14/bank-of-england-boe-fuels-expectation-interest-rate-hikes", "take": "The BOE declined to push back on back-to-back hike bets." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-13/boj-s-key-business-sentiment-gauge-rises-supporting-rate-hike", "take": "A 35-year-high Tankan backs a BOJ hike this week with more to come." }
+    ]
+  },
+  "iran": {
+    "diverge": "Trade détente builds with a US-Vietnam deal, a Canada-India reset and China thawing toward the EU, against a new phase in Iran's covert war, a UK warning on Putin's escalation and Russian cyber strikes on energy.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-14/us-vietnam-trade-deal-trump-washington-hanoi-aims-to-avert-tariff", "take": "The US and Vietnam are set to sign a tariff-averting trade deal." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-14/china-lifts-sanctions-german-company-sindlhauser-materials-asml-supply-chain", "take": "China lifts sanctions on an ASML supplier in a sign of EU thaw." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1", "take": "A UK military chief warns Putin is highly likely to intensify Ukraine attacks." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/f9807439-ae99-4d63-9994-a32091a36a31?syn-25a6b1a6=1", "take": "Russian FSB-linked spies attacked the UK energy sector this summer." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "AI shares attempt a year-end rebound with Anthropic buy ratings, Astra 6.3 recovering and banks forecasting double-digit 2027 gains, against SoftBank's gamble under threat, a $200 billion chip-backed debt pile and warnings the market isn't scared enough.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-14/anthropic-scores-fresh-wave-of-buy-ratings-as-research-curbs-end", "take": "Anthropic draws a fresh wave of buy ratings as research curbs end." },
+      { "name": "Financial Times", "lean": "bull", "url": "https://www.ft.com/content/4349e327-add7-47de-bdfe-8de83ab09af1?syn-25a6b1a6=1", "take": "Wall Street banks forecast double-digit US gains in 2027." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/9a22fea9-e9da-4a3e-b09e-592d91b2d919?syn-25a6b1a6=1", "take": "SoftBank's all-in AI bet is under threat from falling prices and credit warnings." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1", "take": "Chip-backed AI debt deals have surpassed $200 billion with depreciation risk." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/3bac88d9-d504-4993-a8c6-8f86d4f58540?syn-25a6b1a6=1", "take": "Fear is spreading but markets are not scared enough yet." }
+    ]
+  }
+}</script>
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["EU Chip Stocks","AI Stocks (rebound)","Oversold Cyclicals","Nvidia","Oracle (pre-earnings)","SoftBank"],
+    "values": [1.8, 2.0, 1.2, 0.8, -0.5, -3.0]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [89000, 66000, 60000, 52000, 47000],
+    "colors": ["neutral","neutral","neutral","bear","neutral"]
+  },
+  "dealSizes": {
+    "labels": ["Borouge UAE Share Sale","Carlsberg India IPO","Nexfibre-Netomnia (blocked)","Bending Spoons Stake"],
+    "values": [4.0, 2.65, 2.6, 1.1]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
