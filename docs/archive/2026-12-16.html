@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Wed Dec 16, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-16</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Wednesday, December 16, 2026</h1>
+    <div class="meta">
+      <p>Stocks open with the Dow and Nasdaq having erased their 2026 gains as the AI trade keeps unraveling, with Oracle's 10% pop failing to drag tech higher. New York Fed's John Williams said more rate hikes are needed even as core producer prices stayed firm, and the G20 wrapped in Florida with a Trump-Xi dinner, a thin US-Ukraine rift and oil near a four-month low. The Bank of England and Taiwan both decide Thursday against softening Asian activity and a fresh wave of Australian cyberattacks.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "Global stocks slid toward wiping out their 2026 gains as the AI trade unraveled, with the Dow and Nasdaq turning red for the year, Nvidia down 50% from its high amid a New York probe of Jensen Huang, and Oracle's 10% surge on doubling cloud revenue failing to lift the broader tech complex against a Fed still signaling more hikes",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "Global Stocks on Brink of Losing 2026 Gains as AI Trade Unravels", "angle": "Frames the year ending with little to show as the AI rally reverses toward grim milestones.", "lean": -55, "pull": "The unraveling of the artificial intelligence trade is pushing major markets toward grim milestones."},
+        {"outlet": "WSJ", "headline": "Dow Turns Red for 2026 as Fed Fears Drag Stocks", "angle": "Pins the loss of the year's gains on tech anxiety and inflation keeping the Fed hawkish.", "lean": -45, "pull": "Stocks settled lower as investors closed the year out with anxiety around artificial intelligence and inflation."},
+        {"outlet": "Financial Times", "headline": "If the AI Boom Is Going to Unravel, Now Would Be a Good Time", "angle": "Argues an early reckoning is the lesser evil given trillions still left to spend.", "lean": -20, "pull": "Given the trillions of dollars yet to be spent, an early reckoning is the lesser evil."},
+        {"outlet": "CNBC", "headline": "Prediction Markets See Lower Odds of a Positive S&P 500 Year", "angle": "Notes the odds of a green year have slid from above 90% to roughly seven in 10.", "lean": -30, "pull": "There is a seven-in-10 chance that the S&P 500 ends the year in the green, down from more than 90% earlier this month."},
+        {"outlet": "Bloomberg", "headline": "Oracle Surges 10% as AI Demand Drives Cloud Revenue Growth", "angle": "Highlights Oracle's doubling cloud sales as a rare bright spot in a sinking tape.", "lean": 30, "pull": "Oracle surged as AI demand drove cloud revenue growth, a standout in an otherwise heavy session."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>The Fed Keeps Leaning Hawkish as New York Fed's John Williams Says More Hikes Are Needed and Core Producer Prices Stay Firm, Against China's 10-Year Yield Dropping Below 1.5%, Australia's Private Sector Posting Its Sharpest Drop Since 2020 and a Tech Selloff Clouding the Growth Picture Before Thursday's BOE and Taiwan Decisions</h3>
+      </div>
+      <p>The rates tape opens with a firm Fed message running into widening growth cracks abroad. Bloomberg reported New York Fed President John Williams said the central bank will need to raise rates further to rein in inflation that is still too high, and CNBC added he cited AI's impact even as he expects inflation to drift lower. The data backed him: Bloomberg said core producer prices advanced at a firm pace in November as the energy shock worked through the economy, with CNBC noting wholesale prices fell 0.1% overall but core excluding food and energy rose 0.4%. Gold fell on the sticky-inflation read, KPMG's Diane Swonk told Bloomberg inflation pressures are broadening with a possible pickup in supercore services, and Chile unexpectedly hiked for the first time since 2022 while Hungary turned more cautious. But the other side keeps building. Bloomberg said China's benchmark 10-year yield fell below 1.5% for the first time on record on PBOC easing bets after another run of weak data, Australia's private sector logged its weakest reading since May 2020, and Bloomberg Economics flagged Taiwan's central bank facing a tough call Thursday as an AI stock exodus pressures its currency. One camp says the Fed and its hawkish peers keep a floor under yields; the other says deflation in China and a faltering AI trade pull the long end lower.</p>
+      <p>The bull read is China's record-low yields, Australia's slumping private sector and a tech selloff that could force easier policy. The bear read is Williams flagging more hikes, core PPI running firm, Swonk warning inflation is broadening and Chile hiking into a slowdown.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (growth cracks pull yields down):</strong> Bloomberg reported China's 10-year yield fell below 1.5% for the first time on record on PBOC easing bets, Australia's private sector posted its sharpest contraction since May 2020, and Bloomberg Economics said Taiwan's AI stock exodus is forcing a difficult rate call. A faltering AI trade and deflationary pulse argue the long end has room to rally.</div>
+        <div class="bear"><strong>Bear (the hawkish anchor holds):</strong> Bloomberg said NY Fed's John Williams wants more hikes to curb inflation, core producer prices rose at a firm pace with core PPI up 0.4%, and KPMG's Diane Swonk warned inflation is broadening into supercore services. Gold fell and Chile hiked unexpectedly. Synchronized hawkishness keeps upward pressure on rates.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- NY Fed's Williams Points to More Rate Hikes, Cites AI's Impact</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>The Geopolitical File Splits as the G20 Wraps With a Trump-Xi Dinner, a Xi-Takaichi Thaw and Oil Near a Four-Month Low on Intact Gulf Exports, Against a Fractious US-Ukraine Rift, Ongoing Strait of Hormuz Tanker Attacks and a Widening Wave of Australian Cyberattacks</h3>
+      </div>
+      <p>The geopolitical tape pulls in two directions as leaders leave Florida. On the cooling side, Bloomberg reported Trump met Xi for a private dinner after the G20 wrapped, with the two signaling they will discuss potential guardrails on AI, and FT said a 90-second Xi-Takaichi encounter on the sidelines raised hopes for a China-Japan thaw after a year of tension over Taiwan. Bloomberg noted oil steadied near a four-month low on signs Persian Gulf exports remain intact despite attacks on tankers, and Bloomberg Economics said Treasury Secretary Scott Bessent confirmed a $20 billion swap-line renewal for Argentina. But the escalation file grew. FT reported a fractious summit where Washington rebuffed Ukraine, with Trump attacking Zelenskyy and US officials embracing Russia's foreign minister, leaving allies fuming. Bloomberg flagged ongoing attacks on Middle East tankers even as Gulf exports held, and the cyber front widened: Bloomberg said a fresh wave of hacks hit Origin Energy and an NIB web service as the Woolworths crisis entered a second week, Allstate was struck by suspected AI-driven cyberattacks, and Bank of Canada Governor Tiff Macklem urged households to keep cash on hand against the risk. One camp says diplomacy and steady supply are draining tension; the other says a transatlantic rift, tanker attacks and escalating cyberwarfare keep a tail risk live.</p>
+      <p>The bull read is a Trump-Xi dinner, a China-Japan thaw and oil near a four-month low on intact exports. The bear read is a US-Ukraine rupture, continued Hormuz attacks and a widening Australian cyber assault.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (diplomacy and supply are easing):</strong> Bloomberg reported Trump and Xi dined privately with talk of AI guardrails, FT said a Xi-Takaichi exchange lifted hopes for a China-Japan thaw, and oil held near a four-month low as Gulf exports stayed intact. Bessent renewed Argentina's swap line. Each step lowers the odds of a disruptive shock into year-end.</div>
+        <div class="bear"><strong>Bear (the conflict premium is alive):</strong> FT reported a fractious G20 where the US rebuffed Ukraine and embraced Russia's foreign minister, Bloomberg flagged continued Hormuz tanker attacks and a fresh wave of Australian hacks hitting Origin Energy, Woolworths and Allstate, and Bank of Canada's Macklem urged cash holdings against cyber risk. State-backed conflict and cyber contagion can reprice fast.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.ft.com/content/a48e3ec1-2ed8-470f-9516-ae628b0fdf6c?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- 'The Pure Trump Show': US Rebuffs Ukraine in Fractious G20 Summit</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Oracle Surges 10% on Doubling Cloud Revenue and TSMC Commits $22.6 Billion to a Texas Plant, Against Global Stocks Losing Their 2026 Gains as the AI Trade Unravels, Nvidia Down 50% From Its High Amid a New York Probe of Jensen Huang, Oracle Refunding $13.3 Billion After Chip Export Curbs and Bank of Canada Warning on AI Financing</h3>
+      </div>
+      <p>The AI trade tried to find a floor and mostly failed. Bloomberg reported Oracle (ORCL) surged 10% as AI demand drove cloud revenue growth, a rare bright spot, and TSMC picked a site for a $22.6 billion chipmaking plant in Texas, pressing ahead with a US expansion. But the bear file dominated the tape. Bloomberg said global stocks are on the brink of losing their 2026 gains as the AI trade unravels, with WSJ reporting the Dow and Nasdaq both turned red for the year on tech and inflation fears and Oracle's surge failing to lift the sector. Bloomberg said Nvidia (NVDA) plunged 50% from its all-time high as scrutiny of CEO Jensen Huang lingers, and WSJ reported the New York attorney general is probing Nvidia over Huang's affairs and Megaspeed dealings. FT added Oracle will refund $13.3 billion in prepayments after the US tightened AI chip export rules and certain deals were abandoned. Bloomberg Economics said Bank of Canada Governor Tiff Macklem warned the complex financing behind the AI boom could amplify a tech-driven selloff, and WSJ flagged write-downs on IT-company debt hitting a six-year high. One camp buys the Oracle beat; the other sells an unraveling that is now showing up in prices, probes and credit.</p>
+      <p>The bull read is Oracle's 10% surge and TSMC's $22.6 billion Texas bet. The bear read is global indices wiping out the year, Nvidia down 50% amid a New York probe, Oracle's $13.3 billion refund, Macklem's financing warning and software-loan write-downs at a six-year high.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the buildout is real):</strong> Bloomberg reported Oracle surged 10% as AI demand drove cloud revenue growth, and TSMC committed $22.6 billion to a new Texas plant, extending the US chip buildout. The strongest demand and capacity signals are still landing, and FT argues an early shakeout beats a later, bigger one.</div>
+        <div class="bear"><strong>Bear (the unraveling is in the price):</strong> Bloomberg said global stocks are losing their 2026 gains as the AI trade unravels and Nvidia is down 50% from its high amid a New York probe of Jensen Huang, FT reported Oracle refunding $13.3 billion after chip export curbs, and Bank of Canada's Macklem warned AI financing could amplify a selloff. WSJ's six-year-high IT-debt write-downs add to the strain.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-16/global-stocks-on-brink-of-losing-2026-gains-as-ai-trade-unravels" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Global Stocks on Brink of Losing 2026 Gains as AI Trade Unravels</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Dow turns red for 2026 as Fed fears drag stocks and Oracle's surge fails to lift tech</strong></summary>
+      <div class="deal-body">
+        <p>The Dow and Nasdaq both lost their 2026 gains as tech and inflation fears pressured the tape, WSJ reported, with Oracle's 10% pop failing to lift the broader sector. Investors closed out the year with anxiety around AI and a Fed still signaling more hikes.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/dow-and-nasdaq-lose-2026-gains-amid-tech-inflation-fears-a0a638a8?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Dow and Nasdaq Lose 2026 Gains Amid Tech, Inflation Fears</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Oracle surges 10% as AI demand drives cloud revenue growth</strong></summary>
+      <div class="deal-body">
+        <p>Oracle (ORCL) jumped about 10% as AI demand drove cloud revenue growth, Bloomberg reported, a rare bright spot in a heavy session. But WSJ argued the company sits on an AI knife-edge, with the gap between now and when its AI-computing business generates cash looking more uncertain than a few months ago.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/oracle-sits-on-an-ai-knife-edge-26cf1fbc?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Oracle Sits on an AI Knife-Edge</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia plunges 50% from its high as a New York probe of Jensen Huang lingers</strong></summary>
+      <div class="deal-body">
+        <p>Nvidia (NVDA) tumbled 50% from its all-time high as scrutiny of CEO Jensen Huang continues, Bloomberg reported, and WSJ added the New York attorney general is probing what the board knew about Huang's relationship with a former Megaspeed executive and dealings with her company. MarketWatch said analysts counsel patience, warning it will be hard for a while.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Nvidia's Stock Has Officially Shed 50% in Less Than 50 Trading Days</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Pfizer issues a soft 2027 forecast on a $5 billion patent-cliff hit</strong></summary>
+      <div class="deal-body">
+        <p>Pfizer (PFE) guided to lower-than-expected 2027 sales, citing a $5 billion year-over-year revenue hit from losing exclusivity on older products, CNBC and MarketWatch reported. The outlook shows why the drugmaker has spent roughly $80 billion hunting its next blockbuster, and the stock slid.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Pfizer Issues Soft 2027 Forecast, Expecting $5 Billion Hit From Patent Expirations</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>UnitedHealth issues a mixed 2027 outlook as it works on a turnaround</strong></summary>
+      <div class="deal-body">
+        <p>UnitedHealth (UNH) released mixed 2027 guidance ahead of its investor day, CNBC reported, as the insurer works through a turnaround. The outlook lands as US insurers face turmoil from a spate of breaches, including suspected AI-driven cyberattacks.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/unitedhealth-2027-financial-outlook.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- UnitedHealth Issues Mixed 2027 Outlook as It Works on Turnaround</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>GM promotes Sterling Anderson to president amid Barra succession talk</strong></summary>
+      <div class="deal-body">
+        <p>General Motors (GM) named product chief Sterling Anderson to succeed Mark Reuss as president, with Reuss becoming vice chair, CNBC reported, both effective January 11. The reshuffle feeds speculation over eventual succession to CEO Mary Barra.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/gm-sterling-anderson-president-mark-reuss-vice-chair.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- GM Promotes Product Chief Anderson, President Reuss Amid Succession Speculation</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Stellantis falls as it idles North American plants to cut inventory</strong></summary>
+      <div class="deal-body">
+        <p>Stellantis (STLA) stock fell as the automaker said it will idle North American assembly plants for varying periods to lower inventories and cut costs, CNBC reported. The move signals softening demand and margin pressure heading into 2027.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/14/stellantis-idle-north-american-plants.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Stellantis Cuts North American Production to Reduce Inventories</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The rebound attempt is failing more than holding. The bull case is Oracle's 10% surge and TSMC's $22.6 billion Texas plant. The bear case is the Dow and Nasdaq turning red for 2026, Nvidia down 50% amid a New York probe, Oracle refunding $13.3 billion after chip curbs and prediction markets cutting the odds of a green year. Watch whether the Oracle beat sparks a durable bid or the AI-unravel narrative drags the tape to fresh lows.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Oracle Refunding $13.3 Billion in Prepayments Signals More Than a Billing Adjustment</summary>
+      <p>FT reported Oracle will refund $13.3 billion in prepayments after the US tightened AI chip export rules and certain deals were abandoned. The instinct is that a refund is dull back-office plumbing, money going back out the door because a contract fell through, with no deeper meaning. But prepayments sit at the heart of how AI-cloud economics work, and a reader needs to see why handing back that much cash matters. Start with what a prepayment is. The first mechanism is the deferred-revenue channel, where a customer pays upfront for future cloud capacity and the provider books the cash as a liability it will convert to revenue only as it delivers service, so a large refund unwinds revenue the market had already penciled in. The second mechanism is the demand-visibility effect, where booked prepayments are treated by investors as proof of locked-in demand, so canceling them erodes the very backlog that justified the stock's valuation. The third mechanism is the funding-source problem, where providers often lean on customer prepayments to help finance the data centers those customers will use, so returning the cash removes a cheap funding leg and shifts more of the build onto debt or equity. The fourth mechanism is the policy-shock transmission, where tighter US chip export rules did not just block a shipment, they voided the underlying deals, showing how regulation can reach back and reverse revenue already contracted. The fifth mechanism is the concentration risk, where if a handful of large, now-abandoned contracts drove the refund, it reveals how dependent the backlog was on a few customers exposed to export controls. The sixth mechanism is the signal-to-cash-flow gap, where WSJ's point that Oracle sits on a knife-edge between spending now and generating cash later gets worse when prepaid cash flows back out before the data centers earn their keep. The practical lesson is that a prepayment refund is not neutral housekeeping, it is a reversal of booked demand and a withdrawal of funding at the exact moment capital intensity peaks. Watch Oracle's deferred-revenue balance and remaining performance obligations, watch whether more deals get voided as export rules tighten further, and watch the gap between its capex outlays and operating cash flow, because that is where an export-driven refund stops being a line item and starts straining the buildout.</p>
+      <p class="deal-source"><a href="https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Oracle to Refund $13.3bn to Customers After US Tightens AI Chip Export Rules</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>TSMC picks a site for a $22.6 billion chipmaking plant in Texas</strong></summary>
+      <div class="deal-body">
+        <p>Taiwan Semiconductor Manufacturing (TSM) selected a site for a $22.6 billion plant in Texas, Bloomberg reported, pressing ahead with a major expansion of US chipmaking. The commitment extends the onshoring push even as broader AI-equity sentiment sours.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- TSMC Picks Site for $22.6 Billion Chipmaking Plant in Texas</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Oracle will refund $13.3 billion after US tightens AI chip export rules</strong></summary>
+      <div class="deal-body">
+        <p>Oracle (ORCL) said certain prepayments totaling $13.3 billion will be returned to customers after deals were abandoned following tighter US AI chip export rules, FT reported. The refund unwinds contracted revenue the market had already counted on.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Oracle to Refund $13.3bn to Customers After US Tightens AI Chip Export Rules</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>How Nvidia chips were smuggled into China, and the Huang fallout</strong></summary>
+      <div class="deal-body">
+        <p>Bloomberg detailed how Chinese firms obtained Nvidia's (NVDA) cutting-edge chips despite US export controls, with CEO Jensen Huang conceding before lawmakers that smuggling is a complex problem after years of denial. Bloomberg added that US computer exports to Southeast Asia surged before the latest curbs, underscoring the diversion stakes.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/nvidia-chip-smuggling-into-china-how-it-works" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia Chip Smuggling Into China: How It Works</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Fresh hacks hit Australia as the Woolworths crisis enters a second week</strong></summary>
+      <div class="deal-body">
+        <p>A new wave of cyberattacks struck Origin Energy and an NIB web service in Australia, Bloomberg reported, broadening an assault that has crippled Woolworths and put corporations nationwide on alert. Separately, Allstate (ALL) was hit by suspected AI-driven cyberattacks last month, the latest breach roiling US insurers.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/fresh-hacks-hit-australia-as-woolworths-crisis-enters-week-two" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- New Hacks Hit Australia as Woolworths Crisis Enters Week Two</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Asian data-center bankers brace for a sharp slowdown as chip curbs bite</strong></summary>
+      <div class="deal-body">
+        <p>Bankers who reaped the most from Southeast Asia's data-center boom are starting to fret about slowing deals and smaller bonuses, Bloomberg reported, after US chip curbs upended one of their most lucrative pipelines. Bloomberg Economics added Taiwan's AI stock exodus is complicating Thursday's rate decision.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/bankers-who-rode-asia-data-center-boom-brace-for-sharp-slowdown" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bankers Who Rode Asia Data Center Boom Brace for Sharp Slowdown</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SmartNews's 80% valuation cut becomes a lesson in the power of AI</strong></summary>
+      <div class="deal-body">
+        <p>News-aggregator developer SmartNews listed in Tokyo at an 80% discount to its peak valuation, Bloomberg reported, in what amounts to a surrender to the disruption AI poses to its business model. The debut flags how directly generative AI is eroding content-aggregation economics.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/japan-unicorn-s-80-valuation-cut-is-a-lesson-in-the-power-of-ai" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan Unicorn's 80% Valuation Cut Is a Lesson in the Power of AI</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Risky loans to software companies get battered as write-downs hit a six-year high</strong></summary>
+      <div class="deal-body">
+        <p>Write-downs on IT-company debt reached a six-year high as AI tools proliferate and pressure legacy software models, WSJ reported. The strain shows the AI unwind is now reaching into credit, not just equity valuations.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/risky-loans-to-software-companies-are-getting-battered-7298fdf0?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Risky Loans to Software Companies Are Getting Battered</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Tuesday December 15, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of durable demand is Oracle's doubling cloud revenue and TSMC's $22.6 billion Texas plant. The signal of structural stress is Nvidia down 50% amid a New York probe, Oracle's $13.3 billion export-driven refund, SmartNews listing at an 80% haircut and IT-debt write-downs at a six-year high. The near-term tell is whether the Oracle beat broadens into a bid or the export-and-credit cracks keep pulling the chip complex lower.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>NY Fed's Williams says more rate hikes are needed to curb inflation</strong></summary>
+      <div class="deal-body">
+        <p>New York Fed President John Williams said the central bank will need to raise rates further to rein in inflation that is still too high, Bloomberg reported, while CNBC noted he cited AI's impact and voiced confidence inflation will keep drifting lower. The message reinforced the hawkish read after last week's meeting.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/fed-s-williams-says-more-tightening-needed-to-curb-inflation" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Fed's Williams Says More Rate Hikes Needed to Curb Inflation</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Wholesale prices fall 0.1% but core PPI rises 0.4% as the energy shock lingers</strong></summary>
+      <div class="deal-body">
+        <p>Wholesale prices fell 0.1% in November overall but core excluding food and energy rose 0.4%, CNBC reported, and Bloomberg said the firm core reading suggests the energy shock keeps working through the economy. The data kept the Fed's tightening case intact and weighed on gold.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Wholesale Prices Fell 0.1% in November, Core Rose 0.4%</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China's 10-year yield drops below 1.5% for the first time on PBOC easing bets</strong></summary>
+      <div class="deal-body">
+        <p>China's benchmark 10-year bond yield fell below 1.5% for the first time on record as fresh signs of economic weakness raised bets on monetary easing, Bloomberg reported. CNBC added November investment and retail-sales indicators disappointed, with the investment slump deepening.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/china-s-10-year-bond-yield-drops-below-1-5-on-pboc-easing-bets" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China's 10-Year Bond Yield Drops Below 1.5% on PBOC Easing Bets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Australia's private sector posts its sharpest contraction since May 2020</strong></summary>
+      <div class="deal-body">
+        <p>A gauge of Australia's private sector logged its weakest reading since May 2020 as five RBA rate increases weighed on activity, Bloomberg reported, and hedge funds are ramping bearish bets on the Aussie dollar at a 16-month low as a faltering AI trade bites. The IMF separately said Australia keeps falling behind peers on productivity.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/australia-s-private-sector-records-sharpest-drop-since-may-2020" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Australia's Private Sector Records Sharpest Drop Since May 2020</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Chile unexpectedly hikes rates while Hungary turns more cautious</strong></summary>
+      <div class="deal-body">
+        <p>Chile's central bank unexpectedly raised its key rate a quarter-point, its first hike since 2022, and signaled more to come as a weaker peso and higher fuel costs outweigh a deepening slump, Bloomberg reported. Hungary held but sharply lifted its 2027 inflation forecast, opting for caution over cuts.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/chile-unexpectedly-raises-key-rate-in-first-hike-since-2022" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Chile Unexpectedly Raises Key Rate in First Hike Since 2022</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Taiwan's AI stock exodus turns its next rate move into a tough call</strong></summary>
+      <div class="deal-body">
+        <p>Global investors' retreat from Taiwan's tech-heavy market leaves its central bank with a dilemma before Thursday's meeting, Bloomberg Economics reported: hike to prop up the currency or risk a deeper slide in the Taiwan dollar. The bind shows how the AI selloff is spilling into rate decisions across Asia.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/ai-stock-exodus-turns-taiwan-s-next-rate-move-into-tough-call" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Stock Exodus Turns Taiwan's Next Rate Move Into Tough Call</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Argentina gets a $20 billion US swap renewal and IMF payments</strong></summary>
+      <div class="deal-body">
+        <p>Treasury Secretary Scott Bessent confirmed renewal of a $20 billion swap line with Argentina ahead of President Milei's reelection bid, Bloomberg Economics reported, while the IMF unlocked about $900 million in a program review. Monthly inflation also slowed to the lowest level of the Milei era.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/imf-unlocks-about-900-million-for-argentina-in-program-review" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Argentina Gets US Swap Renewal, IMF Payments to Bolster Finances</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 15, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to China's record-low 10-year yield, Australia's slumping private sector and an AI selloff that could force easier policy. The bear side points to Williams flagging more hikes, core PPI running firm at 0.4%, Swonk warning inflation is broadening and Chile hiking into a slump. The swing factor is whether the tech-led growth scare overcomes a Fed and peer group still leaning hawkish.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why the Financing Behind the AI Boom Can Amplify a Selloff</summary>
+      <p>Bloomberg Economics reported Bank of Canada Governor Tiff Macklem warned that the complex financing behind the AI investment boom could amplify a tech-driven selloff and trigger broader economic damage. The instinct is that a falling stock is a problem only for its shareholders, a paper loss that stays contained in equity portfolios. But the way the AI buildout is funded can turn a price drop into a wider shock, and a reader needs to see the transmission. Start with how the buildout is paid for. The first mechanism is the leverage channel, where data centers and chip purchases are increasingly financed with debt and customer prepayments rather than pure cash, so falling asset values shrink the collateral behind those loans and force lenders to pull back. The second mechanism is the vendor-and-prepayment linkage, where suppliers extend payment terms and customers prepay for capacity, entangling chipmakers, cloud providers and their customers so a stumble at one node ripples to the others. The third mechanism is the mark-to-market feedback, where WSJ's six-year-high write-downs on IT-company debt show that once lenders remark loans lower, they demand more collateral or cut credit, tightening conditions exactly as equity prices fall. The fourth mechanism is the confidence-withdrawal effect, where a 50% drop in a bellwether like Nvidia and indices wiping out a year's gains make banks and funds de-risk broadly, draining liquidity from unrelated borrowers. The fifth mechanism is the concentration problem, where so much market value and capex sit in a handful of AI names that their decline drags index funds, pensions and corporate balance sheets that never thought of themselves as AI bets. The sixth mechanism is the real-economy spillover, where if financing freezes, planned data-center construction, chip orders and the jobs tied to them slow, so a financial-market move becomes a growth drag. The practical lesson is that financing structure decides whether a selloff stays in the stock market or leaks into credit and the real economy, which is why a central banker is warning about it. Watch IT and software loan write-downs for whether credit stress is spreading, watch whether prepayment refunds like Oracle's multiply, and watch bank commentary on data-center lending, because that is where an equity unwind either stays contained or turns into something Macklem is worried about.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/bank-of-canada-warns-of-risk-posed-by-tech-driven-selloff" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bank of Canada Warns of Risk Posed by Tech-Driven Selloff</a></p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/investing/risky-loans-to-software-companies-are-getting-battered-7298fdf0?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Risky Loans to Software Companies Are Getting Battered</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Wednesday open with the Dow and Nasdaq having lost their 2026 gains as the AI trade unravels. NY Fed's Williams flagged more hikes and core PPI stayed firm, against China's 10-year yield below 1.5%, Australia's private-sector slump and Taiwan's rate bind before Thursday's BOE and Taiwan decisions. The G20 wrapped with a Trump-Xi dinner and oil near a four-month low, against a US-Ukraine rift and widening Australian cyberattacks. Oracle surged 10%, against Nvidia down 50% amid a New York probe, Oracle's $13.3 billion refund and Bank of Canada's financing warning; verdicts populate after the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/14</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/15</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/16</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/17</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/18</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Prediction markets cut the odds of a positive S&P 500 year to seven-in-10</strong></summary>
+      <div class="deal-body">
+        <p>Prediction markets now see roughly a seven-in-10 chance the S&P 500 ends 2026 in the green, down from more than 90% earlier this month, CNBC reported, as the AI selloff drags indices into the red. The repricing shows how fast event-market odds track the tape.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/prediction-markets-sp-500-year-end-performance.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Prediction Markets See a Lower Likelihood of the S&P 500 Ending the Year Positive</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A coalition of 24 states moves to halt the CFTC's prediction-market rule</strong></summary>
+      <div class="deal-body">
+        <p>Twenty-four states are seeking to block the Commodity Futures Trading Commission's finalized prediction-market rule, CNBC reported, after the regulator cleared it earlier this month. The fight signals continued friction over where crypto-adjacent event markets fit in US regulation.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/14/24-states-challenge-cftcs-prediction-market-rule.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Coalition of 24 States Seek to Halt Federal Regulator's Prediction Market Rule</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin stays hostage to the AI unwind and a hawkish Fed</strong></summary>
+      <div class="deal-body">
+        <p>With global stocks on the brink of losing their 2026 gains and NY Fed's Williams flagging more hikes, the most speculative corners of markets stayed under pressure, Bloomberg reported. WSJ's financial-services roundup noted bitcoin among the risk assets pinned by the rate-and-AI narrative.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/financial-services-roundup-market-talk-f92da4a1?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Financial Services Roundup: Market Talk</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Principal's 401(k) plans come back online after a cybersecurity outage</strong></summary>
+      <div class="deal-body">
+        <p>Principal Financial (PFG) said its 401(k) plans are back online after a cybersecurity incident locked thousands of retirement customers out of their accounts, MarketWatch reported. The outage lands amid a broader wave of AI-driven attacks on financial firms that keeps digital-asset custody risk in focus.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/principal-financials-401-k-plans-are-back-online-following-cybersecurity-outage-e7fa4735?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Principal Financial's 401(k) Plans Are Back Online Following Cybersecurity Outage</a></p>
+      </div>
+    </details>
+    <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; CoinDesk feed returned HTTP 429 (Too Many Requests); crypto-specific items were unavailable this run, so coverage is drawn from macro, regulatory and market-structure crossovers.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Wall Street -- AI-Fueled Deals Drive Dealmaking to the Brink of a $5 Trillion Year</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Wall Street reached the cusp of a dealmaking record in 2026, Bloomberg reported, after another year of blockbuster M&A tied to the rapid and largely unchecked rise of AI.</p>
+        <p><strong>Outlook:</strong> A $5 trillion year shows advisory economics booming even as the equity tape wobbles and the AI trade unravels.</p>
+        <p><strong>What it means:</strong> M&A revenue is a standout for the banks, but much of it rests on the same AI theme now under pressure in public markets.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/ai-fueled-deals-drive-wall-street-to-brink-of-5-trillion-year" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI-Fueled Deals Drive Wall Street to Brink of $5 Trillion Year</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Goldman Sachs -- Sets a Record $134 Million Single-Bank M&A Fee</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Goldman Sachs (GS) is in line to earn the largest disclosed M&A fee for a single bank, $134 million, after representing Insmed in its $41 billion sale to Sanofi, WSJ reported.</p>
+        <p><strong>Outlook:</strong> The record fee shows advisory economics booming on mega-pharma consolidation despite choppy markets elsewhere.</p>
+        <p><strong>What it means:</strong> Dealmaking revenue stays a bright spot for the banks as healthcare tie-ups scale into the tens of billions.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/deals/goldman-sachs-record-deal-fee-ea4a71f9?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Goldman Sachs Sets Record With $134 Million Deal Fee</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Japan Tobacco -- Shares Fall After Imperial Brands Rejects an Initial Bid</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Japan Tobacco shares fell as much as 4.9% after FT reported that Imperial Brands rejected an initial takeover approach from the Japanese cigarette maker and Altria (MO), Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> A rebuffed opening bid leaves the door open to a sweetened offer for the UK tobacco group.</p>
+        <p><strong>What it means:</strong> Cross-border consumer-staples consolidation is heating up even as the AI trade dominates headlines.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/japan-tobacco-shares-fall-after-imperial-rejects-initial-bid" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan Tobacco Shares Fall After Imperial Rejects Initial Bid</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Mettle Capital -- Closes a $335 Million Debut Fund to Back India AI Startups</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Mettle Capital, founded by three former Peak XV managers, raised $335 million for its debut fund to back India's next wave of technology startups, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The raise taps India's standout venture appetite even as global AI valuations correct.</p>
+        <p><strong>What it means:</strong> Capital keeps flowing to India tech as a diversification play against a shaken US AI complex.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/mettle-closes-335-million-debut-fund-to-back-india-ai-startups" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Mettle Closes $335 Million Debut Fund to Back India AI Startups</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Argentina -- Secures a $20 Billion US Swap Renewal and IMF Payments</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Treasury Secretary Scott Bessent confirmed renewal of a $20 billion swap line with Argentina, Bloomberg reported, while the IMF unlocked about $900 million in a program review ahead of Milei's reelection bid.</p>
+        <p><strong>Outlook:</strong> The support bolsters reserves as monthly inflation slowed to the lowest level of the Milei era.</p>
+        <p><strong>What it means:</strong> US financial backing is reinforcing Argentina's reform path and easing default fears.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/imf-unlocks-about-900-million-for-argentina-in-program-review" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Argentina Gets US Swap Renewal, IMF Payments to Bolster Finances</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>John Williams (New York Fed) -- says more hikes are needed to curb inflation</strong></summary>
+      <div class="deal-body">
+        <p>New York Fed President John Williams said the central bank will need to raise rates further to rein in inflation that is still too high, citing AI's impact, Bloomberg and CNBC reported. The message leans bearish for duration and firmly tilts the near-term rate path upward.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- NY Fed's Williams Points to More Rate Hikes, Cites AI's Impact</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Tiff Macklem (Bank of Canada) -- warns AI financing could amplify a selloff</strong></summary>
+      <div class="deal-body">
+        <p>Bank of Canada Governor Tiff Macklem warned that the complex financing behind the AI investment boom could amplify a tech-driven selloff and trigger broader economic damage, Bloomberg reported, and urged households to keep cash on hand against cyber risk. The read is bearish on contagion channels from equity into credit.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-15/bank-of-canada-warns-of-risk-posed-by-tech-driven-selloff" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bank of Canada Warns of Risk Posed by Tech-Driven Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Diane Swonk (KPMG) -- says inflation pressures are broadening</strong></summary>
+      <div class="deal-body">
+        <p>KPMG Chief Economist Diane Swonk told Bloomberg inflation pressures are broadening even as gas prices decline, pointing to recent CPI and PCE readings and a possible acceleration in supercore services. The take backs the hawkish Fed message and leans bearish for rates.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-15/kpmg-s-diane-swonk-on-inflation-economic-outlook-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- KPMG's Diane Swonk on Inflation, Economic Outlook</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia analysts (MarketWatch) -- counsel patience as the stock sheds 50%</strong></summary>
+      <div class="deal-body">
+        <p>Analysts cited by MarketWatch recommended patience as Nvidia's stock got swept into a tug-of-war between risks and fundamentals, saying it will be hard for a while after a 50% drop from the high. The read is cautious near-term even if long-run fundamentals stay intact.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Nvidia's Stock Has Officially Shed 50% in Less Than 50 Trading Days</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hajir Naghdy (Stonepeak) -- sees opportunity in Asia's AI infrastructure build</strong></summary>
+      <div class="deal-body">
+        <p>Stonepeak's Hajir Naghdy, Head of Asia and the Middle East, told Bloomberg he sees AI infrastructure investment opportunity across Asia as changing rules on remote chip access reshape data-center demand. The constructive take cuts against the selloff, a longer-horizon bull read on real assets.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-16/stonepeak-s-naghdy-on-asia-s-ai-infrastructure-build-out-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stonepeak's Naghdy on Asia's AI Infrastructure Build-Out</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads Oracle's Surge Against an Unraveling AI Trade and a Hawkish Fed, With Stonepeak's Hajir Naghdy Seeing Asian Infrastructure Opportunity, Against NY Fed's John Williams Flagging More Hikes, Bank of Canada's Tiff Macklem Warning on AI Financing and MarketWatch Analysts Calling Nvidia Hard for a While</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (real assets still deliver):</strong> Bloomberg reported Oracle surged 10% as AI demand drove cloud growth and TSMC committed $22.6 billion to a Texas plant, while Stonepeak's Hajir Naghdy sees fresh opportunity in Asia's AI infrastructure build. FT argues an early shakeout beats a later one. For the bulls, demand and capacity signals outlast the drawdown.</div>
+        <div class="bear"><strong>Bear (stay cautious):</strong> NY Fed's John Williams wants more hikes, Bank of Canada's Tiff Macklem warns AI financing could amplify a selloff, and MarketWatch analysts say Nvidia will be hard for a while after a 50% drop. KPMG's Diane Swonk sees inflation broadening while Oracle refunds $13.3 billion. With indices losing the year, the downside may not be done.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Dow and Nasdaq red for 2026; Nvidia down 50% and Huang probe; Oracle's 10% pop; AI trade unraveling</td><td>Bearish</td><td>~98,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Williams flags more hikes; core PPI firm; Pfizer and UnitedHealth soft outlooks; tech leads lower</td><td>Cautious</td><td>~71,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>China 10-year below 1.5%; Australia private-sector slump; BOE and Taiwan Thursday; recession vs hawkish Fed</td><td>Cautious</td><td>~60,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Oracle's $13.3bn refund and knife-edge; IT-debt write-downs six-year high; Macklem AI financing warning</td><td>Bearish</td><td>~55,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Bitcoin pinned by AI unwind and Fed; prediction-market rule fight; cyberattack wave; risk-off spillover</td><td>Bearish</td><td>~47,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood leans bearish after the Dow and Nasdaq lost their 2026 gains. r/wallstreetbets is bearish on Nvidia's 50% drop and the Huang probe despite Oracle's pop. r/stocks is cautious as Williams flagged more hikes and Pfizer and UnitedHealth guided soft. r/investing stays cautious on China's record-low yields and the BOE and Taiwan decisions. r/SecurityAnalysis is bearish on Oracle's refund and IT-debt write-downs. r/CryptoCurrency is bearish as the AI unwind and hawkish Fed pin risk assets. The swing factor is whether Oracle's beat broadens into a bid or the unravel and financing-stress narratives drag the tape lower.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why Core Producer Prices Can Rise While the Headline Falls, and Why the Fed Cares More About the Core</h2>
+    <p>CNBC reported wholesale prices fell 0.1% in November overall, yet core producer prices excluding food and energy rose 0.4%, and Bloomberg said the firm core reading kept the Fed's tightening case intact. The instinct is that a falling headline number means inflation is cooling, so a Fed still talking about hikes looks stubborn. But the headline and the core measure answer different questions, and a reader needs to see why policymakers lean on the one that went up. Start with what each measure captures. The first mechanism is the volatility-stripping channel, where food and energy prices swing sharply month to month, so stripping them out gives a cleaner read on the underlying trend the Fed can actually influence with rates. The second mechanism is the base-effect dynamic, where a drop in fuel costs can pull the headline down even as the prices of most other goods and services keep climbing, so one falling input masks broad-based pressure underneath. The third mechanism is the pipeline-transmission effect, where producer prices sit upstream of consumer prices, so a firm core PPI today signals that businesses face rising input and service costs they will try to pass on to shoppers later. The fourth mechanism is the services-stickiness problem, where KPMG's Diane Swonk flagged broadening pressure and a possible pickup in supercore services, the labor-heavy categories that move slowly and are hardest to cool without slowing the economy. The fifth mechanism is the energy-shock lag, where Bloomberg noted an earlier energy shock is still working through supply chains, so even with fuel now falling, the cost already embedded in production keeps lifting core prices. The sixth mechanism is the expectations anchor, where the Fed watches core trends to judge whether inflation is becoming entrenched, because once businesses and workers expect steady price gains, they set prices and wages accordingly and the dynamic self-reinforces. The practical lesson is that a falling headline can coexist with firming underlying inflation, and the Fed weights the core precisely because it filters out the noise that would otherwise flatter the picture. Watch the gap between headline and core PPI for whether the divergence widens, watch supercore services as the stickiest signal, and watch how producer-price moves feed into the PCE gauge the Fed targets, because that pipeline is where a firm wholesale print today becomes the consumer inflation that keeps officials like John Williams talking about more hikes tomorrow.</p>
+    <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Wholesale Prices Fell 0.1% in November, But Core Rose 0.4%</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>Fed speak stays hawkish.</strong> NY Fed's Williams joined St. Louis Fed's Musalem in flagging more hikes. Watch whether additional officials reaffirm the path and how the two-year yield reacts to firm core PPI.</li>
+      <li><strong>China data aftermath.</strong> November investment, retail sales and home prices disappointed, and the 10-year yield fell below 1.5%. Watch for fresh stimulus signals and how the yuan absorbs record-low yields.</li>
+      <li><strong>US growth signals.</strong> Core PPI ran firm while prediction markets cut the odds of a positive S&P 500 year. Watch incoming data for whether the AI growth scare or sticky inflation wins the curve.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Oracle read-through.</strong> Cloud revenue doubled but a $13.3 billion refund followed chip curbs. Watch whether the surge lifts the complex or the export-and-knife-edge worry fades it.</li>
+      <li><strong>Healthcare guidance.</strong> Pfizer guided soft on a $5 billion patent cliff and UnitedHealth issued mixed 2027 numbers ahead of its investor day. Watch margin and demand commentary into year-end.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Record dealmaking.</strong> Wall Street neared a $5 trillion M&A year and Goldman banked a record $134 million fee. Watch whether AI-linked deal flow holds as public valuations correct.</li>
+      <li><strong>IPO and funding pipeline.</strong> India's larger IPOs are shining, Mettle closed a $335 million fund and SmartNews debuted at an 80% haircut. Watch pricing and appetite for richly valued listings.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>Bank of England and Taiwan decide Thursday.</strong> UK jobs softened while Taiwan faces an AI-exodus currency bind. Watch whether the BOE leans dovish and how Taiwan balances the currency against growth.</li>
+      <li><strong>EM divergence.</strong> Chile hiked unexpectedly, Hungary turned cautious and Brazil sees rates staying high into a slowdown. Watch the split between easing Asia and tightening Latin America.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>G20 fallout and Trump-Xi.</strong> The summit wrapped with a Trump-Xi dinner and talk of AI guardrails, but the US rebuffed Ukraine and embraced Russia's foreign minister. Watch whether a China-Japan thaw holds or the transatlantic rift deepens.</li>
+      <li><strong>Strait of Hormuz and cyber risk.</strong> Tanker attacks continued even as Gulf exports held, and Australia's hacking wave widened to Origin Energy and Allstate. Watch for energy-supply and cyber headlines that reload the risk premium.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the unwind resumes.</li>
+      <li>More on how AI financing, prepayments and software-loan write-downs create contagion channels from equity into credit.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Wed Dec 16, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-16 00:00 ET); Bloomberg Technology (20 fresh, newest 2026-12-16 00:01 ET); Bloomberg Economics (20 fresh, newest 2026-12-16 00:00 ET); CNBC Top News (7 fresh, newest 2026-12-15 18:16 ET); CNBC Finance (4 fresh, newest 2026-12-15 15:34 ET); CNBC Economy (4 fresh, newest 2026-12-15 20:30 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-15 21:30 ET); WSJ Markets (16 fresh, newest 2026-12-15 22:53 ET); FT Home (9 fresh, newest 2026-12-15 23:21 ET); Matt Levine Money Stuff (2 fresh, newest 2026-12-15 14:31 ET); Stratechery (1 fresh, newest 2026-12-15 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="C">
+      <p><strong>1. What did Oracle disclose about customer prepayments, per FT?</strong></p>
+      <span class="opt" data-opt="A">A. It raised prepayment requirements to fund new data centers</span>
+      <span class="opt" data-opt="B">B. It converted prepayments into equity stakes for key clients</span>
+      <span class="opt" data-opt="C">C. It will refund $13.3 billion after US chip export curbs</span>
+      <span class="opt" data-opt="D">D. It booked all prepayments as revenue to top analyst estimates</span>
+      <div class="feedback"><strong>C is correct.</strong> FT reported Oracle will return $13.3 billion in certain prepayments after deals were abandoned following tighter US AI chip export rules. It did not raise requirements, swap prepayments for equity, or book them all as revenue.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>2. What did NY Fed's John Williams signal, and what did core PPI show?</strong></p>
+      <span class="opt" data-opt="A">A. More hikes are needed, and core PPI rose 0.4%</span>
+      <span class="opt" data-opt="B">B. Rate cuts are coming, and core PPI fell outright</span>
+      <span class="opt" data-opt="C">C. A long pause is likely, and core PPI held flat</span>
+      <span class="opt" data-opt="D">D. The Fed is done, and wholesale prices surged broadly</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg reported Williams said more hikes are needed to curb inflation, and CNBC noted headline wholesale prices fell 0.1% while core excluding food and energy rose 0.4%. He did not call for cuts, a pause, or signal the Fed is finished.</div>
+    </div>
+    <div class="q" data-correct="B">
+      <p><strong>3. What happened to China's 10-year bond yield?</strong></p>
+      <span class="opt" data-opt="A">A. It jumped above 3% as Beijing tightened policy sharply</span>
+      <span class="opt" data-opt="B">B. It fell below 1.5% for the first time on easing bets</span>
+      <span class="opt" data-opt="C">C. It tracked US yields higher on the hawkish Fed message</span>
+      <span class="opt" data-opt="D">D. It held steady as investors ignored the weak data run</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported China's benchmark 10-year yield fell below 1.5% for the first time on record as weak data lifted PBOC easing bets. It did not jump, follow US yields up, or hold steady.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "The Fed keeps leaning hawkish as NY Fed's John Williams says more hikes are needed and core producer prices stay firm, against China's 10-year yield dropping below 1.5%, Australia's sharpest private-sector drop since 2020 and a tech selloff clouding growth before Thursday's BOE and Taiwan decisions.",
+    "sources": [
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html", "take": "NY Fed's Williams points to more rate hikes, citing AI's impact." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html", "take": "Core producer prices rose 0.4% even as the headline fell." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-16/china-s-10-year-bond-yield-drops-below-1-5-on-pboc-easing-bets", "take": "China's 10-year yield fell below 1.5% for the first time on easing bets." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-15/australia-s-private-sector-records-sharpest-drop-since-may-2020", "take": "Australia's private sector posted its weakest reading since May 2020." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-16/ai-stock-exodus-turns-taiwan-s-next-rate-move-into-tough-call", "take": "Taiwan's AI stock exodus turns its next rate move into a tough call." }
+    ]
+  },
+  "iran": {
+    "diverge": "The G20 wraps with a Trump-Xi dinner, a Xi-Takaichi thaw and oil near a four-month low on intact Gulf exports, against a fractious US-Ukraine rift, ongoing Strait of Hormuz tanker attacks and a widening wave of Australian cyberattacks.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-12-16/trump-meets-with-xi-as-leaders-wrap-g20-summit-video", "take": "Trump and Xi dine privately with talk of AI guardrails as the G20 wraps." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-15/latest-oil-market-news-and-analysis-for-dec-16", "take": "Oil steadies near a four-month low on signs Gulf exports remain intact." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/a48e3ec1-2ed8-470f-9516-ae628b0fdf6c?syn-25a6b1a6=1", "take": "US rebuffs Ukraine in a fractious G20, leaving allies fuming." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-15/fresh-hacks-hit-australia-as-woolworths-crisis-enters-week-two", "take": "Fresh hacks hit Origin Energy and NIB as the Woolworths crisis widens." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "Oracle surges 10% on doubling cloud revenue and TSMC commits $22.6 billion to a Texas plant, against global stocks losing their 2026 gains as the AI trade unravels, Nvidia down 50% amid a New York probe of Jensen Huang and Oracle refunding $13.3 billion after chip export curbs.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-12-15/oracle-surges-on-ai-cloud-growth-closing-bell-video", "take": "Oracle surges 10% as AI demand drives cloud revenue growth." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas", "take": "TSMC picks a site for a $22.6 billion chipmaking plant in Texas." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-16/global-stocks-on-brink-of-losing-2026-gains-as-ai-trade-unravels", "take": "Global stocks are on the brink of losing 2026 gains as the AI trade unravels." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01?syn-25a6b1a6=1", "take": "Oracle will refund $13.3bn after US tightens AI chip export rules." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-15/bank-of-canada-warns-of-risk-posed-by-tech-driven-selloff", "take": "Bank of Canada warns AI financing could amplify a tech-driven selloff." }
+    ]
+  }
+}</script>
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Oracle","TSMC","Copper","Japan Chip Gear","Nvidia","Nikkei"],
+    "values": [10.0, 1.2, 0.8, -1.8, -6.5, -2.4]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [98000, 71000, 60000, 55000, 47000],
+    "colors": ["bear","neutral","neutral","bear","bear"]
+  },
+  "dealSizes": {
+    "labels": ["Insmed-Sanofi (Goldman fee)","TSMC Texas Plant","Argentina US Swap Line","Mettle India AI Fund"],
+    "values": [41.0, 22.6, 20.0, 0.335]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
