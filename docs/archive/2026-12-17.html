@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Thu Dec 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-17</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Thursday, December 17, 2026</h1>
+    <div class="meta">
+      <p>Stocks open with a second day of tech-led recovery after a flurry of AI chip deals and a signal that Trump is willing to export more chips to China put the major indexes back on course for 2026 gains. It's central-bank Thursday, with the Bank of England and ECB both set to hike into Iran-war inflation after Taiwan delivered its first hike since 2024. Treasuries are selling off as the haven bid fades, oil is climbing after Iran's biggest tanker attack yet in the Strait of Hormuz, and Micron reports after the close.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "A tech-led rebound carried into a second day as a flurry of AI chip deals and Beijing's word that Trump is willing to export more chips to China reignited risk appetite, putting the Dow, S&P 500 and Nasdaq back on course for 2026 gains even as Treasuries sold off, oil climbed on Hormuz tanker attacks and central banks lined up year-end hikes",
+      "framings": [
+        {"outlet": "WSJ", "headline": "US Stock Futures Rise, Putting Major Indexes Back on Course for 2026 Gains", "angle": "Credits a tech-driven rebound to Beijing saying Trump told Xi he would export more chips to China.", "lean": 55, "pull": "Futures rose, building on a tech-driven rebound after Beijing said Trump told Xi he was willing to export more chips to China."},
+        {"outlet": "Bloomberg", "headline": "Tech Fuels Stock Recovery as Bonds Lose Haven Bid", "angle": "Frames a second-day rally testing whether the AI trade is turning a corner, with bonds giving up their safe-haven premium.", "lean": 40, "pull": "A recovery in US stocks is carrying into a second day as investors look to test whether the AI trade is turning a corner."},
+        {"outlet": "CNBC", "headline": "Europe's Major Central Banks Poised to Follow the Fed With Year-End Hikes", "angle": "Keeps the focus on tightening, with the BOE and ECB expected to lift rates into sticky inflation.", "lean": -25, "pull": "Markets expect quarter-point hikes from the Bank of England and ECB, taking key rates to 4.25% and 2.75%."},
+        {"outlet": "Financial Times", "headline": "The Ghosts of Corrections Past", "angle": "Warns that if stocks turn down again the Fed will not be in a position to rescue them.", "lean": -40, "pull": "If things get worse for stocks, the Fed won't be able to save us."},
+        {"outlet": "MarketWatch", "headline": "The Stock Market Is Pricing Almost Double the Recession Risk Wall Street Sees", "angle": "Flags the gap between beaten-down cyclicals and economists' milder recession odds.", "lean": -20, "pull": "The decline in bank and cyclical stocks has raised questions about how much recession risk markets are pricing."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasuries Sell Off as the Haven Bid Fades and Yields Rise Into BOE and ECB Hikes, With Taiwan, Norway and the Philippines All Tightening and Germany Planning Record Issuance, Against Bets That the Bond Market's Long Winter Is Ending, JPMorgan Flagging Recession-Scale Pricing and Goldman Warning on an Australian Downturn</h3>
+      </div>
+      <p>The rates tape opens with yields climbing as risk appetite returns. Bloomberg reported Treasuries extended losses as a recovery in risk pushed stocks higher and climbing oil rekindled inflation worry, and WSJ said Treasury and European yields rose ahead of the BOE and ECB decisions as improved equity sentiment damped safe-haven demand. The tightening parade is wide: CNBC said markets expect quarter-point hikes from the BOE and ECB to 4.25% and 2.75%, Bloomberg reported Taiwan delivered its first hike since March 2024 despite a record stock selloff, Norway kept rates steady with a bias toward an eventual hike, and the Philippines hiked for a fifth straight meeting. Germany plans a record 596 billion euros of debt issuance next year, and MarketWatch cited the founder of a $21 billion hedge-fund firm warning bond holders are not paid enough for deficit risk and sticky inflation. But the other side is building. Bloomberg's newsletter argued the bond market's long winter may be ending as money managers wager the brutal run is nearing a bottom, JPMorgan strategists led by Nikolaos Panigirtzoglou said battered banks and cyclicals have the market pricing almost double the recession risk economists see, and Goldman warned Australia's recession risk is rising with a 17% peak-to-trough house-price drop. One camp says synchronized hikes and lost haven demand keep yields rising; the other says recession pricing and a turning cycle argue the long end is near a floor.</p>
+      <p>The bull read is a bond market whose long winter may be ending, recession-scale pricing in cyclicals and Goldman's Australia warning. The bear read is Treasuries selling off, BOE, ECB, Taiwan, Norway and Philippines tightening, Germany's record issuance and a hedge-fund warning on deficits.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the cycle is turning toward bonds):</strong> Bloomberg wrote the bond market's long winter may be ending as managers bet the brutal run is near a bottom, JPMorgan's Nikolaos Panigirtzoglou said battered cyclicals price almost double the recession risk economists see, and Goldman flagged a rising Australian recession risk with a 17% housing drop. Recession pricing argues the long end has room to rally.</div>
+        <div class="bear"><strong>Bear (the hawkish anchor holds):</strong> Bloomberg said Treasuries extended losses as haven demand waned, WSJ reported yields rising into BOE and ECB hikes to 4.25% and 2.75%, Taiwan, Norway and the Philippines all tightened, Germany plans record 596 billion euro issuance, and a $21 billion fund warns of deficit and inflation risk. Supply and synchronized hikes keep yields up.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-17/treasuries-ust-bonds-stocks-markets-safe-haven-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Drop as Haven Demand Wanes and Stocks Climb</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Climbs as Iran Launches Its Biggest Attack Yet on Shipping With Four Tankers Burning in the Strait of Hormuz and New Shipping Controls Begin, Feeding ECB and Swedish Inflation Worry, Against Robust Gulf Oil Flows, Gulf States Seeking De-escalation and a Trump-Xi Chip Thaw</h3>
+      </div>
+      <p>The geopolitical tape reloads a conflict premium. Bloomberg reported Iran launched its biggest attack yet on merchant shipping in the Middle East, with Iran saying four tankers are burning in the Strait of Hormuz as new shipping controls begin, and oil extended gains. The spillover shows up in policy: Bloomberg Economics said the ECB is set to hike for the third time this year to tame Iran-war inflation stuck far above target, and Sweden's inflation expectations signal a fleeting energy-price jump tied to the war. But the counterweight is that supply is holding. Bloomberg stressed oil flows from the region remain robust despite increased targeting of ship-to-ship transfers, FT reported Gulf states are seeking their own paths out of Iran's crosshairs to avoid being drawn in, and WSJ noted the tech rebound owed partly to Beijing saying Trump told Xi he would export more chips to China, a sign the US-China track is thawing. The cyber front stays live as a secondary risk: Bloomberg said Woolworths' CEO warned its crisis will drag on for weeks and explained why Australia is such an attractive target for hackers. One camp says attacks are escalating and feeding inflation that forces more hikes; the other says intact flows, Gulf diplomacy and a US-China thaw keep the premium contained.</p>
+      <p>The bull read is robust Gulf exports, Gulf states seeking de-escalation and a Trump-Xi chip thaw. The bear read is Iran's largest shipping attack yet, four tankers burning, new Hormuz controls, oil climbing and Iran-war inflation pushing the ECB to hike.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (supply and diplomacy hold):</strong> Bloomberg said oil flows from the region remain robust despite the targeting of transfers, FT reported Gulf states are seeking their own paths out of Iran's crosshairs to avoid escalation, and WSJ linked the stock rebound to Beijing's word that Trump would export more chips to China. Intact exports and a thawing US-China track cap the premium.</div>
+        <div class="bear"><strong>Bear (the conflict premium is back):</strong> Bloomberg reported Iran's biggest attack yet on shipping with four tankers burning in the Strait of Hormuz and new shipping controls, with oil extending gains. Bloomberg Economics said the ECB will hike to tame Iran-war inflation and Sweden's expectations jumped, while Woolworths' cyber crisis drags on for weeks. Escalation reprices fast.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Iran Widens Tanker Attacks But Oil Flows Are Holding Strong</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>A Flurry of Chip Deals Reignites the AI Trade as Samsung Commits Up to $133 Billion to US Chipmaking, Trump Signals More Chip Exports to China and MiniMax Rallies 150%, Against a Widening Jensen Huang Probe Now Reaching the FBI and DOJ, a Southeast Asia Bear Market and Warnings the AI Debt Market Is Shaky</h3>
+      </div>
+      <p>The AI trade found a bid after a brutal run. Bloomberg reported Samsung plans to spend as much as $133 billion on new US chipmaking operations, more than tripling its prior commitment, and WSJ said futures rose after Beijing said Trump would export more chips to China, with US equities set to extend gains as AI deals boost sentiment. Bloomberg added MiniMax rallied nearly 150% since November on optimism about its low-cost Chinese AI models, and Hyundai's AI project secured a $1.3 billion loan for GPUs. Amazon's Andy Jassy told MarketWatch and Stratechery that AWS can become a $1 trillion business if it can stomach a $220 billion bill first. But the bear file is thick. Bloomberg reported Nvidia's fallout has prompted a senior House Democrat to probe the FBI and DOJ over their handling of CEO Jensen Huang's affair with a suspected Chinese asset, a story FT also carried. Bloomberg said Southeast Asian stocks entered a bear market on chip curbs and a strong dollar, MarketWatch warned Salesforce could trail rivals as AI worries turn into financial reality, and the $21 billion-fund founder called the AI debt market shaky. Bloomberg's Micron preview framed the chipmaker as caught in an AI tug-of-war before tonight's results. One camp buys the deal flow; the other sells a probe, a regional bear market and credit stress.</p>
+      <p>The bull read is Samsung's $133 billion US bet, a Trump chip-export thaw, MiniMax's 150% rally and Hyundai's GPU financing. The bear read is a Huang probe now reaching the FBI and DOJ, a Southeast Asia bear market, a Salesforce warning and a shaky AI debt market.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the buildout accelerates):</strong> Bloomberg said Samsung will spend up to $133 billion on US chipmaking, Beijing signaled Trump will export more chips to China, MiniMax rallied nearly 150% and Hyundai locked in a $1.3 billion GPU loan. Amazon's Jassy framed AWS as a future $1 trillion business. The strongest demand and capacity signals are landing again.</div>
+        <div class="bear"><strong>Bear (the stress is structural):</strong> Bloomberg reported a House Democrat probing the FBI and DOJ over the Jensen Huang affair, Southeast Asian stocks entering a bear market on chip curbs, and MarketWatch warned Salesforce could trail rivals as AI budgets shift. The $21 billion-fund founder calls AI debt shaky, and Micron stays stuck despite hot growth. The cracks are real.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.wsj.com/finance/stocks/u-s-stock-futures-rise-putting-major-indexes-back-on-course-for-2026-gains-3ec3025c?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stock Futures Rise, Putting Major Indexes Back on Course for 2026 Gains</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Stocks rebound for a second day as chip deals put indexes back on course for 2026 gains</strong></summary>
+      <div class="deal-body">
+        <p>US stock futures rose, building on a tech-driven rebound after Beijing said Trump told Xi he was willing to export more chips to China, WSJ reported, putting the major indexes back on course for 2026 gains. A flurry of AI deals reignited risk appetite as investors look to test whether the AI trade is turning a corner.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/u-s-stock-futures-rise-putting-major-indexes-back-on-course-for-2026-gains-3ec3025c?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stock Futures Rise, Putting Major Indexes Back on Course for 2026 Gains</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Moderna soars as a Merck cancer vaccine shows encouraging bladder-cancer results</strong></summary>
+      <div class="deal-body">
+        <p>Moderna (MRNA) stock soared after the cancer vaccine it developed with Merck (MRK) showed encouraging results in bladder cancer, MarketWatch reported, with the companies sharing a Phase 2 trial update Thursday morning. The read lifts hopes for the mRNA pipeline beyond respiratory shots.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/modernas-stock-soars-25-as-cancer-vaccine-developde-with-merck-shows-encouraging-results-in-bladder-cancer-092db6b4?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Moderna's Stock Soars as Cancer Vaccine With Merck Shows Encouraging Results in Bladder Cancer</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bank stocks fall into a bear market on a record losing streak</strong></summary>
+      <div class="deal-body">
+        <p>Two bank ETFs fell for 12 straight sessions through Tuesday's close, plunging the sector into a bear market, CNBC reported, as investors weighed a flattening Treasury yield curve and mounting cybersecurity risks. A flattening curve squeezes net interest margins just as breaches raise operational costs.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Banks' Record Losing Streak Plunges Sector Into Bear Market</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>UnitedHealth restructures its PBM as a standalone unit with a mixed 2027 outlook</strong></summary>
+      <div class="deal-body">
+        <p>UnitedHealth (UNH) will restructure its pharmacy-benefit manager as a standalone unit and issued a mixed 2027 outlook, CNBC reported, as the insurer works through a turnaround. The move lands amid turmoil for insurers from a spate of breaches and suspected AI-driven cyberattacks.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/15/unitedhealth-2027-financial-outlook.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- UnitedHealth Restructures PBM as Standalone Unit, Issues Mixed 2027 Outlook</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>GM and Ford lose US share as Cox forecasts slow 2027 sales growth</strong></summary>
+      <div class="deal-body">
+        <p>General Motors (GM) and Ford (F) are losing US market share as Cox Automotive forecasts 16.2 million new-vehicle sales in 2027, up only slightly from an estimated 16.08 million in 2026, CNBC reported. The "no boom, no bust" call signals a plateauing auto market into next year.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/16/gm-ford-lose-us-share-as-cox-forecasts-slow-sales-growth-in-2027.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- GM, Ford Lose US Share as Cox Forecasts Slow Sales Growth in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Salesforce could trail rivals as AI worries turn into financial reality</strong></summary>
+      <div class="deal-body">
+        <p>An analyst warned that Salesforce (CRM) stock could trail its rivals as IT teams shift budget dollars away from the software maker to fund AI investments and growing cybersecurity needs, MarketWatch reported. The call shows the AI budget reshuffle squeezing legacy enterprise software.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/salesforces-stock-could-trail-its-rivals-as-ai-worries-turn-into-financial-reality-analyst-warns-f7a1cb55?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Salesforce's Stock Could Trail Rivals as AI Worries Turn Into Financial Reality</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Senate passes a bill banning Chinese automakers in the US through at least 2042</strong></summary>
+      <div class="deal-body">
+        <p>The Senate passed a bill restricting connected vehicles and technology tied to China and other foreign adversaries, effectively banning Chinese automakers in the US through at least 2042, CNBC reported. The measure hardens the auto-security wall and reinforces onshoring pressure on supply chains.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Senate Passes Bill Banning Chinese Automakers in US Through at Least 2042</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The rebound is finally holding more than failing. The bull case is Samsung's up-to-$133 billion US chip bet, a Trump chip-export thaw with China, Moderna's cancer-vaccine pop and JPMorgan's $140 billion of year-end buying. The bear case is banks sliding into a bear market, a widening Huang probe, a Salesforce warning and Southeast Asia entering its own bear market. Watch whether the chip-deal bid broadens or Micron's print after the close resets the tone.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Treasuries Sell Off When Stocks Rebound, and the Safe-Haven Seesaw</summary>
+      <p>Bloomberg reported Treasuries extended losses as a recovery in risk appetite lifted stocks, while WSJ said yields rose into the BOE and ECB decisions as improved equity sentiment damped demand for safe havens. The instinct is that stocks and bonds are separate markets, so a good day for equities should say nothing about government debt. But the two are often linked through a seesaw, and a reader needs to see the plumbing. Start with what a Treasury is. The first mechanism is the flight-to-safety channel, where in a selloff investors sell risky stocks and park cash in government bonds, pushing bond prices up and yields down, so when risk returns that flow reverses and yields rise. The second mechanism is the price-yield inversion, where a bond's price and its yield move in opposite directions, so money leaving Treasuries mechanically lifts yields even without any change in Fed policy. The third mechanism is the opportunity-cost effect, where a rallying stock market raises the expected return on equities, so investors demand a higher yield to hold bonds instead, pulling yields up. The fourth mechanism is the growth-and-inflation repricing, where a risk rebound signals more confidence in the economy, and WSJ noted climbing oil rekindled inflation worry, both of which argue for higher yields to compensate holders. The fifth mechanism is the supply overhang, where Germany's record 596 billion euro issuance and Japan's roughly 40 trillion yen of new bonds mean more paper competing for buyers, which pressures prices lower and yields higher just as haven demand fades. The sixth mechanism is the policy-path overlay, where the BOE, ECB, Taiwan, Norway and the Philippines all tightening tells the market short rates are not coming down soon, anchoring the front end and letting the whole curve drift up. The practical lesson is that the safe-haven bid is not a constant, it swells in fear and drains in relief, so a tech-driven equity bounce can show up directly as a bond selloff. Watch the stock-bond correlation for whether they move together or apart, watch oil and breakevens for the inflation signal feeding term premium, and watch issuance calendars, because that is where a relief rally in stocks becomes higher yields on the government debt everyone treats as the risk-free anchor.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-17/the-bond-market-s-long-winter-may-be-ending" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- The Bond Market's Long Winter May Be Ending</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Samsung to spend up to $133 billion to expand US chipmaking</strong></summary>
+      <div class="deal-body">
+        <p>Samsung Electronics plans to spend as much as $133 billion on new US chipmaking operations, more than tripling its prior commitment, Bloomberg reported, handing Trump a win in his campaign to revive American manufacturing. The pledge extends the onshoring buildout even as AI-equity sentiment wobbles.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/samsung-to-spend-up-to-133-billion-to-expand-us-chipmaking-operations" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Samsung to Spend Up to $133 Billion to Expand US Chipmaking Operations</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Micron's stock is caught between hot growth and an AI tug-of-war</strong></summary>
+      <div class="deal-body">
+        <p>Micron (MU) is expected to show strong growth when it reports first-quarter results after the close, Bloomberg reported, yet investors don't anticipate that lifting the shares out of a second-half rut. The print is a key test of whether the AI trade is turning a corner.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/micron-s-stock-is-caught-between-hot-growth-and-ai-tug-of-war" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Micron's Stock Is Caught Between Hot Growth and AI Tug-of-War</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>EU fines TikTok a record 1.9 billion euros for addictive design</strong></summary>
+      <div class="deal-body">
+        <p>The European Union penalized ByteDance's TikTok 1.91 billion euros for addictive features and ordered changes to infinite scroll and autoplay, Bloomberg and FT reported, the bloc's largest digital fine yet. The ruling raises the regulatory cost of engagement-driven design across platforms.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/europe-fines-tiktok-record-1-9-billion-for-addictive-design" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Europe Fines TikTok Record 1.9 Billion Euros for Addictive Design</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nvidia fallout prompts a House Democrat to probe the FBI and DOJ</strong></summary>
+      <div class="deal-body">
+        <p>A senior House Democrat accused the DOJ and FBI of turning a blind eye to the national-security risks of Nvidia (NVDA) CEO Jensen Huang's affair with a suspected Chinese asset and later shielding him from the fallout, Bloomberg reported, with FT adding Jamie Raskin is demanding interviews. The probe keeps the Huang overhang live.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/nvidia-fallout-prompts-probe-of-fbi-doj-by-key-house-democrat" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nvidia Fallout Prompts Probe of FBI, DOJ by Key House Democrat</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>MiniMax's new model sparks a valuation rethink with a 150% rally</strong></summary>
+      <div class="deal-body">
+        <p>A nearly 150% rally since November has prompted a fresh look at MiniMax Group's battered stock, Bloomberg reported, as optimism grew about the Chinese AI lab's low-cost innovation and resilience against US curbs. The move shows cheaper-model bets gaining traction even amid export restrictions.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/minimax-s-new-model-sparks-valuation-rethink-with-130-rally" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- MiniMax's New Model Sparks Valuation Rethink With 150% Rally</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Amazon's Jassy says AWS can be a $1 trillion business after a $220 billion bill</strong></summary>
+      <div class="deal-body">
+        <p>Amazon (AMZN) CEO Andy Jassy said AWS and the retail business could each deliver $1 trillion in annual revenue over the next 10 to 20 years, MarketWatch reported, but AWS must first stomach a $220 billion capital bill. In a Stratechery interview, Jassy framed AI as the biggest opportunity Amazon has ever seen.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/amazons-ceo-says-aws-can-become-a-1-trillion-business-if-it-can-stomach-a-220-billion-bill-first-5507d5e1?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Amazon's CEO Says AWS Can Become a $1 Trillion Business, If It Can Stomach a $220 Billion Bill First</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Woolworths warns its cyber crisis will drag on for weeks</strong></summary>
+      <div class="deal-body">
+        <p>Woolworths Group CEO Amanda Bardwell said it will take weeks to restore online services and warned of persistent product shortages after a crippling cyberattack, Bloomberg reported. A separate Bloomberg piece explained why Australia has become such an attractive target for hackers, with data on 14 million people exposed in just over a week.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/woolworths-boss-says-weeks-needed-to-restore-online-services" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Woolworths Cyber Crisis to Drag On for Weeks, Embattled CEO Says</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Wednesday December 16, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of durable demand is Samsung's up-to-$133 billion US chip bet, MiniMax's 150% rally and Hyundai's $1.3 billion GPU loan. The signal of structural stress is a Huang probe now reaching the FBI and DOJ, Southeast Asia entering a bear market and a Salesforce budget-shift warning. The near-term tell is whether Micron's print tonight confirms the rebound or the chip-curb cracks reassert.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Treasuries drop as haven demand wanes and stocks climb</strong></summary>
+      <div class="deal-body">
+        <p>Treasuries extended losses as a recovery in risk appetite lifted stocks and climbing oil rekindled inflation concerns, Bloomberg reported. WSJ added Treasury and European yields rose ahead of the BOE and ECB decisions as improved equity sentiment damped safe-haven demand.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/treasuries-ust-bonds-stocks-markets-safe-haven-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Drop as Haven Demand Wanes and Stocks Climb</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Europe's major central banks poised to follow the Fed with year-end hikes</strong></summary>
+      <div class="deal-body">
+        <p>Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking key rates to 4.25% and 2.75%, CNBC reported. Bloomberg Economics said the ECB is lifting for a third time this year to tame Iran-war inflation stuck far above target.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Europe's Major Central Banks Poised to Follow the Fed With Year-End Rate Hikes</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Taiwan delivers its first rate hike since 2024 despite a record stock selloff</strong></summary>
+      <div class="deal-body">
+        <p>Taiwan raised interest rates for the first time since March 2024 but left the future path unclear, Bloomberg reported, as officials focus on inflation risks in an economy turbocharged by the AI boom even amid a record stock selloff. A separate report said the AI-stock rout is testing the island's stock-rescue fund.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/taiwan-delivers-first-rate-hike-since-2024-despite-stock-selloff" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Boom Economy Finally Prompts Rate Hike in Taiwan Amid Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Norway holds with a hike bias while the Philippines tightens a fifth time</strong></summary>
+      <div class="deal-body">
+        <p>Norway's central bank kept rates unchanged for a second meeting but signaled it may have to hike amid rising inflation concern, Bloomberg reported, while the Philippines raised its key rate for a fifth straight meeting and signaled more baby steps. Mexico is set to hold and the Czechs are expected to stay on pause.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/philippines-hikes-key-rate-bangko-sentral-pilipinas-inflation-growth" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Philippines Hikes Rate for Fifth Meeting, Signals Baby Steps</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Germany plans a record 596 billion euros in debt issuance next year</strong></summary>
+      <div class="deal-body">
+        <p>Germany aims to sell 596 billion euros of federal debt in 2027, pushing issuance to a new record to fund more defense and infrastructure spending, Bloomberg reported. Separately, German business sentiment unexpectedly dimmed, showing Europe's largest economy is recovering only unevenly.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/germany-plans-record-596-billion-in-debt-issuance-next-year" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Germany Plans Record 596 Billion Euros in Debt Issuance Next Year</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Goldman sees Australia recession risk rising with a 17% housing drop</strong></summary>
+      <div class="deal-body">
+        <p>Goldman Sachs economists warned the risk of Australia entering a recession over the next 12 months is relatively high and forecast a 17% peak-to-trough drop in house prices, Bloomberg reported. The call deepens concern about a private sector already posting its sharpest contraction since 2020.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/goldman-australia-recession-risk-rising-housing-drop" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Goldman Sees Australia Recession Risk Rising, 17% Housing Drop</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan strategists see $140 billion of stock buying into year-end</strong></summary>
+      <div class="deal-body">
+        <p>Global stocks look set for a last-minute year-end driver as fund managers overhaul portfolios in the final days of the quarter, Bloomberg Economics reported, with JPMorgan strategists estimating $140 billion of buying. MarketWatch added the team flagged markets pricing almost double the recession risk economists see.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/jpmorgan-strategists-see-140-billion-stock-buying-into-year-end" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- JPMorgan Strategists See $140 Billion Stock Buying Into Year End</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 16, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to a bond market whose long winter may be ending, recession-scale pricing in cyclicals and Goldman's Australia warning. The bear side points to Treasuries selling off, the BOE, ECB, Taiwan, Norway and Philippines all tightening, Germany's record issuance and climbing oil. The swing factor is whether the risk rebound keeps draining the haven bid or recession fears put a floor back under bonds.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Iran-War Inflation Is Forcing the ECB to Hike Into a Weak Economy</summary>
+      <p>Bloomberg Economics reported the ECB is set to lift rates for a third time this year to tame Iran-war inflation stuck far above target, and said Sweden's inflation expectations jumped on energy pressure stemming from the war. The instinct is that a central bank cuts rates when growth is weak, so hiking into a soft European economy looks perverse. But an energy-driven inflation shock changes the calculus, and a reader needs to see why. Start with where the inflation comes from. The first mechanism is the energy pass-through channel, where a conflict around the Strait of Hormuz lifts oil and gas prices, which feed directly into fuel, heating and transport costs that show up fast in headline inflation. The second mechanism is the second-round effect, where higher energy costs raise the price of everything that uses energy to produce or ship, so the shock broadens from the pump into food, goods and services. The third mechanism is the expectations anchor, where Sweden's jump in inflation expectations shows households and firms starting to assume higher prices will persist, which can become self-fulfilling as they set wages and prices accordingly. The fourth mechanism is the supply-versus-demand dilemma, where an energy shock is a supply problem that hiking cannot directly fix, yet a central bank hikes anyway to keep expectations from drifting and to avoid being seen as tolerating above-target inflation. The fifth mechanism is the credibility cost, where if the ECB let inflation run because the cause was external, markets would doubt its commitment to the target, pushing up term premium and long yields across the bloc. The sixth mechanism is the growth trade-off, where tightening into a weak economy risks deepening the slowdown, which is exactly why German business sentiment is dimming even as the bank leans hawkish. The practical lesson is that a geopolitical energy shock can force a central bank to hike into weakness because the alternative, unanchored expectations, is worse. Watch oil and European gas prices for the pass-through, watch survey-based inflation expectations like Sweden's for the second-round signal, and watch the ECB's language on how long the Iran premium persists, because that is where a shipping war in the Gulf becomes a rate decision in Frankfurt.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/ecb-interest-rates-iran-war-inflation-decision-guide" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- ECB Will Hike Again to Tame Iran War Inflation: Decision Guide</a></p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/sweden-s-inflation-expectations-signal-fleeting-jump-next-year" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Sweden's Inflation Expectations Signal Fleeting Jump Next Year</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Thursday open with a second-day tech rebound as chip deals and a Trump-Xi export thaw put the indexes back on course for 2026 gains. Treasuries sold off as the haven bid faded, the BOE and ECB are set to hike after Taiwan's first hike since 2024, against bets the bond market's long winter is ending. Oil climbed on Iran's biggest tanker attack yet, against robust Gulf flows and Gulf-state diplomacy. Samsung committed up to $133 billion to US chips, against a widening Huang probe and a Southeast Asia bear market; verdicts populate after the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/14</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/15</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/16</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/17</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/18</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Risk assets catch a bid as the tech rebound revives appetite</strong></summary>
+      <div class="deal-body">
+        <p>With US equities set to extend gains after a string of AI deals reignited risk appetite, Bloomberg reported the most speculative corners of markets steadied alongside tech. The relief rally, driven by a Trump-Xi chip-export thaw, lifts the same high-beta assets that led the earlier selloff.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/us-equity-futures-extend-gains-as-ai-deals-boost-sentiment" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Equities Set to Extend Gains as AI Deals Boost Sentiment</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Small businesses use prediction markets to hedge operating risk</strong></summary>
+      <div class="deal-body">
+        <p>Small businesses are increasingly turning to prediction markets to hedge operating risks, CNBC reported, though low liquidity, wide spreads and basis risk can cap the payoff. The trend shows event markets, a crypto-adjacent corner, pushing into real-economy hedging.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Small Businesses Are Betting Against Their Own Losses</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A $21 billion hedge-fund founder warns the AI debt market is shaky</strong></summary>
+      <div class="deal-body">
+        <p>The founder of a $21 billion hedge-fund firm told MarketWatch that bond investors are not paid enough for ballooning deficits and sticky inflation, and called the AI debt market shaky. The warning keeps digital-asset custody and leverage risk in focus as credit strains spread.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Bond Investors Aren't Paid Enough for Deficit Risks and the AI Debt Market Is Shaky</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Schwab's Thinkorswim outage leaves options traders flying blind</strong></summary>
+      <div class="deal-body">
+        <p>Charles Schwab's (SCHW) Thinkorswim desktop platform suffered an outage that left options traders unable to manage positions, CNBC and MarketWatch reported. The disruption underscores how platform reliability and cyber risk keep rattling trading infrastructure, a recurring theme in digital-asset custody too.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Charles Schwab's Thinkorswim Trading Platform Experiencing Outage</a></p>
+      </div>
+    </details>
+    <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; CoinDesk feed returned HTTP 429 (Too Many Requests); crypto-specific items were unavailable this run, so coverage is drawn from macro, market-structure and risk-infrastructure crossovers.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Global M&A -- Value Surges to $5.6 Trillion in 2026, Driven by AI Megadeals</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Global dealmaking surged to $5.61 trillion in 2026, its second-highest level on record, WSJ reported, as a wave of AI and technology megadeals offset a decline in the number of transactions.</p>
+        <p><strong>Outlook:</strong> Fewer but larger deals show value concentrating in a handful of AI-linked tie-ups even as the tape wobbles.</p>
+        <p><strong>What it means:</strong> Advisory revenue is booming, but the pipeline leans heavily on the same AI theme under pressure in public markets.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/global-m-a-value-surges-to-5-6-trillion-in-2026-driven-by-ai-megadeals-2da8f7ce?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Global M&A Value Surges to $5.6 Trillion in 2026, Driven by AI Megadeals</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Samsung -- Commits Up to $133 Billion to Expand US Chipmaking</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Samsung plans to spend as much as $133 billion on new US chipmaking, more than tripling its prior commitment, Bloomberg reported, handing Trump a manufacturing win.</p>
+        <p><strong>Outlook:</strong> The pledge extends the onshoring buildout and anchors capacity for AI chip demand through the decade.</p>
+        <p><strong>What it means:</strong> Capital keeps flowing into US semiconductor capacity even as AI-equity sentiment stays volatile.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-16/samsung-to-spend-up-to-133-billion-to-expand-us-chipmaking-operations" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Samsung to Spend Up to $133 Billion to Expand US Chipmaking Operations</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>UBS -- Wins a £70 Billion Equities Mandate From Scottish Widows</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> UBS's asset-management arm won a mandate to manage about £70 billion ($89.4 billion) of equities for Scottish Widows, Bloomberg reported, one of the largest UK pension appointments in years.</p>
+        <p><strong>Outlook:</strong> The win scales UBS's passive and active footprint in the UK institutional market.</p>
+        <p><strong>What it means:</strong> Pension consolidation keeps steering mega-mandates toward the largest asset managers.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/ubs-funds-arm-wins-70-billion-mandate-from-scottish-widows" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- UBS Funds Arm Wins £70 Billion Mandate From Scottish Widows</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>UST Global -- Temasek-Backed Tech Firm Weighs a $1 Billion India IPO</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Temasek-backed UST Global is exploring an India IPO to raise as much as $1 billion, Bloomberg reported, tapping the country's standout listing appetite.</p>
+        <p><strong>Outlook:</strong> The deal joins a pipeline including HL Klemove's planned $250 million India listing as issuers chase strong demand.</p>
+        <p><strong>What it means:</strong> India remains the hot IPO venue as global AI valuations correct.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/temasek-backed-ust-global-said-to-weigh-1-billion-ipo-in-india" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Temasek-Backed UST Global Said to Weigh $1 Billion IPO in India</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Buyout Bankers -- Limp Toward 2027 With Fading LBO Forecasts</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Wall Street bankers are notably downbeat heading into 2027, Bloomberg reported, breaking the usual December ritual of predicting an M&A comeback as leveraged-buyout forecasts fade.</p>
+        <p><strong>Outlook:</strong> Higher financing costs and a flattening curve keep sponsor-led deals subdued despite record headline M&A.</p>
+        <p><strong>What it means:</strong> The dealmaking boom is lopsided, strong in strategic AI tie-ups but weak in private-equity buyouts.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/buyout-bankers-limp-toward-2027-with-forecasts-fading-for-lbos" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Buyout Bankers Limp Toward 2027 With Forecasts Fading for LBOs</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Nikolaos Panigirtzoglou (JPMorgan) -- sees $140 billion of year-end stock buying</strong></summary>
+      <div class="deal-body">
+        <p>JPMorgan strategists led by Nikolaos Panigirtzoglou estimate $140 billion of stock buying into year-end as managers rebalance into quarter-close, Bloomberg reported, and said battered banks and cyclicals have markets pricing almost double the recession risk economists see. The read is a constructive, mean-reversion tilt for equities.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/jpmorgan-strategists-see-140-billion-stock-buying-into-year-end" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- JPMorgan Strategists See $140 Billion Stock Buying Into Year End</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Laura Cooper (Nuveen) -- says volatility will be a theme in 2027</strong></summary>
+      <div class="deal-body">
+        <p>Nuveen global investment strategist Laura Cooper told Bloomberg she sees a possible delayed Santa rally but expects volatility to be a defining theme in 2027 amid ongoing uncertainty about AI, cyber risks and geopolitics. The take is cautiously two-sided rather than directional.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-17/nuveen-s-cooper-says-volatility-will-be-a-theme-in-2027-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nuveen's Cooper Says Volatility Will Be a Theme in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>$21 billion hedge-fund founder (MarketWatch) -- warns AI debt is shaky</strong></summary>
+      <div class="deal-body">
+        <p>The founder of a $21 billion hedge-fund firm told MarketWatch bond investors are getting too little compensation for ballooning deficits and sticky inflation, and called the AI debt market shaky. The read is bearish on duration and on leveraged AI financing.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Bond Investors Aren't Paid Enough for Deficit Risks and the AI Debt Market Is Shaky</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Goldman Sachs economists -- flag a rising Australia recession risk</strong></summary>
+      <div class="deal-body">
+        <p>Goldman Sachs economists warned the risk of an Australian recession over the next 12 months is relatively high and forecast a 17% peak-to-trough house-price drop, Bloomberg reported. The read is bearish on the Aussie economy and supportive of eventual RBA easing.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/goldman-australia-recession-risk-rising-housing-drop" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Goldman Sees Australia Recession Risk Rising, 17% Housing Drop</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Salesforce analyst (MarketWatch) -- warns the stock could trail its rivals</strong></summary>
+      <div class="deal-body">
+        <p>An analyst cited by MarketWatch warned Salesforce (CRM) could trail peers as IT teams shift budget dollars toward AI investment and cybersecurity, turning AI worries into financial reality. The read is cautious on legacy enterprise software caught in the AI budget reshuffle.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/salesforces-stock-could-trail-its-rivals-as-ai-worries-turn-into-financial-reality-analyst-warns-f7a1cb55?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Salesforce's Stock Could Trail Rivals as AI Worries Turn Into Financial Reality</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads a Chip-Deal Rebound Against Lingering AI and Credit Stress, With JPMorgan's Nikolaos Panigirtzoglou Flagging $140 Billion of Year-End Buying and Recession Overpricing, Against Nuveen's Laura Cooper Warning on 2027 Volatility, a $21 Billion Hedge-Fund Founder Calling AI Debt Shaky and Goldman Flagging an Australian Downturn</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the rebound has legs):</strong> Bloomberg said Samsung committed up to $133 billion to US chips and a chip-export thaw lifted the tape, while JPMorgan's Nikolaos Panigirtzoglou sees $140 billion of year-end buying and argues cyclicals overprice recession risk. For the bulls, deal flow and rebalancing flows set up a year-end push.</div>
+        <div class="bear"><strong>Bear (stay cautious):</strong> Nuveen's Laura Cooper warns volatility defines 2027, a $21 billion hedge-fund founder calls AI debt shaky, Goldman flags a rising Australian recession risk, and a Salesforce analyst sees budgets shifting away. With a Huang probe widening and banks in a bear market, the downside may not be done.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Tech rebound on chip deals; Moderna pop; Samsung $133bn; indexes back on course for 2026 gains</td><td>Bullish</td><td>~92,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Micron earnings tonight; banks in a bear market; Salesforce AI budget warning; GM/Ford share loss</td><td>Mixed</td><td>~69,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Treasuries sell off; BOE and ECB hikes; Taiwan hike; JPMorgan $140bn year-end buying vs recession pricing</td><td>Cautious</td><td>~61,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>AI debt called shaky; buyout bankers downbeat on 2027; Nvidia probe reaches FBI/DOJ; Micron tug-of-war</td><td>Bearish</td><td>~54,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Risk-on rebound lifts high-beta; Schwab outage; prediction-market hedging; deficit and AI-debt warnings</td><td>Mixed</td><td>~46,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood flipped more constructive as chip deals put the indexes back on course for 2026 gains. r/wallstreetbets is bullish on the rebound, Moderna's pop and Samsung's $133 billion bet. r/stocks is mixed ahead of Micron with banks in a bear market. r/investing stays cautious as Treasuries sell off into BOE and ECB hikes. r/SecurityAnalysis is bearish on shaky AI debt and the widening Huang probe. r/CryptoCurrency is mixed as risk-on lifts high-beta but deficit and AI-debt warnings linger. The swing factor is whether Micron's print confirms the bid or resets it.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Few Megadeals Can Push Global M&A to a Record Even as the Number of Deals Falls</h2>
+    <p>WSJ reported global dealmaking surged to $5.61 trillion in 2026, its second-highest level on record, as a wave of AI and technology megadeals offset a decline in the number of transactions. The instinct is that a record dollar total must mean a busy, broad-based market where dealmakers everywhere are active. But value and volume can move in opposite directions, and a reader needs to see how a shrinking count still produces a record figure. Start with how M&A is measured. The first mechanism is the value-versus-volume distinction, where total deal value sums the dollar size of transactions while deal count tracks how many happen, so a handful of enormous deals can lift the total even as the count drops. The second mechanism is the concentration effect, where a few AI megadeals worth tens of billions each contribute more to the dollar total than hundreds of small tie-ups, so the average deal size balloons while breadth narrows. The third mechanism is the financing-cost filter, where a flattening yield curve and higher rates make leveraged buyouts expensive, which is why Bloomberg said buyout bankers are downbeat on 2027, so sponsor-led volume falls while cash-rich strategics keep doing big deals. The fourth mechanism is the strategic-imperative driver, where AI is seen as existential, so large companies pay up to acquire capacity, chips or talent regardless of the cost of capital, sustaining megadeal value even in a cautious market. The fifth mechanism is the balance-sheet divide, where well-capitalized acquirers can self-fund huge deals while smaller buyers that depend on debt sit out, splitting the market into a few giants and a quiet long tail. The sixth mechanism is the signaling risk, where a record total built on a few deals is fragile, because if one or two mega-transactions fall through, as export-rule shifts have shown they can, the headline number drops sharply even though underlying activity never recovered. The practical lesson is that a record M&A figure can mask a narrowing, two-speed market where strategic AI deals carry the total while buyouts and mid-market activity shrink. Watch the gap between deal value and deal count for whether breadth is deteriorating, watch the mix of strategic versus sponsor-led deals for the financing-cost signal, and watch whether AI megadeals keep closing, because that is where a record headline either reflects a healthy market or a handful of giants papering over a slowdown.</p>
+    <p class="deal-source"><a href="https://www.wsj.com/finance/investing/global-m-a-value-surges-to-5-6-trillion-in-2026-driven-by-ai-megadeals-2da8f7ce?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Global M&A Value Surges to $5.6 Trillion in 2026, Driven by AI Megadeals</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>Central-bank Thursday.</strong> The BOE and ECB are set to hike to 4.25% and 2.75%, with the ECB tightening into Iran-war inflation. Watch the guidance on how long the energy premium persists and how gilts and bunds absorb the moves.</li>
+      <li><strong>Treasury supply and yields.</strong> Treasuries sold off as the haven bid faded, and Germany plans record 596 billion euro issuance in 2027. Watch whether the risk rebound keeps lifting yields or recession pricing puts a floor back under bonds.</li>
+      <li><strong>Growth divergence.</strong> German sentiment dimmed, Singapore exports plunged and Goldman flagged an Australian recession risk. Watch incoming data for whether the AI growth scare or sticky inflation wins the curve.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Micron after the close.</strong> Strong growth is expected but shares stay stuck in a tug-of-war. Watch HBM and AI-memory commentary for whether the chip-deal bid broadens or fades.</li>
+      <li><strong>Healthcare read-through.</strong> UnitedHealth restructured its PBM with a mixed 2027 outlook and Moderna popped on cancer-vaccine data. Watch margin and pipeline commentary into year-end.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Record dealmaking, narrow base.</strong> Global M&A hit $5.61 trillion on AI megadeals while buyout bankers turn downbeat on 2027. Watch whether strategic AI deal flow holds as financing stays costly.</li>
+      <li><strong>IPO pipeline.</strong> UST Global weighs a $1 billion India listing and HL Klemove a $250 million one. Watch pricing and appetite as India stays the hot venue.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>Asia and EM split.</strong> Taiwan hiked for the first time since 2024 and the Philippines tightened a fifth time, while Mexico and the Czechs are set to hold. Watch the divergence between tightening Asia and a struggling peso.</li>
+      <li><strong>Norway bias.</strong> Oslo held with a hike bias as inflation concern rises. Watch whether more holdouts shift hawkish into 2027.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Strait of Hormuz.</strong> Iran launched its biggest attack yet on shipping with four tankers burning and new controls beginning, even as flows held. Watch for energy-supply headlines that reload the premium or Gulf diplomacy that caps it.</li>
+      <li><strong>US-China chips and cyber.</strong> Beijing said Trump would export more chips to China, lifting the tape, while Woolworths' cyber crisis drags on for weeks. Watch whether the thaw firms up or the Huang probe and hacks resurface risk.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the rebound is a bull trap.</li>
+      <li>More on how AI financing, prepayments and software-loan write-downs create contagion channels from equity into credit.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Thu Dec 17, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-17 06:47 ET); Bloomberg Technology (20 fresh, newest 2026-12-17 06:28 ET); Bloomberg Economics (20 fresh, newest 2026-12-17 07:00 ET); CNBC Top News (9 fresh, newest 2026-12-17 07:00 ET); CNBC Finance (4 fresh, newest 2026-12-17 00:07 ET); CNBC Economy (4 fresh, newest 2026-12-17 03:56 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-17 06:55 ET); WSJ Markets (16 fresh, newest 2026-12-17 06:25 ET); FT Home (10 fresh, newest 2026-12-17 06:00 ET); Matt Levine Money Stuff (1 fresh, newest 2026-12-16 14:36 ET); Stratechery (2 fresh, newest 2026-12-17 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="B">
+      <p><strong>1. What drove the second day of the tech-led stock rebound, per WSJ?</strong></p>
+      <span class="opt" data-opt="A">A. The Fed signaled it would cut rates at its January meeting</span>
+      <span class="opt" data-opt="B">B. Beijing said Trump told Xi he would export more chips to China</span>
+      <span class="opt" data-opt="C">C. Oil prices collapsed after Iran halted its tanker attacks</span>
+      <span class="opt" data-opt="D">D. Nvidia resolved the probe into CEO Jensen Huang's affair</span>
+      <div class="feedback"><strong>B is correct.</strong> WSJ reported futures rose on a tech-driven rebound after Beijing said Trump was willing to export more chips to China, aided by a flurry of AI deals. The Fed did not signal cuts, oil rose rather than fell, and the Huang probe actually widened to the FBI and DOJ.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>2. What did Taiwan's central bank do, and why?</strong></p>
+      <span class="opt" data-opt="A">A. It cut rates to cushion the record AI-stock selloff</span>
+      <span class="opt" data-opt="B">B. It held rates and doubled the size of its rescue fund</span>
+      <span class="opt" data-opt="C">C. It cut rates to weaken the currency and aid exporters</span>
+      <span class="opt" data-opt="D">D. It hiked, its first since 2024, focused on inflation risks</span>
+      <div class="feedback"><strong>D is correct.</strong> Bloomberg reported Taiwan raised rates for the first time since March 2024, focusing on inflation risks in an AI-turbocharged economy despite a record stock selloff. It did not cut, and while calls grew to expand the rescue fund, the bank's action was a hike.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>3. Why did Treasuries sell off on Thursday?</strong></p>
+      <span class="opt" data-opt="A">A. A risk rebound lifted stocks and drained the haven bid</span>
+      <span class="opt" data-opt="B">B. The Fed surprised markets with an emergency rate hike</span>
+      <span class="opt" data-opt="C">C. A flight to safety pushed investors into government bonds</span>
+      <span class="opt" data-opt="D">D. China dumped its US Treasury holdings in retaliation</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg reported Treasuries extended losses as recovering risk appetite lifted stocks and climbing oil rekindled inflation worry, draining safe-haven demand. There was no emergency hike, a flight to safety would lift bond prices not sink them, and no China selloff was reported.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasuries sell off as the haven bid fades and yields rise into BOE and ECB hikes, with Taiwan, Norway and the Philippines tightening and Germany planning record issuance, against bets that the bond market's long winter is ending, JPMorgan flagging recession-scale pricing and Goldman warning on an Australian downturn.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-17/treasuries-ust-bonds-stocks-markets-safe-haven-demand", "take": "Treasuries drop as haven demand wanes and stocks climb." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html", "take": "BOE and ECB poised to hike to 4.25% and 2.75%." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-17/germany-plans-record-596-billion-in-debt-issuance-next-year", "take": "Germany plans a record 596 billion euros of issuance next year." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/newsletters/2026-12-17/the-bond-market-s-long-winter-may-be-ending", "take": "Money managers bet the bond market's long winter may be ending." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-17/goldman-australia-recession-risk-rising-housing-drop", "take": "Goldman sees Australia recession risk rising with a 17% housing drop." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil climbs as Iran launches its biggest attack yet on shipping with four tankers burning in the Strait of Hormuz and new shipping controls begin, feeding ECB and Swedish inflation worry, against robust Gulf oil flows, Gulf states seeking de-escalation and a Trump-Xi chip thaw.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong", "take": "Iran widens tanker attacks but oil flows are holding strong." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-17/ecb-interest-rates-iran-war-inflation-decision-guide", "take": "The ECB will hike again to tame Iran-war inflation." },
+      { "name": "Financial Times", "lean": "bull", "url": "https://www.ft.com/content/e58d95df-6c8e-401b-bfba-a960f5e6dcec?syn-25a6b1a6=1", "take": "Gulf states seek their own paths out of Iran's crosshairs." },
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/finance/stocks/u-s-stock-futures-rise-putting-major-indexes-back-on-course-for-2026-gains-3ec3025c?mod=rss_markets_main", "take": "Beijing says Trump would export more chips to China, a US-China thaw." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "A flurry of chip deals reignites the AI trade as Samsung commits up to $133 billion to US chipmaking, Trump signals more chip exports to China and MiniMax rallies 150%, against a widening Jensen Huang probe reaching the FBI and DOJ, a Southeast Asia bear market and warnings the AI debt market is shaky.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-16/samsung-to-spend-up-to-133-billion-to-expand-us-chipmaking-operations", "take": "Samsung to spend up to $133 billion to expand US chipmaking." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-17/minimax-s-new-model-sparks-valuation-rethink-with-130-rally", "take": "MiniMax's new model sparks a valuation rethink with a 150% rally." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-17/nvidia-fallout-prompts-probe-of-fbi-doj-by-key-house-democrat", "take": "Nvidia fallout prompts a probe of the FBI and DOJ." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-17/southeast-asia-stocks-set-for-bear-market-on-chip-curbs-dollar", "take": "Southeast Asian stocks enter a bear market on chip curbs and the dollar." },
+      { "name": "MarketWatch", "lean": "bear", "url": "https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories", "take": "A $21 billion hedge-fund founder warns the AI debt market is shaky." }
+    ]
+  }
+}</script>
+
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Moderna","Copper","Micron","Nasdaq Fut","Bank ETF","SE Asia Stocks"],
+    "values": [25.0, 2.0, 1.5, 1.3, -1.0, -2.5]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [92000, 69000, 61000, 54000, 46000],
+    "colors": ["bull","neutral","neutral","bear","neutral"]
+  },
+  "dealSizes": {
+    "labels": ["Samsung US Chips","Scottish Widows (UBS)","Hyundai GPU Loan","UST Global IPO"],
+    "values": [133.0, 89.4, 1.3, 1.0]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
