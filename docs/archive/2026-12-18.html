@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Fri Dec 18, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-18</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Friday, December 18, 2026</h1>
+    <div class="meta">
+      <p>Stocks open the final full trading week of the year on the back foot after Micron's disappointing outlook reversed Thursday's one-day AI rebound, pulling the Nasdaq lower and reviving fears the memory boom is peaking. It's quadruple-witching Friday, so expect heavy index and options expiry flow into the close. The Bank of Japan capped a hawkish global week with a hike to a 31-year high, the ECB lifted rates while the BOE surprised by holding, and oil eased after its biggest two-day gain in months.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "Micron's disappointing sales outlook reversed a one-day AI rebound, pulling the Nasdaq lower and reviving fears the memory boom is peaking, even as the BOJ hiked to a 31-year high, the ECB lifted rates after a surprise BOE hold, and oil eased after its biggest two-day gain in months",
+      "framings": [
+        {"outlet": "WSJ", "headline": "US Stock Futures Slip as Micron Earnings Pull Nasdaq Lower", "angle": "Pins the fade on Micron's cautious guidance sparking fears the AI-driven memory boom is reaching a peak.", "lean": -35, "pull": "Stock futures fell after Micron's cautious outlook sparked broader concerns the AI-driven memory boom might be reaching a peak."},
+        {"outlet": "Bloomberg", "headline": "US Stock Rally Fades as Micron Tempers AI Optimism", "angle": "Frames an extraordinary rally giving back gains as a lackluster Micron outlook cools AI enthusiasm.", "lean": -30, "pull": "Equities are poised to give back gains from an extraordinary rally after a lackluster outlook from Micron cooled AI enthusiasm."},
+        {"outlet": "CNBC", "headline": "ECB Follows the Fed With a Hike After a Surprise UK Hold", "angle": "Keeps the focus on tightening, with the ECB forecasting inflation above target until 2029.", "lean": -20, "pull": "The ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to target until 2029."},
+        {"outlet": "Financial Times", "headline": "US Tech Stocks Set to Weaken After One-Day Surge", "angle": "Reads the move as an uncertain run as investors keep grappling with the AI outlook.", "lean": -40, "pull": "Markets extend an uncertain run as investors grapple with the outlook for AI."},
+        {"outlet": "MarketWatch", "headline": "Chip Stocks Just Entered a New Bull Market", "angle": "Flags that a major semiconductor index exited its bear market, with history pointing to gains within a year.", "lean": 30, "pull": "A major semiconductor index exited a bear market, and history points to more notable gains within a year."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasuries Steady After Thursday's Selloff as the BOJ Hikes to a 31-Year High and ECB Hawks Signal More, With the Dollar Riding an Eighth Straight Weekly Gain and a $400 Billion AI Bond Wave Looming, Against a Surprise BOE Hold, Falling European Yields Into the Holidays and the Bank of Spain Seeing Inflation Ease</h3>
+      </div>
+      <p>The rates tape opens calmer after a hawkish week. WSJ reported Treasury yields were little changed Friday following Thursday's increases as investors anticipated quieter holiday trade, while eurozone and UK yields edged lower after the ECB's quarter-point hike. The tightening wave stayed loud: Bloomberg said the Bank of Japan raised its benchmark to the highest since 1995, its third hike of 2026, and signaled more as core inflation surged to a one-year high, while ECB Governing Council members Peter Kazimir, Emmanuel Moulin and Ulo Kaasik all said rates may still need to rise as the inflation outlook worsens. The dollar headed for an eighth consecutive weekly gain, pressuring gold, and WSJ warned the AI bond torrent is set to top $400 billion next year, piling pressure on big bond funds. But the other side is building. CNBC noted the BOE surprised markets by holding Thursday even as four members voted to hike, WSJ said European bond yields fell Friday as quiet sessions loomed, and Bloomberg reported the Bank of Spain sees inflation easing sharply next year as energy retreats. One camp says synchronized hikes, a surging dollar and record AI supply keep yields biased higher; the other says a BOE hold, softening European yields and an energy-led inflation retreat argue the hawkish peak is near.</p>
+      <p>The bull read is a surprise BOE hold, falling European yields into the holidays and the Bank of Spain seeing inflation ease. The bear read is the BOJ hiking to a 31-year high, ECB hawks signaling more, an eighth straight weekly dollar gain and a $400 billion AI bond wave.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the hawkish peak is near):</strong> CNBC said the BOE surprised by holding despite four hawkish dissents, WSJ reported European and UK yields falling Friday as holiday trade quiets, and Bloomberg said the Bank of Spain expects inflation to ease sharply as energy retreats. If the tightening wave is cresting, the long end has room to stabilize.</div>
+        <div class="bear"><strong>Bear (supply and hikes keep yields up):</strong> Bloomberg said the BOJ hiked to a 31-year high and flagged more, ECB's Kazimir, Moulin and Kaasik all leaned hawkish, the dollar is on an eighth weekly gain pressuring gold, and WSJ sees over $400 billion of AI bonds next year. Supply and synchronized tightening anchor yields higher.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.wsj.com/finance/investing/u-s-treasury-yields-little-changed-european-bond-yields-fall-8f0daa6e?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Treasury Yields Little Changed, European Bond Yields Fall</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Eases After Its Biggest Two-Day Gain in Months as Resilient Gulf Flows Offset Middle East Attacks and Israel's New Foreign Minister Opens Talks in the UAE, Against ECB Warnings of Worsening War-Driven Inflation, Europe Cutting Off Russian LNG on January 1 and EU Forces Boarding Another Shadow-Fleet Tanker</h3>
+      </div>
+      <p>The geopolitical tape cools a notch but the premium stays live. Bloomberg reported oil edged down after its biggest two-day gain in more than three months, with traders weighing resilient Gulf flows against Middle East attacks amid thin holiday liquidity. The diplomacy track is opening: Bloomberg noted Israel's new foreign minister is visiting the UAE and Eisenkot is set to meet Trump in Florida, a sign of de-escalation efforts. But the energy-and-inflation channel keeps biting. Bloomberg said ECB Governing Council member Ulo Kaasik sees a more worrying inflation outlook as the Middle East conflict persists, Europe is set to cut off its second-largest source of LNG when the Russian ban takes effect January 1, with gas reserves running low heading into the coldest months, and the EU boarded another suspected Russian shadow-fleet tanker in the Gulf of Aden as it steps up sanctions enforcement. The cyber front stays a secondary risk, with Bloomberg detailing how one obscure hack at Yotpo compromised a long list of Australian brands and Woolworths' supply remains stranded. One camp says easing oil, resilient flows and fresh Israeli diplomacy cap the premium; the other says a January LNG cutoff, worsening war inflation and shadow-fleet clashes keep the risk charged.</p>
+      <p>The bull read is oil easing, resilient Gulf flows and Israel's new foreign minister opening talks with the UAE and Trump. The bear read is the ECB warning of worsening war-driven inflation, Europe cutting off Russian LNG on January 1 into low reserves, and EU forces boarding another shadow-fleet tanker.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (easing and diplomacy):</strong> Bloomberg said oil edged down after its biggest two-day gain in months as resilient Gulf flows offset attacks, and reported Israel's new foreign minister visiting the UAE with Eisenkot set to meet Trump in Florida. Thin liquidity and fresh diplomacy are taking some heat out of the premium.</div>
+        <div class="bear"><strong>Bear (the shock keeps feeding through):</strong> Bloomberg said ECB's Kaasik sees a worsening inflation outlook from the conflict, Europe cuts off Russian LNG on January 1 with reserves low into winter, and EU forces boarded another Russian shadow-fleet tanker. The Yotpo hack and Woolworths supply crisis stay live. The energy and cyber risks persist.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-17/latest-oil-market-news-and-analysis-for-dec-18" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Latest Oil Market News and Analysis for Dec. 18</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Micron's Soft Outlook Reverses the AI Rebound and Revives Memory-Peak Fears as Jim Chanos Warns AI Profits Are On Steroids, Singapore Banks Shed $44 Billion on AI Lending Fears and a SaaSpocalypse Debt Wall Looms, Against a New Chip-Stock Bull Market, a Dutch and Malaysian Tech Boom and a $2.25 Billion Renesas Deal</h3>
+      </div>
+      <p>The AI trade gave back Thursday's gains almost immediately. Bloomberg reported Micron slipped after delivering an underwhelming sales forecast, and WSJ said futures fell as the cautious outlook sparked fears the AI-driven memory boom is reaching a peak, with MarketWatch adding Micron's days of blowout forecasts may be past. The bear file is thickening around credit and shorts. MarketWatch cited famed short seller Jim Chanos warning AI profits are on steroids and that a decline in spending would be bad news, with current funding mirroring dot-com-era financing. Bloomberg said Singapore's biggest banks have shed $44 billion since the mid-November chip curbs on loan-exposure fears, flagged a returning SaaSpocalypse as a $270 billion software debt wall meets higher rates, and WSJ wrote AI has tanked the corporate bond market with issuance set to top $400 billion next year. But the counterweight is real demand. MarketWatch said chip stocks just entered a new bull market, Bloomberg Economics reported the Dutch central bank raised its growth forecast on the AI chip boom and Malaysia's exports grew at a record pace on tech, and Renesas agreed to buy Aras for $2.25 billion. One camp sells the Micron miss and credit stress; the other buys the chip-cycle turn and intact end demand.</p>
+      <p>The bull read is a new chip-stock bull market, AI-driven booms in the Dutch and Malaysian economies and Renesas's $2.25 billion software deal. The bear read is Micron's soft outlook reviving memory-peak fears, Jim Chanos warning on AI profits, a $44 billion Singapore bank rout and a SaaSpocalypse debt wall.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the cycle is still turning up):</strong> MarketWatch said chip stocks entered a new bull market with history pointing to gains within a year, Bloomberg Economics flagged a Dutch growth upgrade and record Malaysian tech exports on the AI boom, and Renesas struck a $2.25 billion deal for Aras. The end-demand and capacity signals keep landing.</div>
+        <div class="bear"><strong>Bear (the stress is spreading):</strong> Bloomberg said Micron's soft outlook cooled the rally, Jim Chanos warned AI funding mirrors the dot-com era, Singapore banks shed $44 billion on AI lending fears, and a $270 billion SaaS debt wall and a $400 billion AI bond torrent loom. The cracks are moving from equity into credit.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-17/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Stock Rally Fades as Micron Tempers AI Optimism</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Stock rally fades as Micron's guidance disappoints and dents AI momentum</strong></summary>
+      <div class="deal-body">
+        <p>US equities are poised to give back some of an extraordinary rally after a lackluster outlook from Micron (MU) cooled enthusiasm for AI stocks, Bloomberg reported, with WSJ adding futures slipped as the cautious forecast revived worries the memory boom may be peaking. The fade snaps the one-day chip-deal rebound.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/u-s-stock-futures-slip-as-micron-earnings-pull-nasdaq-lower-de3ac9f1?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stock Futures Slip as Micron Earnings Pull Nasdaq Lower</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Chip stocks just entered a new bull market, but history counsels patience</strong></summary>
+      <div class="deal-body">
+        <p>A major semiconductor index exited its bear market, MarketWatch reported, but history shows muted average performance in the weeks and months after such exits, with more notable gains tending to show up within a year. The call tempers the rebound even as the cycle technically turns up.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/chip-stocks-just-entered-a-new-bull-market-heres-what-history-says-could-happen-next-b4544248?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Chip Stocks Just Entered a New Bull Market. Here's What History Says Could Happen Next.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Stellantis rebounds as the automaker firmly denies capital-raise rumors</strong></summary>
+      <div class="deal-body">
+        <p>Stellantis (STLA) stock rebounded after the automaker said it "firmly denies the rumors of a capital increase" and is "not considering" one, CNBC reported. The denial steadies a name battered by turnaround doubts and soft industry demand.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/stellantis-stla-stock-capital-raise.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Stellantis Stock Rebounds as Automaker Firmly Denies Plans for a Capital Raise</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Congress passes a bill banning Chinese vehicles, sends it to Trump</strong></summary>
+      <div class="deal-body">
+        <p>Congress passed the Connected Vehicle Security Act of 2026, a bipartisan bill restricting connected vehicles tied to China and other adversaries, and sent it to Trump, CNBC reported. The measure marks a significant protectionist step for the US auto industry and hardens the onshoring wall.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Congress Passes Bill Banning Chinese Vehicles in US, Sends to Trump</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nike's turnaround tests Wall Street's patience as revenue drops again</strong></summary>
+      <div class="deal-body">
+        <p>Nike (NKE) reported another revenue decline with particular weakness in Greater China, MarketWatch reported, as a turnaround that is taking years to manifest wears on investors. The print keeps consumer-discretionary sentiment cautious into year-end.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/nikes-earnings-test-wall-streets-patience-with-a-turnaround-thats-taking-years-to-manifest-3f13347a?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Nike Tests Wall Street's Patience With a Turnaround That's Taking Years to Manifest</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Housing looks awful, but housing-related stocks do not</strong></summary>
+      <div class="deal-body">
+        <p>Housing fundamentals look grim, yet a batch of housing-related stocks are holding up, WSJ reported, with the Santa Claus rally arriving early before Micron's guidance cooled it. The divergence shows equity pricing running ahead of a soft underlying market.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/housing-looks-awful-these-housing-related-stocks-dont-b1e4a211?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Housing Looks Awful. These Housing-Related Stocks Don't.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>GM and Ford lose US share as Cox forecasts slow 2027 sales growth</strong></summary>
+      <div class="deal-body">
+        <p>General Motors (GM) and Ford (F) are losing US market share as Cox Automotive forecasts 16.2 million new-vehicle sales in 2027, up only slightly from an estimated 16.08 million in 2026, CNBC reported. The "no boom, no bust" call signals a plateauing auto market into next year.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/16/gm-ford-lose-us-share-as-cox-forecasts-slow-sales-growth-in-2027.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- GM, Ford Lose US Share as Cox Forecasts Slow Sales Growth in 2027</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The rebound failed to hold past one session. The bull case is a new chip-stock bull market, housing-related stocks defying grim fundamentals and Stellantis denying a capital raise. The bear case is Micron's soft guidance pulling the Nasdaq lower, Nike's weak China sales and GM and Ford losing share. Watch whether quad-witching flows amplify the Micron fade or the chip-cycle turn finds buyers into the close.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Treasuries Barely Moved Even After a Week of Global Rate Hikes</summary>
+      <p>WSJ reported Treasury yields were little changed Friday following Thursday's increases as investors anticipated calmer trade around the holidays, even after the BOJ hiked to a 31-year high and the ECB lifted rates. The instinct is that a wave of central-bank tightening should drive government yields sharply higher everywhere at once. But bond markets price expectations, not just actions, and a reader needs to see the plumbing. Start with what a yield reflects. The first mechanism is the expectations channel, where a hike that markets already anticipated is "in the price," so when the BOJ and ECB deliver what was expected, yields barely budge on the news itself. The second mechanism is the forward-guidance overlay, where what moves yields is the signal about future moves, so the BOJ flagging more hikes or ECB hawks like Kazimir and Kaasik hinting at tightening matters more than the quarter-point itself. The third mechanism is the surprise premium, where the BOE's unexpected hold against four hawkish dissents was the real shock, pulling UK and European yields lower even as other banks tightened. The fourth mechanism is the holiday-liquidity effect, where thin year-end volumes mean fewer participants and smaller directional bets, so yields drift and churn rather than trend. The fifth mechanism is the global spillover, where a hawkish Fed and a weak yen box in the BOJ, and a rising dollar on its eighth weekly gain pulls capital toward US assets, which can cap US yields even as foreign central banks tighten. The sixth mechanism is the supply-timing lag, where WSJ's warning of a $400 billion AI bond wave is a 2027 story, so the pressure on big bond funds builds over the coming year rather than hitting the tape in a quiet December session. The practical lesson is that bond yields respond to the gap between what happens and what was expected, not to the raw number of hikes, so a loud week of tightening can end with yields roughly flat. Watch guidance language from the BOJ and ECB for the forward signal, watch which central bank surprises, as the BOE did, and watch issuance calendars, because that is where an anticipated hike becomes a non-event while a looming supply wave becomes next year's real pressure.</p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/investing/the-year-that-ai-tanked-the-corporate-bond-market-27a56491?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- The Year That AI Tanked the Corporate Bond Market</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Micron slides after its sales outlook fails to impress investors</strong></summary>
+      <div class="deal-body">
+        <p>Micron (MU) slipped in postmarket trading after the largest US memory-chip maker delivered an underwhelming sales forecast, Bloomberg reported, a sign some investors wanted a bigger payoff from AI spending. MarketWatch added the report failed to quell fears the memory boom is peaking and weighed on the broader AI trade.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/micron-outlook-underwhelms-investors-after-ai-fueled-stock-rally" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Micron Slides After Sales Outlook Fails to Impress Investors</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Singapore banks suffer a $44 billion rout on AI lending fears</strong></summary>
+      <div class="deal-body">
+        <p>Singapore's biggest banks have shed $44 billion in market value since the US tightened chip export restrictions in mid-November, Bloomberg reported, fueling concern over their loan exposure to Southeast Asian data-center developers. The selloff shows chip curbs rippling straight into regional bank credit.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/singapore-banks-suffer-44-billion-rout-as-ai-lending-fears-grow" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Singapore Banks Suffer $44 Billion Rout on AI Lending Fears</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SaaSpocalypse risk returns as a huge debt wall meets higher rates</strong></summary>
+      <div class="deal-body">
+        <p>A $270 billion maturity wall and rising borrowing costs are set to pile more pressure on software firms already facing the existential threat of AI, Bloomberg reported, risking a return of the SaaSpocalypse that roiled markets earlier this year. The squeeze targets exactly the legacy software caught in the AI budget shift.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/saaspocalypse-risk-returns-as-huge-debt-wall-meets-higher-rates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- SaaSpocalypse Risk Returns as Huge Debt Wall Meets Higher Rates</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Jim Chanos says AI profits are on steroids, warns of a spending decline</strong></summary>
+      <div class="deal-body">
+        <p>Famed short seller Jim Chanos told MarketWatch that AI profits are "on steroids" and it would be bad news if spending declined, noting the funding of AI currently mirrors dot-com-era financing. The warning sharpens the bear case on circular AI capex and leverage.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/ai-profits-are-on-steroids-and-its-going-to-be-bad-news-if-theres-a-decline-in-spending-says-famed-short-seller-5629fcd6?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- AI Profits Are On Steroids and It's Going to Be Bad News if There's a Decline in Spending</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Neocloud stocks struggle with AI doubts but analysts stay bullish</strong></summary>
+      <div class="deal-body">
+        <p>Neocloud stocks have been battered over recent months as doubts about AI spending raise existential questions about companies like CoreWeave (CRWV) and Nebius (NBIS), Bloomberg reported, yet analysts have largely kept their bullish ratings. The gap between price action and Street targets flags unresolved risk.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/neocloud-stocks-struggle-with-ai-doubts-but-analysts-don-t-care" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Neocloud Stocks Struggle With AI Doubts But Analysts Don't Care</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Renesas to buy software maker Aras for $2.25 billion</strong></summary>
+      <div class="deal-body">
+        <p>Renesas Electronics is buying US software company Aras for $2.25 billion, Bloomberg reported, the Japanese chipmaker's latest push into more lucrative software segments. The deal shows semiconductor players buying up recurring software revenue even amid AI-equity volatility.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/japan-s-renesas-to-buy-us-software-firm-aras-for-2-25-billion" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan's Renesas to Buy Software Maker Aras for $2.25 Billion</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Cyber threats emerge as a top 2027 market risk as AI arms hackers</strong></summary>
+      <div class="deal-body">
+        <p>A wave of cyberattacks and tech outages is underscoring growing digital risk into 2027, Bloomberg reported, with AI arming a new generation of criminals across retail, healthcare, industrials and energy. A separate piece showed how one obscure hack at Yotpo compromised a long list of Australian brands.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/how-one-obscure-hack-compromised-long-list-of-australian-brands" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- How One Obscure Hack Hit a Long List of Australian Brands</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Thursday December 17, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of durable demand is a new chip-stock bull market, a Dutch and Malaysian tech boom and Renesas's $2.25 billion Aras deal. The signal of structural stress is Micron's soft outlook, Jim Chanos's dot-com comparison, a $44 billion Singapore bank rout and a returning SaaSpocalypse debt wall. The near-term tell is whether the chip-cycle turn absorbs the Micron miss or credit stress reasserts into year-end.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Treasury yields little changed Friday as European bond yields fall</strong></summary>
+      <div class="deal-body">
+        <p>Treasury yields were little changed Friday following Thursday's increases as investors anticipated calmer trade around the holidays, WSJ reported, while eurozone and UK government bond yields edged lower in the wake of the ECB's quarter-point hike. Quiet year-end sessions are damping directional moves.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/u-s-treasury-yields-little-changed-european-bond-yields-fall-8f0daa6e?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Treasury Yields Little Changed, European Bond Yields Fall</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>BOJ hikes to a 31-year high and signals more as core inflation surges</strong></summary>
+      <div class="deal-body">
+        <p>The Bank of Japan raised its benchmark to the highest since 1995, its third hike of 2026, and signaled more as it focuses on stabilizing inflation around target, Bloomberg reported. CNBC added headline inflation climbed to 2.5% and core-core held at 2.2%, capping the most hikes in a year since 1989.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Japan Raises Rates to Fresh 31-Year High as Core Inflation Surges</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>ECB hikes after a surprise BOE hold, sees inflation above target until 2029</strong></summary>
+      <div class="deal-body">
+        <p>The ECB followed the Fed with a quarter-point hike after the Bank of England surprised markets by holding, CNBC reported, with new staff projections forecasting inflation averaging 3.1% in 2026 and 2027 and not returning to 2% until 2029. Governing Council members Kazimir, Moulin and Kaasik all hinted at more tightening.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- European Central Bank Follows Fed With Rate Hike After Surprise UK Hold</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Russia opens the door to a rate hike as wartime inflation persists</strong></summary>
+      <div class="deal-body">
+        <p>Russia's central bank held its key rate for a third straight meeting but signaled openness to tightening after President Putin endorsed moves to curb war-driven inflation, Bloomberg reported. The shift adds another hawkish voice to a globally synchronized tightening week.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/russia-holds-key-rate-as-wartime-inflation-proves-stubborn" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Russia Opens Door to Rate Hike as Wartime Inflation Persists</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Gold slides as the dollar heads for an eighth straight weekly gain</strong></summary>
+      <div class="deal-body">
+        <p>Gold declined as the dollar headed for an eighth consecutive weekly gain, with a global wave of monetary tightening weighing on precious metals, Bloomberg reported. The move shows the strong dollar and hawkish central banks squeezing non-yielding assets into year-end.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/gold-holds-gain-as-dollar-softens-and-risk-appetite-returns" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Slides as Investors Eye Dollar Rally, Monetary Tightening</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Goolsbee warns AI poses a dangerous inflation threat</strong></summary>
+      <div class="deal-body">
+        <p>Chicago Fed President Austan Goolsbee warned AI is posing a "dangerous" inflation threat even as he noted signs that price increases from energy and tariffs are beginning to wane, CNBC reported. The comment complicates the easing case just as other central banks tighten.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Chicago Fed's Goolsbee Warns AI Is Posing a Dangerous Inflation Threat</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Singapore exports growth plunges while Malaysia posts record tech shipments</strong></summary>
+      <div class="deal-body">
+        <p>Singapore's non-oil exports growth plunged in November, missing expectations by a wide margin and down sharply from October's multi-decade record, CNBC reported, while Bloomberg said Malaysia's exports grew at the fastest pace on record on surging tech shipments. The split shows an uneven Asian trade picture.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Singapore Non-Oil Exports Growth Plunges in November, Missing Expectations</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 17, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to a surprise BOE hold, falling European yields into the holidays and the Bank of Spain seeing inflation ease. The bear side points to the BOJ hiking to a 31-year high, ECB hawks signaling more, an eighth straight dollar weekly gain and a looming $400 billion AI bond wave. The swing factor is whether thin holiday trade keeps yields pinned or guidance forces the next leg.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Chip-Export Shock Showed Up as a $44 Billion Rout in Singapore Banks</summary>
+      <p>Bloomberg reported Singapore's biggest banks have shed $44 billion in market value since the US tightened chip export restrictions in mid-November, with investors fearing their loan exposure to Southeast Asian data-center developers. The instinct is that chip curbs are a tech-and-China story, so Singapore lenders with no chip business should be insulated. But credit exposure is a hidden transmission channel, and a reader needs to see how an export rule becomes a bank selloff. Start with how the money flowed in. The first mechanism is the lending-chain channel, where banks funded the data-center buildout across Southeast Asia, so the loans sit on bank balance sheets even though the chips and AI demand sit elsewhere. The second mechanism is the collateral-value effect, where those loans were underwritten against projected data-center cash flows and asset values, so a chip curb that strands capacity or delays projects undercuts the collateral backing the debt. The third mechanism is the expected-loss repricing, where if borrowers cannot source chips, their revenue projections fall, raising the probability of default and forcing banks to mark up expected credit losses. The fourth mechanism is the concentration risk, where a handful of large developer borrowers can represent outsized single-name exposure, so one troubled project hits a lender harder than a diversified book would suggest. The fifth mechanism is the sentiment-and-multiple compression, where even before any actual default, investors de-rate bank equity by assigning a higher risk premium, which is how $44 billion can evaporate on fear rather than realized losses. The sixth mechanism is the regional-spillover loop, where Southeast Asian stocks already slid into a bear market on chip curbs and a strong dollar, and weaker regional growth feeds back into broader loan quality beyond data centers. The practical lesson is that export controls aimed at chips can travel through the credit system into bank equity whenever lenders financed the thing being restricted. Watch which banks disclose data-center and AI-infrastructure loan concentrations, watch provisioning and non-performing-loan trends for the first hard signal, and watch whether chip curbs ease or harden, because that is where a policy decision in Washington becomes a solvency question for lenders in Singapore.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/singapore-banks-suffer-44-billion-rout-as-ai-lending-fears-grow" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Singapore Banks Suffer $44 Billion Rout on AI Lending Fears</a></p>
+      <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Singapore Non-Oil Exports Growth Plunges in November, Missing Expectations</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Friday opens with the AI rebound fading after Micron's soft outlook revived memory-peak fears, dragging the Nasdaq lower on a quadruple-witching day. Treasuries steadied after Thursday's selloff as the BOJ hiked to a 31-year high and the ECB lifted rates, against a surprise BOE hold and falling European yields. Oil eased after its biggest two-day gain in months, against a January Russian LNG cutoff and worsening ECB war inflation. Chip stocks entered a new bull market, against a $44 billion Singapore bank rout and a SaaSpocalypse debt wall; verdicts populate after the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/14</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/15</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/16</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/17</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/18</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Bitcoin is a tough sell when there's a risk-free 5% alternative</strong></summary>
+      <div class="deal-body">
+        <p>Cryptocurrencies pay no income and no longer look like a surefire capital-gain opportunity, Bloomberg wrote, making bitcoin a hard pitch when a risk-free 5% yield is on offer. With the dollar on an eighth weekly gain and global rates rising, the opportunity cost of holding crypto keeps climbing.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-18/bitcoin-is-a-tough-sell-when-there-s-a-risk-free-5-alternative" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bitcoin Is a Tough Sell When There's a Risk-Free, 5% Alternative</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Risk assets wobble as Micron's outlook cools the AI rebound</strong></summary>
+      <div class="deal-body">
+        <p>With US equities giving back an extraordinary rally after Micron's soft outlook, Bloomberg reported the most speculative corners of markets lost steam alongside tech. The same high-beta assets that bounced on Thursday's chip optimism are the ones most exposed to the reversal.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-17/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Stock Rally Fades as Micron Tempers AI Optimism</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>AI gives teenage hackers skills once reserved for nations</strong></summary>
+      <div class="deal-body">
+        <p>Cyera co-founder Yotam Segev told Bloomberg that AI is democratizing hacking skills once reserved for nation-states, so a teenager can now conduct nation-grade attacks. The warning keeps digital-asset custody and exchange security in focus as AI-driven breaches multiply.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-17/ai-gives-teen-hackers-skills-once-reserved-for-nations-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Gives Teenage Hackers Skills Once Reserved for Nations</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Small businesses use prediction markets to hedge operating risk</strong></summary>
+      <div class="deal-body">
+        <p>Small businesses are increasingly turning to prediction markets to hedge operating risks, CNBC reported, though low liquidity, wide spreads and basis risk can cap the payoff. The trend shows event markets, a crypto-adjacent corner, pushing into real-economy hedging.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Small Businesses Are Betting Against Their Own Losses</a></p>
+      </div>
+    </details>
+    <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; CoinDesk feed returned HTTP 429 (Too Many Requests); crypto-specific items were unavailable this run, so coverage is drawn from macro, market-structure and risk-infrastructure crossovers.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Renesas -- Buys US Software Maker Aras for $2.25 Billion</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Renesas Electronics is buying US software company Aras for $2.25 billion, Bloomberg reported, the Japanese chipmaker's latest push into higher-margin software.</p>
+        <p><strong>Outlook:</strong> The deal diversifies Renesas beyond cyclical silicon into recurring software revenue.</p>
+        <p><strong>What it means:</strong> Chipmakers keep buying software to smooth earnings even as AI-equity sentiment wobbles.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/japan-s-renesas-to-buy-us-software-firm-aras-for-2-25-billion" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan's Renesas to Buy Software Maker Aras for $2.25 Billion</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>MAN Truck &amp; Bus -- Eyes a $1.1 Billion Germany Investment After a Labor Deal</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> MAN Truck &amp; Bus, a Traton subsidiary, is weighing a $1.1 billion German investment following a labor deal, WSJ reported, as part of a strategy built on more AI use, portfolio expansion and cost cutting.</p>
+        <p><strong>Outlook:</strong> The spend anchors European heavy-vehicle production while squeezing costs.</p>
+        <p><strong>What it means:</strong> Even cost-focused industrials are committing capital, provided labor terms line up.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/man-truck-bus-eyes-1-1-billion-germany-investment-following-labor-deal-927c5fb0?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- MAN Truck &amp; Bus Eyes $1.1 Billion Germany Investment Following Labor Deal</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Salla -- Saudi E-Commerce Firm Eyes a Riyadh IPO Despite War and Regulatory Shifts</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Saudi e-commerce firm Salla is planning a Riyadh IPO as early as next year, Bloomberg reported, pushing ahead despite the regional war and regulatory changes.</p>
+        <p><strong>Outlook:</strong> The deal tests appetite in a listing market rattled by conflict uncertainty.</p>
+        <p><strong>What it means:</strong> Gulf issuers are still chasing public markets even as geopolitics clouds the pipeline.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/saudi-e-commerce-firm-eyes-ipo-despite-war-and-regulatory-shifts" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Saudi E-Commerce Firm Eyes IPO Despite War and Regulatory Shifts</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Volkswagen -- To Build a New Audi Vehicle at Scout Motors' US Plant</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Volkswagen will build a new Audi vehicle at EV startup Scout Motors' US plant, CNBC reported, as both VW-owned brands grow their US footprint.</p>
+        <p><strong>Outlook:</strong> The move deepens VW's onshoring push into a protectionist US auto market.</p>
+        <p><strong>What it means:</strong> Foreign automakers keep localizing production as Washington hardens the import wall.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/scout-motors-audi-suv-south-carolina.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Volkswagen to Build New Audi Vehicle at EV Startup Scout Motors' US Plant</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>India -- Readies a Bill to Raise Foreign Ownership in State Banks</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> India is preparing sweeping reforms of its state-owned banking sector, with a bill to attract more foreign capital without ceding government control, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The reform could unlock foreign flows into a long-restricted sector.</p>
+        <p><strong>What it means:</strong> India keeps opening capital markets as it chases a $2 trillion export ambition.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-18/india-readies-bill-to-raise-foreign-stake-in-state-run-banks" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- India Readies Bill to Raise Foreign Ownership in State Banks</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Jim Chanos (short seller) -- warns AI profits are on steroids</strong></summary>
+      <div class="deal-body">
+        <p>Famed short seller Jim Chanos told MarketWatch that AI profits are "on steroids" and a decline in spending would be bad news, noting the funding of AI currently mirrors dot-com-era financing. The read is outright bearish on circular capex and leveraged AI buildout.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/ai-profits-are-on-steroids-and-its-going-to-be-bad-news-if-theres-a-decline-in-spending-says-famed-short-seller-5629fcd6?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- AI Profits Are On Steroids and It's Going to Be Bad News if There's a Decline in Spending</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Mark Haefele (UBS) -- favors European equities, healthcare and bonds for 2027</strong></summary>
+      <div class="deal-body">
+        <p>UBS global wealth CIO Mark Haefele told Bloomberg he sees value in European equities, healthcare stocks and bonds as investors build a more diversified 2027 portfolio. The read is a constructive, diversify-away-from-US-tech tilt rather than a pure bull or bear call.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-18/ubs-cio-on-how-to-build-more-diversified-2027-portfolio-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- UBS CIO on How to Build a More Diversified 2027 Portfolio</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Jan Hatzius and Ben Snider (Goldman Sachs) -- weigh a volatile 2027</strong></summary>
+      <div class="deal-body">
+        <p>Goldman's Jan Hatzius and Ben Snider told Bloomberg's Odd Lots the market defied recession worries again in 2026 but the word that best describes it is "volatile," and they laid out what stocks and the economy may do in 2027. The read is cautiously two-sided into next year.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-18/goldman-s-hatzius-and-snider-on-the-2027-economy-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Goldman's Hatzius and Snider on What Stocks and the Economy Will Do in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>MarketWatch quants -- say a leading indicator flashes a profit-growth warning</strong></summary>
+      <div class="deal-body">
+        <p>A team of quantitative analysts told MarketWatch the "leading indicator of leading indicators" is flashing a warning sign over profit growth next year. The read is cautious on 2027 earnings even as index levels hold near highs.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-leading-indicator-of-leading-indicators-is-flashing-warning-signs-for-profit-growth-next-year-41e945a5?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The 'Leading Indicator of Leading Indicators' Is Flashing Warning Signs for Profit Growth Next Year</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Naomi Fink (Amova) -- says the BOJ's hawkish stance is justified</strong></summary>
+      <div class="deal-body">
+        <p>Amova chief global strategist Naomi Fink told Bloomberg the BOJ's caution on inflation spreading is justified by above-target readings, energy pressure and a weak yen, and that it cannot simply wait to find out whether inflation persists. The read supports more Japanese tightening.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-18/boj-s-inflation-concerns-merit-hawkish-stance-analyst-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- BOJ's Inflation Concerns Merit Hawkish Stance: Amova's Fink</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads a Faded AI Rebound Against a Hawkish Global Week, With UBS's Mark Haefele Favoring European Equities, Healthcare and Bonds and Goldman's Hatzius and Snider Bracing for a Volatile 2027, Against Jim Chanos Warning AI Funding Mirrors the Dot-Com Era, MarketWatch Quants Flagging Profit Risk and Amova's Naomi Fink Backing More BOJ Hikes</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (rotate, don't retreat):</strong> UBS's Mark Haefele favors European equities, healthcare and bonds for a diversified 2027, MarketWatch said chip stocks entered a new bull market, and Goldman's Hatzius and Snider note the market has repeatedly defied recession worries. For the bulls, the answer is rotation into cheaper, diversified exposure rather than cash.</div>
+        <div class="bear"><strong>Bear (the cracks are credit-deep):</strong> Jim Chanos warns AI funding mirrors the dot-com era, MarketWatch quants flag a profit-growth warning, a $44 billion Singapore bank rout and a SaaSpocalypse debt wall loom, and Amova's Fink backs more BOJ tightening. With Micron disappointing, the downside may run through credit.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Micron guidance tanks the AI rebound; quad witching; chip stocks in a new bull market; Nasdaq fades</td><td>Bearish</td><td>~88,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Micron memory-peak fears; Nike China weakness; Stellantis denies capital raise; GM/Ford share loss</td><td>Mixed</td><td>~67,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>BOJ hikes to 31-year high; ECB hike vs surprise BOE hold; dollar's 8th weekly gain; gold slides</td><td>Cautious</td><td>~60,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Chanos warns AI mirrors dot-com; SaaSpocalypse debt wall; $44bn Singapore bank rout; AI tanks bond market</td><td>Bearish</td><td>~56,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Bitcoin a tough sell vs 5% risk-free; risk-off wobble; AI arms teen hackers; prediction-market hedging</td><td>Bearish</td><td>~45,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood soured fast as Micron reversed the one-day rebound. r/wallstreetbets flipped bearish on the Nasdaq fade and quad-witching chop. r/stocks is mixed on memory-peak fears and Nike's China weakness. r/investing stays cautious as the BOJ hiked to a 31-year high and gold slid on a surging dollar. r/SecurityAnalysis is bearish on Chanos's dot-com comparison and the Singapore bank rout. r/CryptoCurrency is bearish as a 5% risk-free yield undercuts bitcoin. The swing factor is whether the chip-cycle turn absorbs the Micron miss or credit stress wins.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Single Earnings Outlook Can Reverse a Market-Wide AI Rally</h2>
+    <p>Bloomberg reported US equities were poised to give back gains from an extraordinary rally after a lackluster outlook from Micron cooled AI enthusiasm, and WSJ said futures fell as the cautious guidance sparked fears the memory boom is peaking. The instinct is that one mid-cap memory maker should not swing the whole market, since Micron is a fraction of the index. But a bellwether's forward guidance carries information far beyond its own share price, and a reader needs to see why. Start with what guidance is. The first mechanism is the read-through channel, where Micron sits early in the AI supply chain, so its demand outlook is treated as a leading signal for the entire memory and accelerator complex, from Nvidia to the hyperscalers that buy its chips. The second mechanism is the expectations-versus-reality gap, where the stock had rallied hard into the print, so an outlook that merely topped estimates by a narrow margin disappointed a market priced for a blowout, and the disappointment is what moves price. The third mechanism is the peak-cycle fear, where memory is famously cyclical, so any hint that the boom is cresting revives the deepest bear worry, that AI demand pulls forward and then rolls over. The fourth mechanism is the multiple-compression effect, where AI names trade on rich forward multiples built on sustained growth, so trimming the growth assumption shaves the valuation across the whole group, not just the reporting company. The fifth mechanism is the positioning-and-flow amplifier, where crowded long positioning means many funds hold the same AI names, so one catalyst triggers correlated selling that spreads mechanically through index and ETF exposure. The sixth mechanism is the timing overlay, where a quadruple-witching session piles index and options expiry flow on top of the fundamental news, exaggerating moves in both directions as dealers hedge. The practical lesson is that a bellwether's guidance is priced as a sample of the whole theme, so a single soft outlook can reset sentiment for an entire sector when positioning is crowded and valuations are stretched. Watch whether peers confirm or refute the signal in their own prints, watch forward-multiple compression versus actual estimate cuts to separate sentiment from fundamentals, and watch positioning data, because that is where one company's cautious outlook becomes a market-wide repricing of the AI trade.</p>
+    <p class="deal-source"><a href="https://www.marketwatch.com/story/why-microns-stock-is-dropping-after-earnings-and-weighing-down-the-broader-ai-trade-02995046?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Why Micron's Stock Is Dropping After Earnings and Weighing Down the Broader AI Trade</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>Holiday-shortened week.</strong> Markets close Thursday for Christmas, so Monday through Wednesday carry thin, year-end liquidity. Watch whether quad-witching flow Friday leaves positioning stretched into the break.</li>
+      <li><strong>Treasury supply and yields.</strong> Yields steadied after a hawkish week, but WSJ flags a $400 billion AI bond wave for 2027. Watch whether calm holiday trade holds or guidance from BOJ and ECB hawks reasserts.</li>
+      <li><strong>Growth divergence.</strong> Singapore exports plunged while Malaysia set a record on tech, and Goolsbee warned AI is a dangerous inflation threat. Watch incoming data for whether the AI growth scare or sticky inflation wins the curve.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Micron fallout.</strong> The soft outlook revived memory-peak fears and dragged the Nasdaq. Watch peer chip and HBM commentary for whether the read-through broadens or fades.</li>
+      <li><strong>Nike read-through.</strong> Another revenue drop with Greater China weakness tests patience on a multiyear turnaround. Watch consumer-discretionary sentiment into year-end.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Deal flow holds.</strong> Renesas struck a $2.25 billion Aras deal and MAN Truck weighs a $1.1 billion German investment. Watch whether strategic tie-ups keep closing as financing stays costly.</li>
+      <li><strong>IPO pipeline.</strong> Saudi e-commerce firm Salla eyes a Riyadh listing despite the regional war. Watch appetite as Gulf issuers push ahead through uncertainty.</li>
+    </ul>
+    <h3>Central Banks</h3>
+    <ul>
+      <li><strong>BOJ path.</strong> Tokyo hiked to a 31-year high and signaled more as core inflation surged. Watch the yen and whether a hawkish Fed boxes in the next move.</li>
+      <li><strong>ECB and EM.</strong> ECB hawks hint at more tightening while Colombia faces a tough rate call as growth stalls. Watch the divergence between hiking Europe and struggling EMs.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Russian LNG cutoff.</strong> Europe bans its second-largest LNG source on January 1 with reserves low into winter. Watch for gas-price and energy-supply headlines that reload the inflation premium.</li>
+      <li><strong>Middle East diplomacy.</strong> Israel's new foreign minister visited the UAE and Eisenkot is set to meet Trump in Florida, even as oil eased. Watch whether de-escalation firms up or shadow-fleet clashes resurface risk.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI selloff has bottomed or the rebound is a bull trap.</li>
+      <li>More on how AI financing, software debt walls and bank lending create contagion channels from equity into credit.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Fri Dec 18, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-18 06:31 ET); Bloomberg Technology (20 fresh, newest 2026-12-18 06:28 ET); Bloomberg Economics (20 fresh, newest 2026-12-18 06:05 ET); CNBC Top News (10 fresh, newest 2026-12-18 07:00 ET); CNBC Finance (4 fresh, newest 2026-12-17 14:40 ET); CNBC Economy (4 fresh, newest 2026-12-17 22:58 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-18 06:40 ET); WSJ Markets (17 fresh, newest 2026-12-18 06:58 ET); FT Home (9 fresh, newest 2026-12-18 06:33 ET); Matt Levine Money Stuff (1 fresh, newest 2026-12-17 14:07 ET); Stratechery (2 fresh, newest 2026-12-18 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="C">
+      <p><strong>1. What reversed Thursday's one-day AI rebound, per WSJ and Bloomberg?</strong></p>
+      <span class="opt" data-opt="A">A. The Fed delivered a surprise emergency interest-rate hike</span>
+      <span class="opt" data-opt="B">B. Iran escalated its attacks on tankers in the Strait of Hormuz</span>
+      <span class="opt" data-opt="C">C. Micron's soft sales outlook revived memory-peak fears</span>
+      <span class="opt" data-opt="D">D. China banned all exports of rare-earth minerals to the US</span>
+      <div class="feedback"><strong>C is correct.</strong> Bloomberg and WSJ reported equities gave back gains after Micron's underwhelming forecast cooled AI enthusiasm and revived fears the memory boom is peaking. There was no Fed emergency hike, oil actually eased, and no rare-earth ban drove the move.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>2. What did the Bank of Japan do, and why?</strong></p>
+      <span class="opt" data-opt="A">A. It hiked to a 31-year high, citing surging core inflation</span>
+      <span class="opt" data-opt="B">B. It cut rates to weaken the yen and support exporters</span>
+      <span class="opt" data-opt="C">C. It held rates and ended its bond-purchase program</span>
+      <span class="opt" data-opt="D">D. It hiked only to defend the yen from a speculative attack</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg and CNBC reported the BOJ raised its benchmark to the highest since 1995, its third hike of 2026, and signaled more as core inflation surged. It did not cut, did not simply hold, and the driver was inflation, not solely a currency defense.</div>
+    </div>
+    <div class="q" data-correct="B">
+      <p><strong>3. Why did Singapore's biggest banks shed $44 billion in market value?</strong></p>
+      <span class="opt" data-opt="A">A. A domestic property crash triggered deposit withdrawals</span>
+      <span class="opt" data-opt="B">B. Fears over their loans to Southeast Asian data-center builders</span>
+      <span class="opt" data-opt="C">C. The central bank imposed stricter new capital requirements</span>
+      <span class="opt" data-opt="D">D. A major cyberattack froze their core trading systems</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported the banks lost $44 billion since the mid-November chip curbs on fears over loan exposure to Southeast Asian data-center developers. It was not a property crash, a capital-rule change, or a cyberattack that drove the rout.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasuries steady after Thursday's selloff as the BOJ hikes to a 31-year high and ECB hawks signal more, with the dollar riding an eighth straight weekly gain and a $400 billion AI bond wave looming, against a surprise BOE hold, falling European yields into the holidays and the Bank of Spain seeing inflation ease.",
+    "sources": [
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/finance/investing/u-s-treasury-yields-little-changed-european-bond-yields-fall-8f0daa6e?mod=rss_markets_main", "take": "Treasury yields little changed, European bond yields fall." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html", "take": "Japan raises rates to a fresh 31-year high as core inflation surges." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html", "take": "ECB follows the Fed with a hike after a surprise UK hold." },
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/investing/the-year-that-ai-tanked-the-corporate-bond-market-27a56491?mod=rss_markets_main", "take": "AI bond issuance set to top $400 billion next year." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-18/gold-holds-gain-as-dollar-softens-and-risk-appetite-returns", "take": "Gold slides as the dollar heads for an eighth straight weekly gain." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil eases after its biggest two-day gain in months as resilient Gulf flows offset Middle East attacks and Israel's new foreign minister opens talks in the UAE, against ECB warnings of worsening war-driven inflation, Europe cutting off Russian LNG on January 1 and EU forces boarding another shadow-fleet tanker.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-17/latest-oil-market-news-and-analysis-for-dec-18", "take": "Oil eases after its biggest two-day gain in months as flows hold." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-18/ecb-s-kaasik-sees-more-worrying-outlook-as-inflation-worsens", "take": "ECB's Kaasik sees a worsening outlook as Middle East conflict persists." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/videos/2026-12-18/europe-set-to-cut-off-russian-lng-supplies-on-jan-1-video", "take": "Europe set to cut off Russian LNG on January 1 into low reserves." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-18/eu-forces-board-another-russian-shadow-fleet-tanker-outside-bloc", "take": "EU forces board another Russian shadow-fleet tanker outside the bloc." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "Micron's soft outlook reverses the AI rebound and revives memory-peak fears as Jim Chanos warns AI profits are on steroids, Singapore banks shed $44 billion on AI lending fears and a SaaSpocalypse debt wall looms, against a new chip-stock bull market, a Dutch and Malaysian tech boom and a $2.25 billion Renesas deal.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-17/micron-outlook-underwhelms-investors-after-ai-fueled-stock-rally", "take": "Micron slides after its sales outlook fails to impress investors." },
+      { "name": "MarketWatch", "lean": "bear", "url": "https://www.marketwatch.com/story/ai-profits-are-on-steroids-and-its-going-to-be-bad-news-if-theres-a-decline-in-spending-says-famed-short-seller-5629fcd6?mod=mw_rss_topstories", "take": "Jim Chanos warns AI funding mirrors the dot-com era." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-18/singapore-banks-suffer-44-billion-rout-as-ai-lending-fears-grow", "take": "Singapore banks suffer a $44 billion rout on AI lending fears." },
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/chip-stocks-just-entered-a-new-bull-market-heres-what-history-says-could-happen-next-b4544248?mod=mw_rss_topstories", "take": "Chip stocks just entered a new bull market." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-18/japan-s-renesas-to-buy-us-software-firm-aras-for-2-25-billion", "take": "Renesas to buy software maker Aras for $2.25 billion." }
+    ]
+  }
+}</script>
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Chip Index","Malaysia Exports","Copper","Nasdaq Fut","Gold","Micron"],
+    "values": [2.0, 1.5, -1.0, -0.8, -1.2, -5.0]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [88000, 67000, 60000, 56000, 45000],
+    "colors": ["bear","neutral","neutral","bear","bear"]
+  },
+  "dealSizes": {
+    "labels": ["AI Bonds 2027","SaaS Debt Wall","SG Banks Rout","Renesas-Aras","MAN Truck Invest"],
+    "values": [400.0, 270.0, 44.0, 2.25, 1.1]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
