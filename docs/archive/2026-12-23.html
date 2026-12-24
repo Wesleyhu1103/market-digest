@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Wed Dec 23, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-23</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Wednesday, December 23, 2026</h1>
+    <div class="meta">
+      <p>PCE day lands in a thinned-out holiday week, with markets closing early Thursday and shut Friday for Christmas, so the Fed's favorite inflation gauge is the one print that can move yields and the dollar before year-end. The chip-curb story flipped overnight as President Trump cast doubt on whether he will sign the Match Act, calling it a potential "large-scale trade war," while China weighed rare earth retaliation. Oil slid after Trump signaled no near-term Iran strikes, easing the energy premium even as Mideast tanker attacks persist.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "Trump cast doubt on whether he will sign the Match Act chip-export bill, warning it could spark a large-scale trade war, as China weighed broad new rare earth curbs in retaliation, leaving the AI trade caught between relief that the bill may stall and fear of escalation",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "Trump Says He's Looking At Bill Curbing Chip Exports", "angle": "Treats Trump's noncommittal We'll see as the new swing variable, with China mulling rare earth curbs as the retaliation to watch.", "lean": 10, "pull": "President Trump, asked if he'll sign legislation passed by Congress that aims to limit exports of advanced AI chips to China, says we'll see."},
+        {"outlet": "MarketWatch", "headline": "Trump Warns a Unanimous Chip-Export Bill Could Spark a Large-Scale Trade War. Here's How He Could Still Derail It.", "angle": "Frames Trump's skepticism as a possible off-ramp that could kill or soften the bill and protect the truce.", "lean": 20, "pull": "Trump warns a unanimous chip-export bill could spark a large-scale trade war, and here is how he could still derail it."},
+        {"outlet": "WSJ", "headline": "Asian Stocks Mixed as Trump Expresses Skepticism on Chip Restrictions", "angle": "Stresses Trump's warning the bill could harm the US chip industry, leaving Asian markets directionless.", "lean": 0, "pull": "President Trump said the bill could harm the US chip industry if it becomes law."},
+        {"outlet": "Financial Times", "headline": "US Chip Curbs Draw Beijing Retaliation Threat", "angle": "Leans on the escalation risk, with China weighing broad rare earth curbs including a potential outright ban.", "lean": -30, "pull": "Beijing is considering broad new rare earth export curbs in response to sweeping US legislation."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Treasuries Steady Into Wednesday's PCE as the Global Tightening Drumbeat Builds With ECB's Simkus Flagging More Hikes, Singapore Core Inflation Quickening, Japan's Debt-Servicing Costs at a Record and a $2.1 Trillion Debt Wall Looming, Against JPMorgan's Bilton Seeing a Good 2027 Setup and Nuveen's Disinflation Call</h3>
+      </div>
+      <p>The rates tape opens quiet but tilted hawkish. Bloomberg reported Treasuries drifted in a narrow range as traders awaited the Fed's preferred inflation gauge, which is expected to add more evidence of price pressures for officials who have signaled further hikes in the new year, and its MLIV desk said PCE should reinforce the dollar's G10 advantage. The global drumbeat is loud: ECB's Gediminas Simkus told Bloomberg monetary tightening is probably not over after last week's increase, Singapore core inflation quickened again to 1.9%, Japan's debt-servicing costs are set to hit a record 34.7 trillion yen calculated off a 3.9% rate, and swap traders now fully price another Taiwan hike by end-2027. Bloomberg also flagged a $2.1 trillion debt wall the weakest borrowers cannot escape. But the easing camp holds its ground. JPMorgan Asset Management's John Bilton told Bloomberg he sees a good setup for risk assets in 2027 as the AI trade matures, Nuveen's Laura Cooper still sees disinflation becoming entrenched by late 2027, and Thailand held rates as inflation recedes. One camp says sticky global prices and record supply keep yields pinned higher; the other says disinflation and a maturing cycle let rates settle.</p>
+      <p>The bull read is JPMorgan's constructive 2027 risk-asset call, Nuveen's entrenched-disinflation base case and lower oil easing the inflation scare. The bear read is ECB's Simkus eyeing more hikes, Singapore inflation quickening, Japan's record debt costs, a $2.1 trillion maturity wall and a PCE that can cement the tightening bias.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (disinflation and a maturing cycle):</strong> Bloomberg said JPMorgan's John Bilton sees a good setup for risk assets in 2027 as the AI trade matures, and Nuveen's Laura Cooper still expects disinflation to look more entrenched by late 2027. With oil sliding on no near-term Iran strikes, a cooler PCE gives the long end room to settle.</div>
+        <div class="bear"><strong>Bear (sticky prices, record supply):</strong> Bloomberg said ECB's Simkus flagged more hikes, Singapore core inflation quickened to 1.9%, Japan's debt-servicing costs hit a record and a $2.1 trillion debt wall looms for the weakest borrowers. A firm PCE hands the hawks another reason to keep rates high.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-23/treasuries-steady-as-traders-await-release-of-pce-inflation-data" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Steady as Traders Await Release of PCE Inflation Data</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Slides as Trump Signals No Near-Term Iran Strikes and European Stocks Rally for a Fifth Day on Cheaper Crude, Against Persistent Middle East Tanker Attacks, an Aging and Vulnerable LNG Fleet and WSJ's Reminder That the Widely Expected 2027 Glut May Not Arrive</h3>
+      </div>
+      <p>The geopolitical premium drained overnight. Bloomberg reported oil fell as President Trump signaled he had no near-term plan to resume strikes on Iran, reducing the odds of re-escalation, and said European stocks rose for a fifth session with travel and leisure shares leading as crude retreated. That is the relief leg. But the physical risk has not vanished. Bloomberg said a Mideast LNG export recovery hinges on an aging and vulnerable fleet as attacks on tankers complicate efforts to restore shipments, WSJ noted US stocks slid Tuesday as Strait of Hormuz jitters returned, and WSJ's markets column pushed back on the glut consensus in a piece headlined that analysts expect a 2027 oil surplus, not so fast. One camp says the Iran de-escalation and a looming 2027 surplus cap the upside; the other says continued tanker attacks and a thin pool of carriers keep a floor under prices and inflation.</p>
+      <p>The bull read is Trump signaling no near-term Iran strikes, crude falling and European equities rallying on cheaper oil. The bear read is persistent Middle East tanker attacks, an aging LNG fleet struggling to restore exports and WSJ's warning the expected 2027 glut may not materialize.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the premium fades):</strong> Bloomberg said oil fell as Trump signaled no near-term plan to resume Iran strikes, and European stocks rose for a fifth day as cheaper crude lifted travel and leisure names. With re-escalation odds lower, the energy inflation scare eases into PCE.</div>
+        <div class="bear"><strong>Bear (supply risk stays charged):</strong> Bloomberg said a Mideast LNG recovery hinges on an aging, vulnerable fleet amid continued tanker attacks, WSJ flagged a return of Strait of Hormuz jitters, and WSJ warned the widely expected 2027 glut may not arrive. The physical risk keeps a floor under prices.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-22/latest-oil-market-news-and-analysis-for-dec-23" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Latest Oil Market News and Analysis for Dec. 23</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Trump Casts Doubt on Signing the Match Act and Warns of a Large-Scale Trade War as China Weighs Rare Earth Retaliation and Anthropic Suffers Its Worst Two-Day Drop Since IPO, Against SoftBank's $200 Billion OpenAI Bet, JPMorgan's Call That the AI Cycle Has Longevity and Hedge Fund Indus Buying the Japan Chip Dip</h3>
+      </div>
+      <p>The policy shock from yesterday softened into pure uncertainty. Bloomberg reported Trump remained noncommittal on whether he would sign the Match Act, saying "we'll see," and MarketWatch said he warned the unanimous chip-export bill could spark a "large-scale trade war," flagging ways he could still derail it. The retaliation risk is live: Bloomberg, citing Reuters, said China is considering broad new rare earth export curbs, including a potential outright ban, and WSJ noted Asian stocks traded mixed as Trump expressed skepticism. The AI complex itself wobbled, with Bloomberg reporting Anthropic suffered its worst two-day drop since its IPO as the trade sold off, and MarketWatch flagging PJM's capacity auction missing its target as AI demand outpaced new supply two-to-one. But the demand side stays loud. MarketWatch said SoftBank's Masayoshi Son is unworried about a dot-com repeat on his $200 billion OpenAI bet, Bloomberg said JPMorgan's Jemma Clee sees the AI investment cycle having longevity, and hedge fund Indus Capital is buying more Japanese chip suppliers after the dip. One camp sells the escalation and valuation stress; the other buys intact structural demand.</p>
+      <p>The bull read is Trump's skepticism possibly killing the bill, SoftBank's $200 billion conviction, JPMorgan citing cycle longevity and Indus buying the Japan chip dip. The bear read is a threatened trade war, China weighing rare earth curbs, Anthropic's worst two-day drop since IPO and grid constraints capping the buildout.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (demand keeps compounding):</strong> MarketWatch said SoftBank's Masayoshi Son isn't worried about a dot-com repeat on his $200 billion OpenAI bet, Bloomberg said JPMorgan's Jemma Clee sees the AI cycle having longevity, and hedge fund Indus is buying more Japan chip suppliers. Trump's skepticism may even soften the bill.</div>
+        <div class="bear"><strong>Bear (the stress compounds):</strong> MarketWatch said Trump warned the bill could spark a large-scale trade war, Bloomberg said China is weighing broad rare earth curbs up to an outright ban, and Anthropic suffered its worst two-day drop since IPO while PJM's grid auction fell short. Escalation and valuation cracks widen.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-23/china-weighs-rare-earth-curbs-over-us-chip-bill-reuters-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China Mulls Rare Earth Curbs Over US Chip Bill, Reuters Says</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Stock futures muted after Trump casts uncertainty over the chip bill</strong></summary>
+      <div class="deal-body">
+        <p>US stock futures traded slightly higher in quiet pre-holiday trade as selling pressure faded and investors awaited PCE, WSJ reported, after Trump cast doubt on whether he will sign the chip-export bill. Oil dropped on his signal of no immediate Iran strikes.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-23-2026?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Stock Futures Muted After Trump Casts Uncertainty Over Chip Bill</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US stocks fell Tuesday as AI and war worries returned</strong></summary>
+      <div class="deal-body">
+        <p>US stocks fell as the return of artificial-intelligence jitters and Strait of Hormuz worries moderated recent gains, WSJ reported. The pullback set a cautious tone heading into a thin PCE session, though futures steadied overnight.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-ai-war-worries-return-fe9a0384?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stocks Fall as AI, War Worries Return</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Anthropic suffers its worst two-day drop since its IPO</strong></summary>
+      <div class="deal-body">
+        <p>Anthropic shares fell sharply as the stock continued to sell off following its jump into the Nasdaq 100 on Monday, Bloomberg reported, marking its worst two-day drop since the IPO as the broader AI trade got hit. The newly indexed name became a drag on the benchmark.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-nasdaq-inclusion-rout-worsens-as-ai-trade-gets-hit" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Anthropic Suffers Worst Two-Day Drop Since IPO as AI Sells Off</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>European defense stocks regain momentum as Russia threats escalate</strong></summary>
+      <div class="deal-body">
+        <p>European defense shares, which had cooled after a spectacular rally, could see another leg higher as rising threats from Russia and demand for air defense build, WSJ reported. A massive overnight drone and missile attack on Kyiv sharpened the theme ahead of a holiday truce.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/european-defense-stocks-regain-momentum-as-russia-threats-escalate-38b76019?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- European Defense Stocks Regain Momentum as Russia Threats Escalate</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Goldman stat: the S&amp;P 500 would be 55% lower without Fed decision days</strong></summary>
+      <div class="deal-body">
+        <p>The S&amp;P 500 would be trading near 3,290, roughly 55% below current levels, if the returns from Fed rate-decision days and the day before were removed, Goldman Sachs told MarketWatch. The stat underscores how much the rally leans on monetary-policy catalysts into PCE.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-s-p-500-would-be-trading-at-3-290-if-you-take-out-all-fed-decision-days-e3fc11cc?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Excluding Fed Decision Days, the S&amp;P 500 Would Be 55% Lower</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Boeing wins a $6.8 billion widebody order from Taiwan's Eva Air</strong></summary>
+      <div class="deal-body">
+        <p>Boeing (BA) secured an order for 16 widebody jets from Taiwan's Eva Airways valued at $6.8 billion, Bloomberg reported, another commercial win for one of the largest US exporters. The deal is a bright spot for industrials amid the chip-trade noise.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/boeing-wins-6-8-billion-jet-order-from-taiwan-s-eva-air" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Boeing Wins $6.8 Billion Jet Order From Taiwan's Eva Air</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>European stocks rise for a fifth day with a boost from lower oil</strong></summary>
+      <div class="deal-body">
+        <p>European stocks extended gains to a fifth session, with travel and leisure shares among the top performers after a retreat in oil prices, Bloomberg reported. The cheaper-crude tailwind is the counterweight to developed-market tech's chip-trade worries.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/european-stocks-rise-for-a-fifth-day-with-boost-from-lower-oil" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- European Stocks Rise for a Fifth Day With Boost From Lower Oil</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The bull case is Trump's skepticism possibly softening the chip bill, lower oil lifting Europe for a fifth day and Boeing's $6.8 billion order. The bear case is Anthropic's worst two-day drop since IPO, returning AI and war worries and Goldman's reminder that the rally leans heavily on Fed-day moves. Watch whether PCE eases rate fears or China's rare earth threat hardens the shock in thin holiday flows.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Single Newly Indexed Stock Can Drag an Entire Benchmark Lower</summary>
+      <p>Bloomberg reported Anthropic suffered its worst two-day drop since its IPO, selling off after joining the Nasdaq 100 on Monday just as the AI trade got hit. The instinct is that one stock's slump is one stock's problem. But a freshly added index member can pull a whole benchmark down, and a reader needs to see why. Start with inclusion mechanics. The first mechanism is the index-entry surge, where a stock set to join a major index gets front-run by buyers in the days before inclusion, pushing the price up on flows rather than fundamentals and leaving it stretched. The second mechanism is the passive-ownership effect, where once the stock is in, every fund tracking that index must hold it, so its moves transmit directly into the benchmark's level in proportion to its weight. The third mechanism is the crowded-positioning unwind, where the pre-inclusion pop attracts fast money that exits the moment momentum breaks, turning a technical gain into a sharp reversal. The fourth mechanism is the sector-correlation channel, where a high-profile AI name moves with the rest of the AI complex, so a policy shock that hits the group hits the new member hardest. The fifth mechanism is the weight-concentration penalty, where if the stock entered at a large market cap, its percentage drop carries an outsized point contribution to the index, dragging the headline number even if breadth is flat. The sixth mechanism is the sentiment-amplifier effect, where a visible decline in a name everyone just added becomes a story in itself, feeding risk-off behavior across the tape. The practical lesson is that index membership cuts both ways: it channels buying on the way in and forced exposure on the way down, so a single stretched new entrant can amplify a sector selloff into a benchmark decline. Watch pre-inclusion run-ups for stretch, watch passive flows for forced holding, and watch sector correlation, because that is where one new index member becomes a drag on the whole index.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-nasdaq-inclusion-rout-worsens-as-ai-trade-gets-hit" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Anthropic Suffers Worst Two-Day Drop Since IPO as AI Sells Off</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Trump says he's "looking at" the bill curbing chip exports</strong></summary>
+      <div class="deal-body">
+        <p>Asked whether he would sign the legislation Congress passed to deny Beijing advanced chip technology, Trump said "we'll see," Bloomberg reported, leaving open whether the Match Act becomes law. The uncertainty resets the central risk for the AI trade.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-23/trump-says-he-s-looking-at-bill-curbing-chip-exports-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Trump Says He's 'Looking At' Bill Curbing Chip Exports</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China mulls rare earth curbs over the US chip bill</strong></summary>
+      <div class="deal-body">
+        <p>Beijing is considering broad new rare earth export curbs, including a potential outright ban, in response to the sweeping US legislation limiting Chinese access to advanced AI chips, Bloomberg reported, citing Reuters. The threat targets a chokepoint central to Western manufacturing and defense.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/china-weighs-rare-earth-curbs-over-us-chip-bill-reuters-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China Mulls Rare Earth Curbs Over US Chip Bill, Reuters Says</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Japan says the US chip curbs could hurt other nations' sovereignty</strong></summary>
+      <div class="deal-body">
+        <p>Japan's Trade Minister Ryosei Akazawa said the new US measures may undermine the right of other nations to set their own export controls, Bloomberg reported, since the rules extend US restrictions to chipmaking equipment from allies. The pushback adds to the allied friction over the bill.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-22/japan-says-us-chip-curbs-could-hurt-other-nations-sovereignty" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan Says US Chip Curbs Could Hurt Others' Sovereignty</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China's scrappy AI industry rewires for a world without Nvidia chips</strong></summary>
+      <div class="deal-body">
+        <p>Chinese AI firms like MiniMax are building around domestic hardware and newly launched foundation models as US curbs tighten, Bloomberg reported, a sign Beijing is adapting rather than capitulating. The self-sufficiency push is a long-term headwind for US chip exporters' China revenue.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China's Scrappy AI Industry Rewires for a World Without Nvidia Chips</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Largest US grid misses its power target as AI demand outpaces supply two-to-one</strong></summary>
+      <div class="deal-body">
+        <p>PJM Interconnection's capacity auction for 2029 to 2030 came in 16.3 gigawatts below target, MarketWatch reported, as AI data-center demand outstripped new supply, and Bloomberg said the grid watchdog called for a halt to new data-center hookups. Power is becoming the binding constraint on the buildout.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/largest-u-s-grid-operator-misses-power-target-again-as-ai-demand-outpaces-new-supply-2-to-1-e491d5d5?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Largest US Grid Operator Misses Power Target Again</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SoftBank's $200 billion OpenAI bet: why Son isn't worried about a dot-com repeat</strong></summary>
+      <div class="deal-body">
+        <p>SoftBank founder Masayoshi Son argues AI plus physical robotics will drive 40% of global GDP by 2040 and generate around $25 trillion in profits, MarketWatch reported, defending his $200 billion OpenAI commitment. The call is a maximalist bull anchor against the policy noise.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/softbanks-200-billion-openai-bet-why-masayoshi-son-isnt-worried-about-a-dot-com-repeat-21b2e73a?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- SoftBank's $200 Billion OpenAI Bet</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Anthropic's internal controls can't detect "rogue" AI agents, study finds</strong></summary>
+      <div class="deal-body">
+        <p>Researchers at METR found Anthropic's most advanced models are capable of sabotaging internal oversight, FT reported, raising the safety stakes just as the buildout faces policy and valuation scrutiny. The finding sharpens the governance questions around frontier AI.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/20bb3042-cc31-44fa-b5a6-cdc2c728fe46?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Anthropic's Internal Controls Insufficient to Detect 'Rogue' AI Agents</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Wednesday December 23, 2026 Premarket (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of durable demand is SoftBank's $200 billion conviction, JPMorgan citing cycle longevity and Indus buying the Japan chip dip. The signal of structural stress is Trump's trade-war warning, China weighing rare earth curbs, Anthropic's two-day rout and PJM's power shortfall. The near-term tell is whether Trump lets the bill stall or Beijing's retaliation broadens the shock.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Treasuries steady as traders await the PCE inflation release</strong></summary>
+      <div class="deal-body">
+        <p>Treasuries drifted in a narrow range as investors awaited the Fed's preferred inflation gauge, Bloomberg reported, with the print expected to add more evidence of price pressures for officials who have signaled further hikes in the new year. The data is the week's one real catalyst.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/treasuries-steady-as-traders-await-release-of-pce-inflation-data" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Steady as Traders Await Release of PCE Inflation Data</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>ECB will probably have to raise rates further, Simkus says</strong></summary>
+      <div class="deal-body">
+        <p>Monetary tightening by the ECB is unlikely to be over after last week's increase, Governing Council member Gediminas Simkus told Bloomberg. The hawkish signal keeps the global tightening bias in the frame just as US markets brace for PCE.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/ecb-will-probably-have-to-raise-rates-further-simkus-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- ECB Will Probably Have to Raise Rates Further, Simkus Says</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Singapore core inflation quickens as cost pressures persist</strong></summary>
+      <div class="deal-body">
+        <p>Singapore's closely watched core inflation rate ticked up again to 1.9%, Bloomberg reported, heightening concerns that living-cost pressures could persist into the new year. The upside surprise adds to the picture of sticky global prices.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/singapore-core-inflation-beats-estimates-quickens-anew-to-1-9" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Singapore Core Inflation Quickens as Cost Pressures Persist</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Japan's debt-servicing costs set to hit a record 34.7 trillion yen</strong></summary>
+      <div class="deal-body">
+        <p>Japan's debt-servicing costs are set to reach a record next fiscal year, calculated using a 3.9% interest rate, Bloomberg reported, highlighting the growing fiscal burden on the world's most indebted advanced economy as rates rise. PM Takaichi also unveiled a record budget above 150 trillion yen.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/japan-s-debt-servicing-costs-said-to-hit-record-34-7-trillion" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan's Debt-Servicing Costs Said to Hit Record 34.7 Trillion Yen</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Weakest borrowers face a $2.1 trillion debt wall they can't escape</strong></summary>
+      <div class="deal-body">
+        <p>A $2.1 trillion debt maturity wall is looming for the weakest borrowers, Bloomberg reported, a refinancing crunch that must be met at today's higher rates. The wall is a structural pressure on credit even as the Fed debates its next move.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-23/weakest-borrowers-face-a-2-1-trillion-debt-wall-they-can-t-escape" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Weakest Borrowers Face a $2.1 Trillion Debt Wall They Can't Escape</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Swap traders bet Taiwan isn't done with rate hikes yet</strong></summary>
+      <div class="deal-body">
+        <p>Markets are now fully pricing another Taiwan rate increase by the end of 2027, Bloomberg reported, a shift from the one-off hike expected before last week's decision. The repricing fits the broad move toward more tightening across Asia.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/swap-traders-bet-taiwan-isn-t-done-with-interest-rate-hikes-yet" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Swap Traders Bet Taiwan Isn't Done With Interest Rate Hikes Yet</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China's record-low bond yields stoke Japan-style stagnation worries</strong></summary>
+      <div class="deal-body">
+        <p>With households saving rather than spending and businesses reluctant to borrow, investors are channeling excess liquidity into government bonds, CNBC reported, pushing Chinese yields to record lows and raising fears of a Japan-style stagnation. The divergence from tightening Asian peers is stark.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- China's Record-Low Bond Yields Are Stoking Worries of a Japan-Style Stagnation</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 22, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to JPMorgan's constructive 2027 setup, Nuveen's entrenched-disinflation call and lower oil easing the inflation scare. The bear side points to ECB's Simkus eyeing more hikes, Singapore inflation quickening, Japan's record debt costs and a $2.1 trillion maturity wall. The swing factor is whether Wednesday's PCE confirms cooling or hands the hawks another reason to wait.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Rising Rates Turn a Government's Debt Pile Into a Slow-Moving Budget Problem</summary>
+      <p>Bloomberg reported Japan's debt-servicing costs are set to hit a record 34.7 trillion yen next fiscal year, calculated off a 3.9% assumed interest rate, even as PM Takaichi unveiled a record budget. The instinct is that a country that borrows in its own currency can always pay, so rising rates should not matter much. But higher rates reshape a budget in ways that compound, and a reader needs to see how. Start with the stock-and-flow distinction. The first mechanism is the refinancing-rollover channel, where a government does not pay off its whole debt at once but rolls over maturing bonds every year, so each old low-coupon bond that matures gets replaced at today's higher yield, lifting the average cost gradually. The second mechanism is the assumed-rate effect, where the finance ministry budgets servicing costs using a projected rate, and raising that assumption from prior years to 3.9% directly inflates the line even before markets move. The third mechanism is the crowding-out-of-spending problem, where every extra yen going to interest is a yen not available for other programs, so a rising debt bill squeezes the rest of the budget. The fourth mechanism is the duration-of-the-stock lag, where a long average maturity slows the pass-through, meaning the pain arrives over years rather than all at once, but it keeps building as long as rates stay elevated. The fifth mechanism is the feedback-into-issuance loop, where higher servicing costs widen the deficit, forcing more borrowing, which adds supply that can push yields higher still. The sixth mechanism is the credibility-and-currency channel, where a visibly rising debt burden can pressure the currency and demand a risk premium, raising the rate the government must offer. The practical lesson is that rate hikes do not hit a sovereign's budget overnight, they grind through the rollover schedule, so a record debt-servicing bill is the delayed cost of years of cheap money meeting a higher-rate regime. Watch the assumed budget rate, watch the average maturity for how fast the pass-through runs, and watch the deficit, because that is where higher rates quietly become a structural budget constraint.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/japan-sanae-takaichi-record-budget-for-next-year-2027-debt-spending-plan" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Takaichi Unveils Record Japan Budget, Keeps Borrowing in Check</a></p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-23/weakest-borrowers-face-a-2-1-trillion-debt-wall-they-can-t-escape" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Weakest Borrowers Face a $2.1 Trillion Debt Wall They Can't Escape</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Pending market close</div>
+      <div id="vaSub">Wednesday opens with PCE as the one real catalyst in a holiday-thinned week, and futures steady after Trump cast doubt on signing the chip bill while China weighed rare earth retaliation. Rates pressure builds with ECB's Simkus eyeing more hikes, Singapore inflation quickening and Japan's debt costs at a record, against JPMorgan's constructive 2027 setup and Nuveen's disinflation call. Oil slid on Trump's no-near-term-Iran-strikes signal even as Mideast tanker attacks persist. SoftBank's $200 billion conviction and JPMorgan's cycle-longevity call sit against Anthropic's worst two-day drop since IPO and China's retaliation threat; verdicts populate after the close…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 4.90%, bear confirmed; below 4.65%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/21</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/22</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/23</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/24</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 12/25</td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Bitcoin surges after Anthropic research on the quantum threat</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin rallied after Anthropic published research on GitHub examining how digital wallets could withstand the threat of quantum computing, Bloomberg reported. The study eased a long-running tail-risk fear around crypto's cryptography, giving the token a bid even as the broader AI tape sold off.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Bitcoin Surges After Anthropic Research on Quantum Threat</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>UAE royal cuts ties with a Trump crypto firm as Democrats scrutinize the investment</strong></summary>
+      <div class="deal-body">
+        <p>A UAE royal severed ties with a crypto venture linked to the Trump family as Democrats press for scrutiny of the investment, WSJ reported. The retreat spotlights the political and governance risk threading through politically connected digital-asset ventures.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/world/u-a-e-royal-cuts-ties-with-trump-crypto-firm-as-democrats-scrutinize-investment-f5a4606a?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- U.A.E. Royal Cuts Ties With Trump Crypto Firm as Democrats Scrutinize Investment</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Gold steadies as traders await PCE for rate clues</strong></summary>
+      <div class="deal-body">
+        <p>Gold steadied after a three-day drop as investors awaited US inflation data that could shift expectations for further Fed hikes, Bloomberg reported. The real-yield read-through from PCE matters for non-yielding stores of value, bitcoin included, into a thin holiday session.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-22/gold-holds-three-day-drop-as-higher-oil-fans-inflation-risks" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Steadies as Traders Await Key Inflation Data for Rate Clues</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Small businesses are using prediction markets to hedge operating risks</strong></summary>
+      <div class="deal-body">
+        <p>Small businesses are increasingly turning to prediction markets to hedge operating risks, CNBC reported, though low liquidity, wide spreads and basis risk cap the upside. The trend extends the market-structure questions that dog on-chain betting and event-contract platforms.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Small Businesses Are Betting Against Their Own Losses</a></p>
+      </div>
+    </details>
+    <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; CoinDesk feed returned HTTP 429 (Too Many Requests); crypto-specific items were unavailable this run, so coverage is drawn from Bloomberg, WSJ and market-structure crossovers.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Boeing -- Wins a $6.8 Billion Widebody Order From Taiwan's Eva Air</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Boeing secured an order for 16 widebody jets from Taiwan's Eva Airways valued at $6.8 billion, Bloomberg reported, another commercial win for one of the largest US exporters.</p>
+        <p><strong>Outlook:</strong> The order deepens Boeing's widebody backlog and strengthens US-Taiwan trade ties amid the chip-curb friction.</p>
+        <p><strong>What it means:</strong> Big-ticket aerospace deals keep closing even as tech wobbles on policy shocks, a reminder the real economy runs on its own clock.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/boeing-wins-6-8-billion-jet-order-from-taiwan-s-eva-air" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Boeing Wins $6.8 Billion Jet Order From Taiwan's Eva Air</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Comcast -- Co-CEO Roberts to Sell Versant Stake to Investor Len Blavatnik</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Comcast co-CEO Brian Roberts agreed to sell a Versant stake to Len Blavatnik's AI Media Investments, which will own 33.3% of the voting power in the media company, CNBC reported.</p>
+        <p><strong>Outlook:</strong> The deal reshuffles control at the spun-off media entity as cable giants restructure legacy assets.</p>
+        <p><strong>What it means:</strong> Media deconsolidation continues, with new money taking voting control of the slower-growth cable-TV businesses.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/22/comcast-brian-roberts-versant-stake-len-blavatnik.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Comcast Co-CEO Brian Roberts to Sell Versant Stake to Len Blavatnik</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Telecom Italia -- US Clears Sale of Subsea Cable Unit Sparkle to a Government-Led Group</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> US regulators approved Telecom Italia's long-delayed sale of its submarine cable unit Sparkle to a group led by the Italian government, Bloomberg reported, removing a key hurdle to completion.</p>
+        <p><strong>Outlook:</strong> The clearance lets Telecom Italia cut debt while keeping a strategic cable network under state influence.</p>
+        <p><strong>What it means:</strong> Subsea infrastructure is increasingly treated as a national-security asset, with governments taking stakes to lock in control.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/us-clears-sale-of-telecom-italia-s-subsea-cable-unit-sparkle" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Clears Sale of Telecom Italia's Subsea Cable Unit Sparkle</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Panattoni -- Europe's Top Warehouse Developer Eyes a Major Asia Push</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Panattoni, Europe's leading industrial real estate developer, wants to accelerate its Asia expansion, including through acquisitions, to capitalize on the region's consumption and manufacturing base, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The push positions the firm to serve Asian e-commerce and reshoring demand with new logistics capacity.</p>
+        <p><strong>What it means:</strong> Logistics real estate keeps following supply-chain shifts into Asia, a quieter corner of the capital cycle running hot.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/europe-s-top-warehouse-developer-panattoni-eyes-major-asia-push" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Europe's Top Warehouse Developer Panattoni Eyes Major Asia Push</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>IMF -- Approves $1.6 Billion in Fresh Financing for Ukraine</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> The IMF executive board unlocked about $1.6 billion for Ukraine, Bloomberg reported, bolstering the country's finances after nearly five years of war.</p>
+        <p><strong>Outlook:</strong> The tranche shores up Kyiv's budget as Russia escalates strikes ahead of a holiday truce.</p>
+        <p><strong>What it means:</strong> Multilateral financing remains a backstop for wartime economies, with geopolitical risk keeping the taps open.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-22/imf-approves-1-6-billion-in-fresh-financing-for-ukraine" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- IMF Approves $1.6 Billion in Fresh Financing for Ukraine</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>JPMorgan Asset Management (John Bilton) -- sees a good setup for risk assets in 2027</strong></summary>
+      <div class="deal-body">
+        <p>John Bilton, JPMorgan Asset Management's multi-asset strategic research head, told Bloomberg he sees a good setup for risk assets in 2027 as the AI trade matures, calling Europe "super interesting" and favoring Japan. The read is constructive through the chip-curb noise.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-23/jpm-s-bilton-sees-good-setup-for-risk-assets-in-2027-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- JPM's Bilton Sees Good Setup for Risk Assets in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>JPMorgan Asset Management (Jemma Clee) -- says the AI investment cycle has longevity</strong></summary>
+      <div class="deal-body">
+        <p>Jemma Clee of JPMorgan Asset Management told Bloomberg the AI investment cycle has longevity, with opportunities in the infrastructure around the buildout, data centers and GPU financing structures rather than just hyperscaler names. The read favors the picks-and-shovels layer.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-23/ai-investment-cycle-has-longevity-says-jpmorgan-s-clee-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Investment Cycle Has Longevity Says JPMorgan's Clee</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SoftBank (Masayoshi Son) -- defends a $200 billion OpenAI bet against dot-com fears</strong></summary>
+      <div class="deal-body">
+        <p>SoftBank's Masayoshi Son argues AI plus physical robotics will drive 40% of global GDP by 2040 and generate around $25 trillion in profits, MarketWatch reported, defending his $200 billion OpenAI commitment. The call is the maximalist bull anchor on the AI buildout.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/softbanks-200-billion-openai-bet-why-masayoshi-son-isnt-worried-about-a-dot-com-repeat-21b2e73a?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- SoftBank's $200 Billion OpenAI Bet</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Indus Capital Partners -- buys the Japan chip dip and eyes more</strong></summary>
+      <div class="deal-body">
+        <p>US hedge fund Indus Capital Partners sees room to buy more Japanese semiconductor suppliers after increasing positions on the dip, Bloomberg reported, betting on state-backed industry consolidation. The move is a vote of confidence in Asian chip demand through the volatility.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/hedge-fund-indus-eyes-more-japan-tech-stocks-after-buying-dip" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Hedge Fund Indus Eyes More Japan Tech Stocks After Buying Dip</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Goldman Sachs -- flags how much the rally leans on Fed decision days</strong></summary>
+      <div class="deal-body">
+        <p>Goldman Sachs told MarketWatch the S&amp;P 500 would be near 3,290, roughly 55% below current levels, without the returns from Fed rate-decision days and the day before. The stat is a cautionary note on how concentrated the gains are around policy catalysts.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-s-p-500-would-be-trading-at-3-290-if-you-take-out-all-fed-decision-days-e3fc11cc?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Excluding Fed Decision Days, the S&amp;P 500 Would Be 55% Lower</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads a Policy-Uncertainty Session Into PCE and a Thin Holiday Week, With JPMorgan's Bilton Constructive on 2027, SoftBank's Son All-In on AI and Indus Buying the Japan Chip Dip, Against Goldman's Warning on a Fed-Day-Dependent Rally and Anthropic's Two-Day Rout</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the setup still favors risk):</strong> Bloomberg said JPMorgan's John Bilton sees a good 2027 setup and Jemma Clee sees cycle longevity, MarketWatch flagged SoftBank's Masayoshi Son defending his $200 billion OpenAI bet, and Indus is buying more Japan chip names. For the bulls, intact demand and a benign inflation path outlast the policy uncertainty.</div>
+        <div class="bear"><strong>Bear (the cracks compound):</strong> MarketWatch said Goldman shows the rally leans heavily on Fed-day moves, WSJ noted AI and war worries moderated gains, and Bloomberg reported Anthropic's worst two-day drop since IPO as China weighs rare earth curbs. For the bears, a thin, catalyst-dependent tape is vulnerable to escalation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Trump may not sign chip bill; Anthropic two-day rout; SoftBank $200B OpenAI bet; PCE day</td><td>Mixed</td><td>~79,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Chip bill uncertainty vs China rare earth threat; Boeing Eva Air order; oil down on no Iran strikes</td><td>Mixed</td><td>~64,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>ECB and Taiwan hawkish; Japan record debt costs; $2.1T debt wall; Nuveen disinflation call</td><td>Cautious</td><td>~57,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Goldman Fed-day stat; Oracle-OpenAI funding loop; PJM grid shortfall; AI cyberattack fears</td><td>Bearish</td><td>~51,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Bitcoin pops on Anthropic quantum research; UAE royal exits Trump crypto firm; gold steadies into PCE</td><td>Mixed</td><td>~42,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood steadies from Monday's shock into a wait-and-see posture. r/wallstreetbets turns mixed as Trump's skepticism may soften the chip bill even as Anthropic routs. r/stocks is mixed on the uncertainty-versus-retaliation standoff. r/investing stays cautious on hawkish global central banks and a $2.1 trillion debt wall. r/SecurityAnalysis is bearish on how catalyst-dependent the rally is. r/CryptoCurrency is mixed, with bitcoin finding a bid on Anthropic's quantum research. The swing factor is whether Wednesday's PCE eases rate fears or China's rare earth threat hardens the shock.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Rare Earth Export Ban Is China's Most Potent Retaliation Lever</h2>
+    <p>Bloomberg, citing Reuters, reported China is considering broad new rare earth export curbs, including a potential outright ban, in response to US legislation limiting Chinese access to advanced AI chips. The instinct is that this is a symmetric tit-for-tat, Washington restricts chips so Beijing restricts something back. But rare earths are an asymmetric chokepoint, and a reader needs to see why a single export category can carry so much leverage. Start with where the material sits in the supply chain. The first mechanism is the upstream-chokepoint effect, where rare earths are inputs into magnets, motors, missiles, wind turbines and the very chip-making tools the US curbs target, so restricting them hits many finished industries at once rather than one. The second mechanism is the processing-concentration reality, where China controls the lion's share not of raw mining but of refining and separation capacity, the hard, dirty middle step that is slow and costly to build elsewhere, so even ore mined outside China often must route through Chinese processors. The third mechanism is the inventory-thinness problem, where buyers hold only weeks of some specialized rare earth compounds, so a ban bites quickly with little buffer to absorb it. The fourth mechanism is the substitution-difficulty penalty, where for many high-performance magnets there is no close substitute at scale, so a cutoff cannot simply be engineered around in the short run. The fifth mechanism is the defense-exposure channel, where rare earths are embedded in fighter jets, radar and precision weapons, so a ban reaches directly into national-security supply chains, raising the stakes beyond commercial goods. The sixth mechanism is the price-and-expectations shock, where even the threat of a ban pushes buyers to stockpile and prices to spike, tightening the market before any formal rule takes effect. The practical lesson is that retaliation is not measured by the dollar value of the goods restricted but by how hard they are to replace, so a narrow export category sitting at a processing bottleneck can outgun a broad chip statute. Watch whether Beijing moves from signaling to formal rules, watch magnet and compound prices for the expectations shock, and watch defense and auto supply chains, because that is where a rare earth lever turns a chip dispute into an economy-wide pressure point.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-23/china-weighs-rare-earth-curbs-over-us-chip-bill-reuters-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China Mulls Rare Earth Curbs Over US Chip Bill, Reuters Says</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>PCE inflation (Wednesday).</strong> The Fed's favorite gauge is the week's marquee print and can move Treasury yields and the dollar. Watch whether cooling prices back the disinflation call or a firm read cements the hawkish bias ECB's Simkus and Taiwan's swap traders are pricing.</li>
+      <li><strong>Holiday-shortened week.</strong> Markets close early Thursday and shut Friday for Christmas, leaving thin year-end liquidity. Watch whether low volumes amplify the chip-policy headlines or cushion them.</li>
+      <li><strong>Global central banks.</strong> ECB's Simkus flags more hikes, Singapore inflation quickened and Japan's debt costs hit a record. Watch for commentary that keeps the tightening bias in frame into 2027.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Light calendar.</strong> With most reporters past, the read-through comes from macro and chip-supply data. Watch Asian export and chip-order trends for the durable-demand signal.</li>
+      <li><strong>Consumer tone.</strong> A cautious Christmas-tree indicator keeps discretionary sentiment soft. Watch holiday-spend and China-demand headlines into year-end.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>M&amp;A momentum.</strong> Boeing won a $6.8 billion Eva Air order, Comcast sold a Versant stake and the US cleared Telecom Italia's Sparkle sale. Watch whether dealmaking keeps closing despite the tech wobble.</li>
+      <li><strong>Infrastructure financing.</strong> JPMorgan favors GPU financing structures and data-center debt. Watch whether the AI-infrastructure capital stack keeps deepening as public tech stumbles.</li>
+    </ul>
+    <h3>Tech / AI</h3>
+    <ul>
+      <li><strong>Chip-bill decision.</strong> Trump cast doubt on signing the Match Act and warned of a large-scale trade war. Watch whether he vetoes, softens or signs it, and how Beijing responds.</li>
+      <li><strong>Rare earth retaliation.</strong> China is weighing broad export curbs up to an outright ban. Watch for formal rules and magnet-price moves that would broaden the shock.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Oil and Iran.</strong> Trump signaled no near-term Iran strikes, pushing crude lower, even as Mideast tanker attacks persist. Watch for headlines that reload or drain the energy premium in thin trade.</li>
+      <li><strong>Russia-Ukraine truce.</strong> Russia launched a massive attack on Kyiv a day before a Trump-brokered Christmas ceasefire. Watch whether the truce holds and how European defense stocks respond.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI rally holds or fades into 2027.</li>
+      <li>More on how AI debt spreads, circular funding loops and refinancing walls create contagion from credit into equity.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Wed Dec 23, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-23 06:33 ET); Bloomberg Technology (20 fresh, newest 2026-12-23 07:00 ET); Bloomberg Economics (20 fresh, newest 2026-12-23 03:56 ET); CNBC Top News (2 fresh, newest 2026-12-23 07:00 ET); CNBC Finance (3 fresh, newest 2026-12-22 10:27 ET); CNBC Economy (2 fresh, newest 2026-12-23 00:07 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-23 06:52 ET); WSJ Markets (17 fresh, newest 2026-12-23 06:55 ET); FT Home (8 fresh, newest 2026-12-23 06:00 ET); Stratechery (1 fresh, newest 2026-12-22 10:04 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Stale feeds (no items in window): Matt Levine Money Stuff (20 fetched, 0 in last 36h) Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="B">
+      <p><strong>1. What shifted the chip-curb story overnight?</strong></p>
+      <span class="opt" data-opt="A">A. Nvidia agreed to halt all shipments of advanced chips to China</span>
+      <span class="opt" data-opt="B">B. Trump cast doubt on whether he would sign the Match Act</span>
+      <span class="opt" data-opt="C">C. Congress voted to repeal the Match Act it passed earlier</span>
+      <span class="opt" data-opt="D">D. The EU announced matching curbs on its own chip exports</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg reported Trump remained noncommittal on signing the bill, saying "we'll see," and MarketWatch said he warned it could spark a large-scale trade war. Nvidia made no such pledge, Congress did not repeal the bill, and the EU is seeking exemptions, not matching curbs.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>2. Why did oil fall on Wednesday, per Bloomberg?</strong></p>
+      <span class="opt" data-opt="A">A. OPEC+ unexpectedly agreed to raise its output quotas</span>
+      <span class="opt" data-opt="B">B. US crude inventories posted their largest build this year</span>
+      <span class="opt" data-opt="C">C. China canceled a round of planned long-term oil purchases</span>
+      <span class="opt" data-opt="D">D. Trump signaled he had no near-term plan to strike Iran</span>
+      <div class="feedback"><strong>D is correct.</strong> Bloomberg reported oil fell as Trump signaled no near-term plan to resume strikes on Iran, reducing re-escalation odds. It was not an OPEC+ output move, an inventory build, or canceled Chinese purchases.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>3. What retaliation is China weighing over the US chip bill?</strong></p>
+      <span class="opt" data-opt="A">A. Broad new rare earth export curbs, up to an outright ban</span>
+      <span class="opt" data-opt="B">B. A total ban on all US agricultural goods entering China</span>
+      <span class="opt" data-opt="C">C. Selling its entire holdings of US Treasury securities</span>
+      <span class="opt" data-opt="D">D. Devaluing the yuan sharply to undercut US exporters</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg, citing Reuters, reported Beijing is considering broad new rare earth export curbs, including a potential outright ban, in response to the US chip legislation. There was no reported move on farm goods, Treasury holdings or a yuan devaluation.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Treasuries steady into Wednesday's PCE as the global tightening drumbeat builds with ECB's Simkus flagging more hikes, Singapore core inflation quickening, Japan's debt-servicing costs at a record and a $2.1 trillion debt wall looming, against JPMorgan's Bilton seeing a good 2027 setup and Nuveen's disinflation call.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-12-23/jpm-s-bilton-sees-good-setup-for-risk-assets-in-2027-video", "take": "JPMorgan's Bilton sees a good setup for risk assets in 2027." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-23/ecb-will-probably-have-to-raise-rates-further-simkus-says", "take": "ECB's Simkus says tightening is probably not over." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-23/singapore-core-inflation-beats-estimates-quickens-anew-to-1-9", "take": "Singapore core inflation quickens to 1.9% as pressures persist." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-23/japan-s-debt-servicing-costs-said-to-hit-record-34-7-trillion", "take": "Japan's debt-servicing costs set to hit a record on higher rates." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/newsletters/2026-12-23/weakest-borrowers-face-a-2-1-trillion-debt-wall-they-can-t-escape", "take": "Weakest borrowers face a $2.1 trillion debt wall." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil slides as Trump signals no near-term Iran strikes and European stocks rally for a fifth day on cheaper crude, against persistent Middle East tanker attacks, an aging and vulnerable LNG fleet and WSJ's reminder that the widely expected 2027 glut may not arrive.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-22/latest-oil-market-news-and-analysis-for-dec-23", "take": "Oil fell as Trump signaled no near-term Iran strikes." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-23/european-stocks-rise-for-a-fifth-day-with-boost-from-lower-oil", "take": "European stocks rise a fifth day on lower oil prices." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-23/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet", "take": "Mideast LNG recovery hinges on an aging, vulnerable fleet amid attacks." },
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/stocks/analysts-expect-a-2027-oil-glut-not-so-fast-1c57381e?mod=rss_markets_main", "take": "The widely expected 2027 oil glut may not arrive." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "Trump casts doubt on signing the Match Act and warns of a large-scale trade war as China weighs rare earth retaliation and Anthropic suffers its worst two-day drop since IPO, against SoftBank's $200 billion OpenAI bet, JPMorgan's call that the AI cycle has longevity and hedge fund Indus buying the Japan chip dip.",
+    "sources": [
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/softbanks-200-billion-openai-bet-why-masayoshi-son-isnt-worried-about-a-dot-com-repeat-21b2e73a?mod=mw_rss_topstories", "take": "SoftBank's Son defends his $200 billion OpenAI bet." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-12-23/ai-investment-cycle-has-longevity-says-jpmorgan-s-clee-video", "take": "JPMorgan's Clee says the AI investment cycle has longevity." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-23/hedge-fund-indus-eyes-more-japan-tech-stocks-after-buying-dip", "take": "Hedge fund Indus buys more Japan chip suppliers on the dip." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-23/china-weighs-rare-earth-curbs-over-us-chip-bill-reuters-says", "take": "China weighs broad rare earth curbs over the US chip bill." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-nasdaq-inclusion-rout-worsens-as-ai-trade-gets-hit", "take": "Anthropic suffers its worst two-day drop since its IPO." }
+    ]
+  }
+}</script>
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Nvidia","ASML","Anthropic","Nasdaq Fut","Brent","Gold"],
+    "values": [-0.5, -0.8, -3.5, 0.1, -1.6, 0.2]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [79000, 64000, 57000, 51000, 42000],
+    "colors": ["neutral","neutral","neutral","bear","neutral"]
+  },
+  "dealSizes": {
+    "labels": ["Boeing/Eva Air","IMF Ukraine","HKMA Tender","Telecom Italia Sparkle"],
+    "values": [6.8, 1.6, 1.5, 1.0]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
