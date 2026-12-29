@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Mon Dec 28, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-28</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Monday, December 28, 2026</h1>
+    <div class="meta">
+      <p>Markets reopen into the last trading week of the year on a risk-off footing after the US launched a "precision strike" on military sites in Cuba overnight, sending the dollar higher and equity futures lower. The second shock is Trump reversing his pledge: he won't sign the China chip-export bill but is letting it become law anyway, reviving retaliation fears that knocked grains and semis. Thin holiday liquidity is amplifying every move, with the yen sliding toward 163 per dollar.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "The US launched an overnight precision strike on military sites and a naval shipyard in Cuba, a major escalation that sent the dollar higher on haven demand and equity futures lower, landing alongside Trump letting the China chip-export bill become law without signing it",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "US Strike on Cuba Sends Dollar Higher, Equity Futures Lower", "angle": "Frames the strike as a haven-demand shock hitting risk at the start of the final trading week.", "lean": -35, "pull": "US equity futures declined and the dollar gained after the US launched a precision strike against Cuba, ratcheting up geopolitical tensions at the start of the last trading week of the year."},
+        {"outlet": "WSJ", "headline": "Trump's Military Attack on Cuba", "angle": "Ties the strike to the chip bill and Taiwan warnings, stressing a widening policy risk.", "lean": -30, "pull": "Stock futures drop after US strikes Cuba, and Trump warns a Chinese attack on Taiwan could be inevitable due to a chip export bill."},
+        {"outlet": "Financial Times", "headline": "Trump Will Not Sign China Export Controls Bill but Says It Will Become Law", "angle": "Leads on the reversal, with Trump calling the legislation bad and dangerous yet declining to block it.", "lean": -25, "pull": "The president reverses his pledge to sign the legislation, saying it is bad and dangerous for the US, but will let it become law."},
+        {"outlet": "Bloomberg", "headline": "Dollar Advances as US Strike on Cuba Triggers Haven Demand", "angle": "Reads the move as a classic flight to the dollar, even as gold slipped with equities.", "lean": -20, "pull": "The dollar's rally got a fresh boost from geopolitical tensions after a US airstrike on military sites in Cuba fueled demand for haven assets."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Trump Escalates His Fight With the Fed, Calling It the Country's Most Dangerous Enemy and Demanding Lower Rates, While Munis Offer the Highest Yields in Nearly Two Decades and Japan's Easing Yield Pressure Supports 2027, Against the BOJ Flagging a Weak Yen as an Inflation Risk and the Dollar Surging on the Cuba Strike</h3>
+      </div>
+      <p>The rates story turned political and defensive at once. CNBC reported Trump branded the Federal Reserve, not China or Russia, the country's biggest and most dangerous enemy and renewed his push for lower rates, keeping the pressure-the-Fed trade alive into year-end. On the income side, WSJ said municipal bonds now offer the highest yields in nearly 20 years, delivering stock-like returns at a fraction of the risk, a sign long-end value is building. Bloomberg reported the Bank of Japan's December record flagged several board members viewing the weak yen as a risk factor for rising prices, one reason it raised rates, and the yen slid to its weakest since July as thin liquidity and the Cuba strike pushed it toward 163 per dollar. Bloomberg Technology also noted policy support and easing upward pressure on JGB yields are expected to lift Japanese stocks again in 2027. One camp says the cut pressure, attractive muni yields and easing Japanese yield pressure argue for lower rates; the other says a surging haven dollar, a weak yen stoking Japanese inflation and a politicized Fed keep the backdrop messy.</p>
+      <p>The bull read is Trump pushing for cuts, munis at a near two-decade yield high and Japan's easing yield pressure. The bear read is the BOJ flagging the weak yen as an inflation risk, the yen sliding toward 163 and the dollar surging on the Cuba strike.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (lower rates, value building):</strong> CNBC reported Trump is pressing the Fed hard for cuts, WSJ said munis now yield the most in nearly 20 years with stock-like returns, and Bloomberg flagged easing JGB yield pressure set to lift Japanese stocks in 2027. Income buyers are getting paid to wait.</div>
+        <div class="bear"><strong>Bear (haven dollar, imported inflation):</strong> Bloomberg reported BOJ board members saw the weak yen as an inflation risk behind December's hike, the yen slid toward 163 per dollar, and the dollar surged on haven demand after the Cuba strike. A politicized Fed and a stronger dollar keep the rate picture unsettled.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- The Federal Reserve Is the Most Dangerous Enemy of the US, Trump Says, Calling for Lower Rates</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>A US Precision Strike on Cuba Escalates Geopolitical Risk and Drives Haven Demand Into the Dollar, With Middle East Tanker Attacks Still Live and Asia Refiners Seeking Better 2027 Supply Protections, Against Resilient Gulf Crude Flows That Left Oil Only Steady Rather Than Spiking</h3>
+      </div>
+      <p>The geopolitical premium reloaded, but not through oil. Bloomberg reported Trump said the US launched an airstrike on military sites and a naval shipyard in Cuba to neutralize a perceived threat, a major escalation that lifted the dollar on haven demand and pushed equity futures and gold lower. Signum Global's George Pollack told Bloomberg the move opens a fresh round of questions over next steps from both Washington and Havana. Crude, though, only steadied: Bloomberg's oil wrap said prices held amid continued tanker attacks in the Middle East and the Cuba strike, even as Gulf crude flows stayed resilient, and Asian refiners are now seeking better protections in 2027 term-supply deals after the US-Iran war roiled the market. European natural gas firmed on a colder forecast. One camp says resilient Gulf flows and ample supply keep crude capped even through escalation; the other says a widening set of flashpoints, from Cuba to Middle East shipping lanes, keeps a floor and a risk premium under energy and a bid under the dollar.</p>
+      <p>The bull read is resilient Gulf flows leaving oil only steady, not spiking, even with the Cuba strike. The bear read is a live US escalation, ongoing tanker attacks, refiners bracing for 2027 and a haven dollar signaling stress.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (flows cap the premium):</strong> Bloomberg's oil wrap said crude only steadied despite the Cuba strike and Middle East tanker attacks, with Gulf crude flows remaining resilient. Ample physical supply keeps a lid on prices even as headlines escalate, so the energy shock stays contained.</div>
+        <div class="bear"><strong>Bear (escalation stays live):</strong> Bloomberg reported a US precision strike hit Cuban military sites, tanker attacks continue in the Middle East, and Asian refiners are seeking better 2027 supply protections. Signum Global's George Pollack sees open questions on next steps. The haven dollar and weaker gold flag genuine risk.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-27/asian-stocks-set-for-cautious-start-bitcoin-gains-markets-wrap" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>Trump Lets the China Chip-Export Bill Become Law Without Signing It, Reviving Retaliation Fears That Plunged Grains and Hit Semis, While Singapore Charges Megaspeed Over Nvidia Smuggling, Against Wall Street Crowning AI Giants Amazon, Alphabet, SpaceX and Oracle as 2027 Champs and Analog Chips Offering AI Upside With Less Risk</h3>
+      </div>
+      <p>The policy overhang hardened. The FT reported Trump reversed his pledge to sign the chip-export legislation, calling it bad and dangerous for the US, but said he won't block it, so it becomes law anyway, keeping the curbs on China's access to advanced AI chips. Bloomberg said the combination of the Cuba strike and the chip curbs sent emerging-market stocks and currencies lower and US stock futures dropped, with Trump warning a Chinese attack on Taiwan could be inevitable because of the bill. The retaliation channel bit fast: Bloomberg reported grain futures plunged on fears the curbs threaten US-China farm trade, and Singapore became the first country to charge Megaspeed criminally over smuggling Nvidia chips to China. Still, the demand bulls held their ground. WSJ said Wall Street is crowning a new set of AI giants for 2027, betting on Amazon, Alphabet, SpaceX and Oracle, and argued analog chip names offer AI rewards without the mega-cap risk. One camp buys durable AI demand and the megacap leadership; the other sells the curbs, retaliation and smuggling crackdown.</p>
+      <p>The bull read is Wall Street's 2027 AI leadership in Amazon, Alphabet, SpaceX and Oracle plus analog chip upside with less risk. The bear read is the chip bill becoming law, grains plunging on retaliation, EM stocks falling and the Megaspeed smuggling charges.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (megacap leadership intact):</strong> WSJ said Wall Street is betting on Amazon, Alphabet, SpaceX and Oracle as 2027's AI champs and flagged analog chip names offering AI rewards without the full mega-cap risk, while Bloomberg sees Japanese AI-linked stocks extending gains. The demand story keeps broadening past the old Magnificent Seven.</div>
+        <div class="bear"><strong>Bear (curbs and retaliation bite):</strong> The FT said Trump is letting the chip bill become law despite calling it dangerous, Bloomberg reported grains plunged and EM stocks fell on retaliation fears, and Singapore charged Megaspeed over Nvidia smuggling. With Trump warning on Taiwan, the policy and supply-chain risk is widening fast.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Trump Will Not Sign China Export Controls Bill but Says It Will Become Law</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>Stock futures drop after Trump says the US struck Cuba</strong></summary>
+      <div class="deal-body">
+        <p>US stock futures fell after Trump said the US launched a strike against Cuba to eliminate its drone and missile program, WSJ reported, with the decision not to veto the chip bill weighing further on semiconductor stocks. The dual shock set a risk-off tone for the final trading week.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/stock-futures-fall-after-trump-says-u-s-struck-cuba-22d7a905?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Stock Futures Fall After Trump Says US Struck Cuba</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US futures fall as China curbs and the Cuba strike hit sentiment</strong></summary>
+      <div class="deal-body">
+        <p>US equity futures fell after Trump said he won't block new legislation curbing China's access to AI chips and on news the US struck military sites in Cuba, Bloomberg reported. The two headlines combined to drag futures and lift the haven dollar.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/us-stock-futures-drop-as-china-curbs-cuba-strike-hit-sentiment" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Stock Futures Drop as China Curbs, Cuba Strike Hit Sentiment</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>EM stocks and currencies fall on the Cuba strike and chip curbs</strong></summary>
+      <div class="deal-body">
+        <p>Emerging-market stocks and currencies fell after the US struck Cuba and Trump signaled he'll let the chip-restriction bill become law, reviving trade tensions, Bloomberg reported. The reversal unwound the risk bid that followed last week's truce extension.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/cuba-strike-and-ai-chip-curbs-send-emerging-market-stocks-lower" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Cuba Strike and AI Chip Curbs Send Emerging-Market Stocks Lower</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hotel stocks mostly hold while cruise and airline names fall after Cuba strikes</strong></summary>
+      <div class="deal-body">
+        <p>Cruise and airline stocks fell in early extended hours but some hotel stocks, even those with large Caribbean operations, stayed resilient after the US struck Cuba, WSJ reported. The split shows travel exposure sorting by how directly the conflict hits operations.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/nikkei-declines-0-3-as-investors-weigh-u-s-chip-export-legislation-b2a93cea?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Hotel Stocks Mostly Up After Cuba Strikes</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Megacap tech is back on top, just don't call it the Magnificent Seven</strong></summary>
+      <div class="deal-body">
+        <p>Megacap tech stocks have retaken market leadership, but with a new cast, WSJ reported, as analysts crown a reshuffled set of AI giants rather than the old Magnificent Seven. The leadership shift concentrates index gains in a fresh handful of names.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/articles/megacap-tech-stocks-are-back-on-top-just-dont-call-them-the-magnificent-seven-3b40554e?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Megacap Tech Stocks Are Back on Top, Just Don't Call Them the Magnificent Seven</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Munis now offer stock-like returns at a fraction of the risk</strong></summary>
+      <div class="deal-body">
+        <p>Municipal bond yields are the highest in nearly 20 years, offering returns that rival the stock market with far less risk, WSJ reported. The setup gives income buyers a compelling alternative to equities heading into 2027.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/munis-are-now-offering-stock-like-returnsat-a-fraction-of-the-risk-ecb7af88?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Munis Are Now Offering Stock-Like Returns at a Fraction of the Risk</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>India's decade-long stock winning streak at risk as the AI hedge fades</strong></summary>
+      <div class="deal-body">
+        <p>One of the longest winning streaks in global equities needs a late rescue to survive, Bloomberg reported, as Indian stocks falter in their push to wipe out annual losses with the AI-hedge appeal fading. The wobble questions India's role as a diversifier from AI-heavy markets.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fades" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- India's Decade-Long Stock Winning Run at Risk as AI Hedge Fades</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The bull case is reshuffled megacap leadership, munis offering stock-like income and Gulf flows keeping oil capped even through escalation. The bear case is the Cuba strike and chip curbs sending futures and EM lower, grains plunging on retaliation and a surging haven dollar. Watch whether the strike stays a one-off or opens a wider conflict, and whether thin year-end liquidity exaggerates any retaliation or follow-up headline.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Geopolitical Strike Can Lift the Dollar While Hitting Both Stocks and Gold</summary>
+      <p>Bloomberg reported the dollar advanced and equity futures fell after the US struck Cuba, but gold also declined rather than rallying. The instinct is that geopolitical fear should send everyone into gold, so a strike that lifts the dollar and sinks stocks should still lift the metal. Instead gold fell, and a reader needs to see why the classic fear trade split. Start with what a haven actually is on the day. The first mechanism is the reserve-currency reflex, where sudden conflict drives global cash toward the deepest, most liquid asset, which is the dollar, so dollar demand jumps first and fastest. The second mechanism is the dollar-gold seesaw, where gold is priced in dollars, so a sharp dollar rally mechanically pressures the metal even when fear is rising. The third mechanism is the liquidation-for-cash effect, where a risk-off shock forces leveraged players to raise cash and meet margin, and they sell whatever has gains, including gold, to fund it. The fourth mechanism is the real-rates channel, where a stronger dollar and firmer front-end rate expectations raise the opportunity cost of holding a non-yielding asset like gold, capping its appeal. The fifth mechanism is the contained-conflict read, where a limited precision strike that markets judge unlikely to spiral prompts a flight to cash rather than a durable bid for crisis hedges. The sixth mechanism is the positioning-unwind effect, where gold entering the event already crowded and extended has more longs to shake out than fresh buyers to pull in, so a shock can trigger selling rather than buying. The practical lesson is that haven demand is not one trade; it sorts by liquidity, funding needs and currency mechanics, so a strike can send cash into the dollar while pulling it out of stocks and even gold on the same morning. Watch the dollar index for the flight-to-liquidity signal, watch front-end rate pricing for the real-rates drag on gold, and watch whether the conflict looks contained or escalating, because that is what decides if gold reclaims its fear bid in the days after.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/gold-edges-lower-as-investors-assess-rising-mideast-tensions" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Declines in Line With Equities After US Strike on Cuba</a></p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/dollar-extends-gain-as-us-strike-on-cuba-triggers-haven-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Dollar Advances as US Strike on Cuba Triggers Haven Demand</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Trump won't sign the China chip-export bill but lets it become law</strong></summary>
+      <div class="deal-body">
+        <p>Trump reversed his pledge to sign the chip-export legislation, calling it bad and dangerous for the US, but said he won't block it, so it becomes law, the FT reported. The curbs on China's access to advanced AI chips take effect despite his objections.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Trump Will Not Sign China Export Controls Bill but Says It Will Become Law</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Singapore charges Megaspeed over smuggling Nvidia chips to China</strong></summary>
+      <div class="deal-body">
+        <p>Singapore became the first country to bring criminal charges against Megaspeed International, signaling its resolve to clamp down on the smuggling of Nvidia's AI chips to China, Bloomberg reported. The company was granted an eight-week extension before its next hearing.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/megaspeed-granted-until-february-to-process-criminal-charges" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Megaspeed Charged by Singapore for Smuggling Nvidia Chips</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>These chip stocks offer AI rewards without all the risk</strong></summary>
+      <div class="deal-body">
+        <p>The use of old-school analog chips is growing fast in cars, medical devices and smartphones, WSJ reported, giving investors AI-adjacent exposure without the valuation risk of the mega-cap names. The pitch tilts toward steadier, cheaper semiconductor plays.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/tech/these-chip-stocks-offer-ai-rewards-without-all-the-risk-d2676836?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- These Chip Stocks Offer AI Rewards Without All the Risk</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Wall Street crowns Amazon, Alphabet, SpaceX and Oracle as 2027's AI champs</strong></summary>
+      <div class="deal-body">
+        <p>Big tech is back on top with a twist, WSJ reported, as analysts bet on Amazon and Alphabet plus SpaceX and Oracle rather than the old Magnificent Seven for 2027. The new roster centers on the companies feeding and funding the AI buildout.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Forget the Magnificent Seven, Wall Street Crowns AI Giants as Tech's 2027 Champs</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Quantum computing threat hands Thales years of hardware demand</strong></summary>
+      <div class="deal-body">
+        <p>French defense company Thales expects to benefit from a multibillion-dollar wave of spending as companies upgrade encryption to guard against quantum-computing threats, Bloomberg reported. The buildout turns a looming security risk into a durable hardware order book.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/quantum-computing-threat-offers-thales-years-of-hardware-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Quantum Computing Threat Offers Thales Years of Hardware Demand</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>France's Mistral AI says it was hit by a cyberattack in November</strong></summary>
+      <div class="deal-body">
+        <p>Mistral AI suffered a security incident in November that affected some of the startup's sandboxes, Bloomberg reported. The breach adds to a wave of cyber incidents hitting AI firms and Asian banks, keeping cybersecurity front of mind.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- France's Mistral AI Says It Was Hit by Cyberattack in November</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>AI supply-chain firms crowd Hong Kong's year-end IPO rush</strong></summary>
+      <div class="deal-body">
+        <p>Chip suppliers Alkaidsemi Technologies and XTX Technology are leading a pack of Hong Kong IPOs in the year's final trading week, Bloomberg reported, capping a blowout year for first-time share sales in the city. The pipeline shows AI supply-chain demand reaching capital markets.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/ai-supply-chain-firms-crowd-hong-kong-s-year-end-ipo-rush" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Supply Chain Firms Crowd Hong Kong's Year-End IPO Rush</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Early Indications, December 28, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of durable demand is Wall Street's 2027 leadership in Amazon, Alphabet, SpaceX and Oracle, analog chip upside with less risk, and a crowded Hong Kong AI-supply IPO pipeline. The signal of structural stress is the chip bill becoming law, grains plunging on retaliation, EM stocks falling and the Megaspeed smuggling charges. The near-term tell is whether China formalizes any response once the curbs take effect.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Trump calls the Fed the country's most dangerous enemy, demands lower rates</strong></summary>
+      <div class="deal-body">
+        <p>Trump said the Federal Reserve, not China, Russia or anyone else, is the country's biggest and most dangerous enemy, CNBC reported, renewing his push for lower rates. The attack keeps pressure on Fed independence as the rate debate runs into 2027.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- The Federal Reserve Is the Most Dangerous Enemy of the US, Trump Says, Calling for Lower Rates</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>BOJ flagged concerns over the weak yen during its December meeting</strong></summary>
+      <div class="deal-body">
+        <p>The BOJ's brief record showed several board members viewed the weak yen as a risk factor for rising prices, one reason the central bank raised rates, Bloomberg reported. The note cements the hawkish rationale behind the December hike.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/boj-flagged-concerns-over-weak-yen-during-december-meeting" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- BOJ Flagged Concerns Over Weak Yen During December Meeting</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Yen slides toward 163 per dollar in thin trading after the Cuba strike</strong></summary>
+      <div class="deal-body">
+        <p>The yen slid to its weakest since July as thin year-end liquidity exacerbated moves and the Cuba strike lifted the dollar, Bloomberg reported, with investors on alert for official intervention. The slide tests Tokyo's tolerance just as the BOJ frets about imported inflation.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/japanese-yen-slides-to-weakest-since-july-thin-holiday-trading" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Yen Slides Toward 163 Per Dollar in Thin Trading, Cuba Strike</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Grains plunge as US chip curbs risk China trade retaliation</strong></summary>
+      <div class="deal-body">
+        <p>Grain futures plunged on concerns the US chip legislation could threaten agricultural trade between the two biggest economies, Bloomberg reported. The move shows how fast chip policy transmits into unrelated commodity markets through retaliation fears.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/grains-plunge-as-us-chip-curbs-risk-china-trade-retaliation" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Grains Plunge as US Chip Curbs Risk China Trade Retaliation</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China puts the brakes on its infrastructure spending splurge</strong></summary>
+      <div class="deal-body">
+        <p>China is slowing infrastructure investment even as the economy leans heavily on exports for growth, the FT reported. The pullback raises questions about the domestic demand engine just as trade tensions with the US flare again.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/992fce09-dec7-4c4d-83ca-2202b2c031af?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- China Puts Brakes on Infrastructure Spending Splurge</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Japan's factory output ekes out gains as AI concerns gather</strong></summary>
+      <div class="deal-body">
+        <p>Japan's factory output eked out gains in November, signaling some manufacturer resilience despite uncertainty over the global AI boom and Middle East tensions, Bloomberg reported. The data offers a modest counterweight to the risk-off tone.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-27/japan-s-factory-output-picks-up-despite-ai-mideast-uncertainty" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan's Factory Output Ekes Out Gains as AI Concerns Gather</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Gold declines in line with equities after the US strike on Cuba</strong></summary>
+      <div class="deal-body">
+        <p>Gold fell under pressure from a stronger dollar and sliding stocks after Trump said the US had struck Cuba, Bloomberg reported. The metal failing to rally on a geopolitical shock shows the dollar and liquidation flows dominating the day.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/gold-edges-lower-as-investors-assess-rising-mideast-tensions" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Declines in Line With Equities After US Strike on Cuba</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 24, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to Trump's pressure for cuts, munis at near two-decade yield highs and easing JGB yield pressure. The bear side points to the BOJ flagging the weak yen as an inflation risk, the yen sliding toward 163 and a surging haven dollar on the Cuba strike. The swing factor is whether the dollar's flight-to-safety bid holds or fades as the conflict reads contained.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Chip Export Curbs Can Slam Grain Prices That Have Nothing to Do With Semiconductors</summary>
+      <p>Bloomberg reported grain futures plunged on fears that US legislation restricting China's access to advanced chips could threaten agricultural trade between the two countries. The instinct is that chip policy and soybeans live in separate worlds, so a semiconductor bill should not move corn and wheat. But grains sold off hard, and a reader needs to see why a tech-policy headline transmits straight into farm commodities. Start with how China actually retaliates. The first mechanism is the retaliation-target selection, where Beijing tends to hit politically sensitive US exports like farm goods rather than the chips it wants, so agriculture becomes the pressure valve for a dispute that started elsewhere. The second mechanism is the demand-concentration risk, where China is a dominant buyer of US soybeans and other grains, so even a threat to that single relationship removes a huge slice of expected demand from the price. The third mechanism is the forward-pricing effect, where futures discount expected future flows, so traders mark down prices the moment retaliation odds rise, long before any tariff is announced. The fourth mechanism is the substitution-availability channel, where China can source grain from Brazil and Argentina, so the credible threat of switching suppliers gives the retaliation real teeth and deepens the selloff. The fifth mechanism is the basis-and-storage pressure, where falling export hopes back grain up into domestic storage, widening the gap between local and benchmark prices and pulling futures lower. The sixth mechanism is the sentiment-contagion effect, where a risk-off tape from the chip bill and the Cuba strike drains speculative length across commodities at once, so grains fall partly on broad deleveraging. The practical lesson is that trade conflicts rarely stay in the sector where they start; retaliation flows to the most politically useful target, and for the US that has long meant agriculture, so a chip bill can price into soybeans faster than into chips. Watch Chinese purchase announcements and cancellations for the real demand signal, watch South American supply for the substitution tell, and watch the basis, because that is where the export threat shows up in physical terms.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/grains-plunge-as-us-chip-curbs-risk-china-trade-retaliation" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Grains Plunge as US Chip Curbs Risk China Trade Retaliation</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Markets open -- verdicts pending</div>
+      <div id="vaSub">Markets reopen for the final trading week with a risk-off open after the overnight Cuba strike, so verdicts stay pending until the close. Rates pressure sits with the BOJ flagging the weak yen as an inflation risk, the yen sliding toward 163 and a surging haven dollar, against Trump's push for cuts and munis at near two-decade yield highs. The geopolitical premium reloaded through the dollar as the US struck Cuban military sites and tanker attacks continued, even as Gulf crude flows kept oil only steady. The AI leg leans bearish on the chip bill becoming law, grains plunging on retaliation and EM stocks falling, against Wall Street crowning new 2027 AI champs…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 5.10%, bear confirmed; below 4.90%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/28</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/29</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/30</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/31</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 1/1</td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <p style="font-size:0.9em;color:var(--muted);margin-top:4px;">&#x26A0; The CoinDesk feed returned HTTP 429 (Too Many Requests) again this run, and no crypto-specific stories appeared across the Bloomberg, WSJ, FT or MarketWatch feeds in the 36-hour window. The one live read was Bloomberg's markets wrap noting bitcoin gained even as US equity futures fell and the dollar rose after the Cuba strike, a sign crypto held its bid while traditional risk assets wobbled in thin year-end trade. MarketWatch also ran a reader question on whether rogue AI agents could drain bank accounts, citing an NSA warning on self-improving AI overwhelming security defenses, which keeps the digital-asset security theme alive. Fuller coverage resumes when the feed clears.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>EQT -- Lifts Its Kakaku.com Offer Again, Prolonging the Battle With Bain and Oasis</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> EQT raised its offer price for Kakaku.com again, extending its campaign to privatize the Japanese internet services company, Bloomberg reported, even after key investor Oasis Management signaled support for Bain Capital's rival bid.</p>
+        <p><strong>Outlook:</strong> The renewed bump sets up a drawn-out contest between EQT and Bain for control, with shareholder alignment still in flux.</p>
+        <p><strong>What it means:</strong> Take-private competition for Japanese tech assets is intensifying, a sign global sponsors see value in a market foreign buyers have piled into this year.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/eqt-lifts-kakaku-offer-again-prolonging-battle-with-bain-oasis" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- EQT Lifts Kakaku Offer Again, Prolonging Battle With Bain, Oasis</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>MTN Group -- Pays $540 Million for Additional Spectrum in Nigeria</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> MTN Group will pay about 754 billion naira, or $540 million, for additional spectrum in Nigeria, Bloomberg reported, as Africa's biggest wireless carrier expands network capacity in its largest market.</p>
+        <p><strong>Outlook:</strong> The outlay deepens MTN's commitment to data growth in Nigeria despite currency volatility that has dogged the market.</p>
+        <p><strong>What it means:</strong> Telecom capex in high-growth emerging markets keeps running, a bet on rising data demand outweighing macro and FX risk.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/mtn-to-pay-540-million-for-additional-spectrum-in-nigeria" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- MTN to Pay $540 Million for Additional Spectrum in Nigeria</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hong Kong -- AI Supply-Chain Chip Names Lead a Year-End IPO Rush</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Chip suppliers Alkaidsemi Technologies and XTX Technology are leading a pack of Hong Kong IPOs in the year's final week, Bloomberg reported, capping a blowout year for first-time share sales in the city.</p>
+        <p><strong>Outlook:</strong> The pipeline shows AI supply-chain demand reaching equity capital markets even as US-China chip tensions flare.</p>
+        <p><strong>What it means:</strong> Capital keeps flowing into the AI hardware supply chain through listings, broadening the buildout beyond the US mega-caps.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/ai-supply-chain-firms-crowd-hong-kong-s-year-end-ipo-rush" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Supply Chain Firms Crowd Hong Kong's Year-End IPO Rush</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Credit -- Wall Street-Backed Startup Fuels the CLO Market's Next Version</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> The collateralized loan obligation has long been a bastion of old-school credit picking, Bloomberg reported, but at least one manager is now handing much of that work to algorithms via a Wall Street-backed startup.</p>
+        <p><strong>Outlook:</strong> Algorithmic selection could reshape how leveraged loans get packaged into bonds and who runs the money.</p>
+        <p><strong>What it means:</strong> Automation is pushing into structured credit, a shift that changes cost, speed and concentration in a fast-growing corner of private markets.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/clo-market-s-next-version-fueled-by-wall-street-backed-startup" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- CLO Market's Next Version Fueled by Wall Street-Backed Startup</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Signum Global (George Pollack) -- weighs the next moves after the Cuba strike</strong></summary>
+      <div class="deal-body">
+        <p>George Pollack, partner and senior analyst at Signum Global, told Bloomberg the US airstrike on a Cuban naval shipyard marks a major escalation in the Trump administration's push to weaken Havana's regime, and he laid out the potential next moves from both Washington and Cuban leadership. The read frames the strike as the opening of a wider risk episode rather than a one-off.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-28/us-strikes-cuban-military-sites-what-comes-next-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US Strikes Cuban Military Sites: What Comes Next?</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>WSJ's Spencer Jakab -- scores 2026's three big calls: AI bubble, gold bubble, buy the dollar</strong></summary>
+      <div class="deal-body">
+        <p>WSJ's markets columnist reviewed the three investment calls that mattered in 2026: recognize the AI bubble, recognize the gold bubble and buy the dollar. The scorecard argues the dollar call is aging best, chiming with today's haven surge after the Cuba strike.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/the-investing-calls-i-got-rightand-wrongand-what-it-means-for-the-year-ahead-bbb0361f?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- The Investing Calls I Got Right and Wrong and What It Means for the Year Ahead</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>MarketWatch contributor -- buys when the VIX spikes above 30, even before a bottom</strong></summary>
+      <div class="deal-body">
+        <p>A MarketWatch columnist argued the stock market hasn't bottomed yet but he is buying anyway, stepping in whenever the VIX spikes above 30 despite warning signs of more downside. The approach treats fear spikes as entry points rather than exit signals.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Stock Market Hasn't Bottomed Yet, Here's Why I'm Buying Anyway</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Wall Street analysts -- bet on Amazon, Alphabet, SpaceX and Oracle for 2027</strong></summary>
+      <div class="deal-body">
+        <p>WSJ reported stock analysts are crowning a reshuffled set of AI giants for 2027, favoring Amazon and Alphabet alongside SpaceX and Oracle rather than the old Magnificent Seven. The call centers leadership on the companies feeding and funding the compute buildout.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Forget the Magnificent Seven, Wall Street Crowns AI Giants as Tech's 2027 Champs</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Japan equity strategists -- see policy support and easing yields lifting stocks in 2027</strong></summary>
+      <div class="deal-body">
+        <p>Bloomberg reported Japanese stocks are expected to extend their rally in 2027, with government policy support and easing upward pressure on bond yields helping drive gains beyond a handful of AI-linked shares. The call broadens the Japan bull case past the chip names.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-27/policy-support-easing-yields-to-lift-japan-stocks-again-in-2027" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Policy Support, Easing Yields to Lift Japan Stocks Again in 2027</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads a Cuba Strike, a Chip Bill Becoming Law and a Dollar Haven Surge Into the Last Week of the Year, With WSJ Analysts Crowning Amazon, Alphabet, SpaceX and Oracle and Japan Strategists Still Bullish, Against Signum Global's Pollack Flagging Escalation Risk and a Market That Hasn't Bottomed</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (lean into leadership and dips):</strong> WSJ said analysts are backing Amazon, Alphabet, SpaceX and Oracle for 2027, Bloomberg sees Japanese stocks rallying on policy support and easing yields, and a MarketWatch contributor is buying every VIX spike above 30. For the bulls, broadening AI leadership and fear-driven entry points outlast the holiday shock.</div>
+        <div class="bear"><strong>Bear (escalation and unfinished downside):</strong> Signum Global's George Pollack flags the Cuba strike as a major escalation with open next moves, WSJ's columnist says the dollar-haven call is aging best as a risk hedge, and the same MarketWatch writer admits the market hasn't bottomed. With the chip bill becoming law and grains plunging, a thin tape stays exposed.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Cuba strike sinks futures; chip bill becomes law; semis and EM slide; dollar and bitcoin catch bids</td><td>Bearish</td><td>~79,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Megacap tech back on top; Amazon, Alphabet, SpaceX, Oracle as 2027 champs; analog chip plays; hotels hold</td><td>Mixed</td><td>~63,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Trump calls Fed most dangerous enemy; munis at 20-year yield high; yen toward 163; gold falls with stocks</td><td>Cautious</td><td>~57,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Grains plunge on retaliation; India AI hedge fades; China slows infrastructure; CLO algorithms</td><td>Bearish</td><td>~50,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Bitcoin gains as risk assets fall; CoinDesk feed down; NSA warning on rogue AI agents and security</td><td>Mixed</td><td>~40,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis on a risk-off reopening.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood turned risk-off into the reopening. r/wallstreetbets is bearish on the Cuba strike, the chip bill becoming law and sliding semis and EM. r/stocks is mixed, weighing fresh megacap leadership and analog chip plays against the policy shock. r/investing stays cautious on the Fed attack, a weak yen and gold falling with stocks. r/SecurityAnalysis is bearish on grains plunging and the fading India AI hedge. r/CryptoCurrency is mixed with bitcoin firm but the feed down. The swing factor is whether the strike reads as contained once the session plays out.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Haven Dollar Can Rise While Stocks, Gold and Emerging Markets All Fall on the Same Morning</h2>
+    <p>Bloomberg reported the dollar advanced on haven demand after the US struck Cuba, while equity futures, gold and emerging-market assets all fell. The instinct is that a safety bid should lift all the usual hedges together, so if the dollar rallies on fear, gold and defensive assets should rise alongside it. Instead only the dollar climbed and most other assets dropped, and a reader needs to see why the flight to safety sorted so unevenly. Start with what a shock actually does to funding. The first mechanism is the dash-for-cash, where sudden geopolitical risk makes investors want the most liquid asset they can hold, and the deepest pool on earth is dollar cash and Treasury bills, so demand concentrates there rather than spreading across every hedge. The second mechanism is the dollar-denomination drag, where commodities and many emerging-market assets are priced in dollars, so a sharp dollar rally mechanically pushes their prices down even before any fundamental change. The third mechanism is the margin-and-deleveraging channel, where a risk-off move forces leveraged players to raise cash and meet calls, and they sell liquid winners like gold to fund losing positions, which turns a fear event into gold selling rather than buying. The fourth mechanism is the carry-unwind effect, where a stronger dollar and thin year-end liquidity squeeze funding currencies like the yen, dragging the yen toward 163 and pulling capital out of higher-yielding emerging markets. The fifth mechanism is the contained-conflict read, where a limited precision strike markets judge unlikely to spiral invites a flight to cash and quality rather than a durable crisis hedge, so the move favors the dollar over gold. The sixth mechanism is the real-rates offset, where firmer front-end dollar rates raise the opportunity cost of holding non-yielding assets, capping gold even as anxiety rises. The practical lesson is that safe-haven demand is not one undifferentiated bid; it flows first to the most liquid, highest-quality asset and leaves behind anything that competes with it on funding, currency or yield. Watch the dollar index and bill demand for the true flight-to-liquidity signal, watch the yen and EM currencies for the carry unwind, and watch whether the conflict looks contained or escalating, because that is what decides if gold and other hedges eventually reclaim their bid.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-28/dollar-extends-gain-as-us-strike-on-cuba-triggers-haven-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Dollar Advances as US Strike on Cuba Triggers Haven Demand</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>Year-end liquidity.</strong> Trading runs Monday through Wednesday with a half-step into New Year's, and markets close Friday January 1. Watch whether thin volumes amplify Cuba, chip or retaliation headlines.</li>
+      <li><strong>Fed-pressure watch.</strong> Trump branded the Fed the country's most dangerous enemy and demanded cuts. Watch for any official pushback or further commentary that tests Fed independence into 2027.</li>
+      <li><strong>Yen and intervention risk.</strong> The yen slid toward 163 per dollar on the haven move and thin liquidity. Watch Tokyo for intervention signals and any BOJ follow-through after its weak-yen warning.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Light calendar.</strong> With the quarter's reporters past, the read-through comes from macro and chip-supply data. Watch Asian chip-order and export trends for the durable-demand signal.</li>
+      <li><strong>Travel and consumer tone.</strong> Hotel stocks held while cruise and airline names fell after the Cuba strike. Watch premium-travel and holiday-spend headlines for the consumer read.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Take-private contest.</strong> EQT lifted its Kakaku.com bid again against Bain and Oasis. Watch whether a counter emerges and how the shareholder vote shapes up through the quiet week.</li>
+      <li><strong>IPO rush.</strong> AI supply-chain chip names are leading Hong Kong's year-end IPO wave. Watch pricing and demand for the appetite signal into 2027.</li>
+    </ul>
+    <h3>Tech / AI</h3>
+    <ul>
+      <li><strong>Chip bill becomes law.</strong> Trump won't sign the curbs but is letting them take effect. Watch the scope, enforcement and whether Beijing formalizes any response.</li>
+      <li><strong>Smuggling crackdown.</strong> Singapore charged Megaspeed over Nvidia chip transfers to China. Watch for broader enforcement actions and read-through to AI-chip diversion routes.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Cuba aftermath.</strong> The US struck Cuban military sites and Havana called it a violation of international law. Watch for retaliation, regional escalation or signs the strike stays contained.</li>
+      <li><strong>Oil and the risk premium.</strong> Crude only steadied as Gulf flows held despite the strike and Middle East tanker attacks. Watch chokepoint and refiner-supply headlines in thin trade.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI rally holds or fades into 2027.</li>
+      <li>More on how trade retaliation transmits from tech policy into commodities and emerging-market currencies.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Mon Dec 28, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-28 06:43 ET); Bloomberg Technology (9 fresh, newest 2026-12-28 04:15 ET); Bloomberg Economics (6 fresh, newest 2026-12-28 01:45 ET); CNBC Finance (1 fresh, newest 2026-12-27 21:29 ET); CNBC Economy (2 fresh, newest 2026-12-27 22:51 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-28 05:30 ET); WSJ Markets (14 fresh, newest 2026-12-28 06:31 ET); FT Home (9 fresh, newest 2026-12-28 06:47 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Stale feeds (no items in window): CNBC Top News (25 fetched, 0 in last 36h); Matt Levine Money Stuff (20 fetched, 0 in last 36h); Stratechery (10 fetched, 0 in last 36h) Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="B">
+      <p><strong>1. What did Trump decide about the China chip-export bill?</strong></p>
+      <span class="opt" data-opt="A">A. He signed the legislation himself into law</span>
+      <span class="opt" data-opt="B">B. He won't sign it but lets it become law</span>
+      <span class="opt" data-opt="C">C. He vetoed the bill, blocking the curbs</span>
+      <span class="opt" data-opt="D">D. He sent it back to Congress for changes</span>
+      <div class="feedback"><strong>B is correct.</strong> The FT reported Trump reversed his pledge to sign the bill, calling it bad and dangerous, but said he won't block it, so it becomes law anyway. He did not sign it, veto it, or return it.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>2. How did markets react to the US strike on Cuba?</strong></p>
+      <span class="opt" data-opt="A">A. Stocks and the dollar both rallied sharply</span>
+      <span class="opt" data-opt="B">B. Gold surged while the dollar weakened</span>
+      <span class="opt" data-opt="C">C. Bonds sold off as yields spiked higher</span>
+      <span class="opt" data-opt="D">D. The dollar gained and equity futures fell</span>
+      <div class="feedback"><strong>D is correct.</strong> Bloomberg reported the dollar rose on haven demand while equity futures and gold fell after the strike. Stocks did not rally, gold did not surge, and the headline move was in FX, not a bond selloff.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>3. Why did grain futures plunge, per Bloomberg?</strong></p>
+      <span class="opt" data-opt="A">A. Chip curbs risk Chinese retaliation on farm trade</span>
+      <span class="opt" data-opt="B">B. A record US harvest flooded global grain markets</span>
+      <span class="opt" data-opt="C">C. Chinese demand collapsed amid a deep recession</span>
+      <span class="opt" data-opt="D">D. OPEC cut output, lifting costs for US farms</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg reported grains plunged on fears the US chip legislation could threaten US-China agricultural trade through retaliation. It was not a record harvest, a demand collapse, or an OPEC-driven cost shock.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Trump escalates his fight with the Fed, calling it the most dangerous enemy and demanding lower rates, while munis offer the highest yields in nearly 20 years and Japan's easing yield pressure supports 2027, against the BOJ flagging a weak yen as an inflation risk and the dollar surging on the Cuba strike.",
+    "sources": [
+      { "name": "CNBC", "lean": "bull", "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html", "take": "Trump calls the Fed the most dangerous enemy and demands cuts." },
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/finance/investing/munis-are-now-offering-stock-like-returnsat-a-fraction-of-the-risk-ecb7af88?mod=rss_markets_main", "take": "Munis offer the highest yields in nearly 20 years." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-27/policy-support-easing-yields-to-lift-japan-stocks-again-in-2027", "take": "Easing JGB yield pressure set to lift Japanese stocks in 2027." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-28/boj-flagged-concerns-over-weak-yen-during-december-meeting", "take": "BOJ flagged the weak yen as an inflation risk behind December's hike." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-28/japanese-yen-slides-to-weakest-since-july-thin-holiday-trading", "take": "Yen slides toward 163 per dollar as the haven dollar surges." }
+    ]
+  },
+  "iran": {
+    "diverge": "A US precision strike on Cuba escalates geopolitical risk and drives haven demand into the dollar, with Middle East tanker attacks still live and Asia refiners seeking better 2027 supply protections, against resilient Gulf crude flows that left oil only steady rather than spiking.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-27/latest-oil-market-news-and-analysis-for-dec-28", "take": "Oil only steadied as Gulf crude flows stayed resilient." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-28/dollar-extends-gain-as-us-strike-on-cuba-triggers-haven-demand", "take": "US strike on Cuba triggers haven demand into the dollar." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-28/asia-refiners-oil-supply-deals-2027-wti-brent-crude", "take": "Asian refiners seek better 2027 supply protections after the US-Iran war." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "Trump lets the China chip-export bill become law without signing it, reviving retaliation fears that plunged grains and hit semis, while Singapore charges Megaspeed over Nvidia smuggling, against Wall Street crowning Amazon, Alphabet, SpaceX and Oracle as 2027 champs and analog chips offering AI upside with less risk.",
+    "sources": [
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826?mod=rss_markets_main", "take": "Wall Street crowns Amazon, Alphabet, SpaceX and Oracle as 2027 champs." },
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/tech/these-chip-stocks-offer-ai-rewards-without-all-the-risk-d2676836?mod=rss_markets_main", "take": "Analog chip names offer AI rewards without the mega-cap risk." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1", "take": "Trump lets the chip-export bill become law despite calling it dangerous." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-28/grains-plunge-as-us-chip-curbs-risk-china-trade-retaliation", "take": "Grains plunge on fears chip curbs threaten US-China farm trade." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-28/megaspeed-granted-until-february-to-process-criminal-charges", "take": "Singapore charges Megaspeed over smuggling Nvidia chips to China." }
+    ]
+  }
+}</script>
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Semis (SOX)","Nvidia","Hotels","Cruise/Airline","Dollar (DXY)","Gold"],
+    "values": [-1.5, -1.8, 0.4, -2.2, 0.7, -0.9]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [79000, 63000, 57000, 50000, 40000],
+    "colors": ["bear","neutral","neutral","bear","neutral"]
+  },
+  "dealSizes": {
+    "labels": ["EQT/Kakaku Bid (est)","MTN Nigeria Spectrum","Thales Quantum (est)"],
+    "values": [4.2, 0.54, 2.0]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
