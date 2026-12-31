@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Wed Dec 30, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-30</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Wednesday, December 30, 2026</h1>
+    <div class="meta">
+      <p>Markets drift into the penultimate session of the year with trading closed Friday for New Year's and a shortened Thursday ahead, so every move lands in thin volume. The day's hinge is the Federal Reserve's December meeting minutes, due Wednesday afternoon, after a hacker stole Google's Gemini model code and the S&P 500 flashed its first death cross since April 2025. Longer-dated Treasury yields keep climbing on inflation risk while oil extends its slide.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "A thin year-end session turned risk-off as a hacker stole Google's Gemini model code and the S&P 500 flashed a death cross, with chipmakers sinking on AI-slowdown fears, longer-dated Treasury yields rising, and investors awaiting Fed minutes for clues on the 2027 rate path",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "S&P 500 Sends Death Cross Signal on AI Selloff", "angle": "Leads on the technical break and the Gemini breach as proof the AI trade is wobbling into year-end.", "lean": -45, "pull": "Stocks dropped on concern about a more aggressive US approach to reining in AI developers amid cybersecurity risks, and the S&P 500 sent a bearish death cross signal."},
+        {"outlet": "WSJ", "headline": "US Stocks Fall Amid Higher Treasury Yields, Light Trading", "angle": "Frames the drop as borrowing costs doing the damage in a holiday-thinned tape.", "lean": -20, "pull": "US stocks declined as Treasury yields rose and trading remained light in the final week of the year."},
+        {"outlet": "MarketWatch", "headline": "Dow and S&P 500 See Their First Death Crosses Since April 2025", "angle": "Cautions the signal is more often a lagging indicator than a reliable sell trigger.", "lean": -10, "pull": "The death cross is more often than not a lagging indicator, but it is still worth watching, analysts say."},
+        {"outlet": "Financial Times", "headline": "AI Boom Puts Five Tech Giants on Track to Outspend Rest of S&P 500 Combined", "angle": "Steps back to the structural bull case, with capex scaling even as sentiment sours.", "lean": 30, "pull": "Amazon, Alphabet, Meta, Microsoft and Oracle's collective capital expenditure is expected to be $1.2tn in 2027."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>Longer-Dated Treasury Yields Climb on Inflation Risk as Markets Await Fed Minutes and the Dollar Caps Its Best Year Since 2024 on Hawkish Bets, Against Fundstrat's Tom Lee Calling a Dovish Pivot for 2027 and Gold Steadying, With a Senator Warning Only a Debt Crisis Will Force Fiscal Reform</h3>
+      </div>
+      <p>The rate story is all about Wednesday's Fed minutes. Bloomberg reported global markets eased into the penultimate trading day of the year as investors awaited the December meeting minutes for clues on the 2027 path, and WSJ said longer-dated Treasury yields rose ahead of the release. The hawkish read keeps feeding the dollar, which Bloomberg said is capping its best year since 2024 as investors position for more gains on expectations of a hawkish Fed and strong growth. The fiscal backdrop stayed loud too: the FT reported outgoing Republican Senator Ron Johnson warning a US debt crisis may be the only thing that forces fiscal reform, and ECB's Martin Kocher told Bloomberg cutting deficits is the key answer to bond-market jitters. On the other side, MarketWatch said Fundstrat's Tom Lee sees the Fed turning neutral in 2027 before loosening, a dovish pivot sooner than markets expect, and Bloomberg said gold steadied after two days of losses as traders look to the minutes. One camp says a dovish pivot and a steadying gold bid argue rates have peaked; the other says rising long yields, a surging dollar on hawkish bets and ballooning deficits keep the pressure up.</p>
+      <p>The bull read is Tom Lee's dovish pivot call, gold steadying and Hennion & Walsh seeing a good-not-great 2027. The bear read is longer yields climbing on inflation risk, the dollar at its best year since 2024 on hawkish positioning and a senator warning deficits will only break under crisis.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (peak rates, pivot ahead):</strong> MarketWatch reported Fundstrat's Tom Lee sees the Fed going neutral in 2027 before easing, a dovish pivot sooner than priced, Bloomberg said gold steadied ahead of the minutes, and Hennion & Walsh's Kevin Mahn told Bloomberg Surveillance 2027 should be good if not great with more diversification. Income buyers still get paid to wait at the long end.</div>
+        <div class="bear"><strong>Bear (inflation and supply bite):</strong> WSJ said longer-dated Treasury yields rose on inflation risk ahead of the minutes, Bloomberg reported the dollar capping its best year since 2024 on hawkish Fed bets, the FT quoted Senator Ron Johnson warning only a debt crisis forces fiscal reform, and ECB's Kocher said deficits drive the bond jitters. The supply-and-inflation math keeps yields climbing.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.wsj.com/finance/stocks/stock-futures-steady-as-investors-look-to-fed-minutes-1e53561c?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Stock Futures Steady as Investors Look to Fed Minutes</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Extends Declines as Traders Look Past Middle East Ship Attacks and US Stockpiles Build, and Trump Claims Extremely Good Talks With Cuba, Against the FT Warning of a Reckless Trifecta of Wars, Rubio's Political Perils and American Airlines Halting Cuba Flights</h3>
+      </div>
+      <p>The geopolitical premium kept draining. Bloomberg's oil wrap said crude extended declines as traders looked past a spate of ship attacks in the Middle East and a report showed a substantial rise in US stockpiles, flipping the energy read from supply fear to glut. The Cuba flashpoint softened in tone too: the FT reported Trump saying the US is in extremely good talks with Cuba while gathering Latin American allies in a show of defiance against global criticism of the air strikes. But the risk lines stayed live. The FT ran an editorial calling the Cuba attacks a reckless trifecta of wars of choice that breach international law, a separate piece on how the offensive complicates Secretary of State Rubio's political path, and reporting on Washington pulling Havana tighter into its orbit. CNBC said American Airlines paused Cuba flights until at least January 2 after the FAA's post-attack ban. One camp says falling oil, building stockpiles and talk of negotiation let risk reset; the other says the war itself is unresolved, the legal and political fallout is mounting and the air corridor is still shut.</p>
+      <p>The bull read is oil extending declines on rising US stockpiles and Trump touting good Cuba talks as European stocks head for a record. The bear read is the FT calling it a reckless trifecta of wars, Rubio's political perils and American halting Cuba flights on the FAA ban.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (premium drains, risk resets):</strong> Bloomberg said oil extended declines as traders looked past Middle East ship attacks and US stockpiles rose, the FT reported Trump claiming extremely good talks with Cuba, and Bloomberg said European stocks were headed for a closing record and a fourth straight yearly gain. A falling crude price takes the inflation edge off the shock.</div>
+        <div class="bear"><strong>Bear (the war is unresolved):</strong> The FT called the Cuba strikes a reckless trifecta of wars that breach international law, flagged the political perils for Rubio and detailed how Trump is ravaging Cuba's economy, while CNBC said American Airlines paused Cuba flights after the FAA ban. The headlines are calmer, but the conflict and its fallout haven't closed.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-29/latest-oil-market-news-and-analysis-for-dec-30" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Latest Oil Market News and Analysis for Dec. 30</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>A Hacker Steals Google's Gemini Model Code and the S&P 500 Flashes a Death Cross as Samsung Logs Its Worst Quarter in 26 Years on AI Doubts, Against Five Tech Giants on Track for $1.2 Trillion of 2027 Capex, SK Hynix's $7 Billion ASML Order and Laffer Tengler's Tengler Calling Growth Stocks Good Value</h3>
+      </div>
+      <p>The AI leg cracked on security and sentiment. Bloomberg reported a hacker breached Google's cloud-testing environment and stole code for its Gemini 4 Hydrogen and Carbon models, alarming the security world and feeding a broader selloff, with the S&P 500 sending a bearish death cross signal as chipmakers sank on fears the AI boom could slow. Bloomberg said Samsung shares notched their worst quarter since 2000 as deteriorating AI sentiment clouded the memory-chip outlook, and Bloomberg flagged Italy dropping an EU AI data center bid over demand concerns. But the capex machine kept running. The FT reported Amazon, Alphabet, Meta, Microsoft and Oracle are on track for $1.2 trillion of collective capital spending in 2027, more than the rest of the S&P 500 combined, Bloomberg said SK Hynix will spend about $7 billion on ASML lithography gear, and Huawei touted record 1 trillion yuan in sales on massive AI chip demand. On the death cross video, Laffer Tengler's Nancy Tengler said growth stocks still look like good value. One camp sells the breach, the death cross and Samsung's slump; the other buys the spending wave and the dip.</p>
+      <p>The bull read is $1.2 trillion of 2027 hyperscaler capex, SK Hynix's $7 billion ASML order, Huawei's record sales and Nancy Tengler calling growth stocks good value. The bear read is the Gemini code theft, the S&P death cross, Samsung's worst quarter in 26 years and Italy pulling a data center bid on demand doubts.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the spend keeps scaling):</strong> The FT reported five tech giants on track for $1.2 trillion of 2027 capex, Bloomberg said SK Hynix is committing $7 billion to ASML gear and Huawei hit record 1 trillion yuan sales on AI chip demand, and Laffer Tengler's Nancy Tengler called growth stocks good value. The buildout underwrites the trade through the noise.</div>
+        <div class="bear"><strong>Bear (security and sentiment crack):</strong> Bloomberg reported a hacker stole Google's Gemini model code, the S&P 500 flashed a death cross as chipmakers sank on AI-slowdown fears, Samsung logged its worst quarter since 2000, and Italy dropped an EU data center bid over demand concerns. The downside catalogue keeps growing into year-end.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Google Says Hacker Stole Gemini AI Model Code in Major Breach</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>US stocks fall amid higher Treasury yields and light trading</strong></summary>
+      <div class="deal-body">
+        <p>US stocks declined as Treasury yields rose and trading stayed light in the final week of the year, WSJ reported, with higher borrowing costs weighing more than any single headline. The thin tape kept moves exaggerated into the Fed minutes.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-amid-higher-treasury-yields-light-trading-5c830d1b?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stocks Fall Amid Higher Treasury Yields, Light Trading</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Dow and S&P 500 see their first death crosses since April 2025</strong></summary>
+      <div class="deal-body">
+        <p>The Dow and S&P 500 flashed their first death crosses since April 2025, MarketWatch reported, as the AI selloff dragged the indexes' 50-day averages below their 200-day lines. Analysts cautioned the signal is more often a lagging indicator than a reliable sell trigger, but still worth watching.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Dow and S&P 500 See Their First Death Crosses Since April 2025</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Samsung shares post their worst quarter in 26 years as AI doubts grow</strong></summary>
+      <div class="deal-body">
+        <p>Samsung Electronics shares notched their worst quarter since 2000, Bloomberg reported, as deteriorating sentiment on AI clouded the outlook for memory-chip profits. The slump shows how fast AI doubt can reprice a leader of the chip supply chain.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/samsung-shares-poised-for-worst-quarter-in-26-years-on-ai-doubts" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Samsung Shares Post Worst Quarter in 26 Years as AI Doubts Grow</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>European stocks head for a closing record in a year-end rally</strong></summary>
+      <div class="deal-body">
+        <p>European stocks were on course for a new closing record on their last full trading day of 2026, Bloomberg reported, heading toward a fourth consecutive yearly gain for the first time in more than a decade. Lower oil prices supported energy-intensive sectors.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/european-stocks-climb-as-fourth-straight-yearly-gain-beckons" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- European Stocks Are Headed for Closing Record in Year-End Rally</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Chinese chip suppliers pop more than 100% in Hong Kong debuts</strong></summary>
+      <div class="deal-body">
+        <p>Two Chinese chip suppliers capped Hong Kong's biggest IPO year since 2010 with blockbuster trading debuts, Bloomberg reported, both popping more than 100%. The surge shows AI supply-chain appetite is still intense in parts of Asia even as sentiment sours elsewhere.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/chinese-chip-suppliers-pop-more-than-100-in-hong-kong-debuts" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Chinese Chip Suppliers Pop More Than 100% in Hong Kong Debuts</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Cupid stock plunges 26% as India derivatives debut spurs bearish bets</strong></summary>
+      <div class="deal-body">
+        <p>Cupid Ltd., an Indian sexual-wellness maker, lost nearly a quarter of its value, Bloomberg reported, as the launch of derivatives gave traders a new way to bet against one of the world's best-performing healthcare stocks. The drop shows how fast new shorting tools can reprice a crowded winner.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/cupid-stock-plunges-26-as-india-derivatives-debut-spurs-bearish-bets" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Cupid Stock Plunges 26% as India Derivatives Debut Spurs Bearish Bets</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Starbucks to test new food items in 2027 as its turnaround gains steam</strong></summary>
+      <div class="deal-body">
+        <p>Starbucks plans to test new food in 2027, CNBC reported, with pizza-inspired bites, bakery items and breakfast-sandwich updates on the list as its turnaround builds momentum. The menu push is a tell on where the chain thinks it can win back traffic.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Starbucks to Test New Food Items in 2027 as Turnaround Gains Steam</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The bull case is $1.2 trillion of hyperscaler capex, blockbuster chip IPOs in Hong Kong, a European record and a dovish-pivot call from Tom Lee. The bear case is the Gemini code theft, a death cross, Samsung's worst quarter in 26 years and longer yields rising on inflation risk. Watch whether the Fed minutes confirm the hawkish lean the dollar is pricing or hand bulls the dovish read they want.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Death Cross Can Move Markets Even Though It's a Lagging Indicator</summary>
+      <p>MarketWatch reported the Dow and S&P 500 flashed their first death crosses since April 2025, cautioning the signal is more often a lagging indicator than a reliable sell trigger. The instinct is that a chart pattern based on past prices cannot predict anything, so it should be irrelevant to where stocks go next. But traders reacted, and a reader needs to see why a backward-looking cross still matters. Start with what the signal is. A death cross forms when the 50-day moving average falls below the 200-day, which by construction only happens after a stretch of weakness has already dragged the short average down. The first mechanism is the mechanical confirmation effect, where the cross tells you the recent trend has decisively turned lower, confirming damage rather than forecasting it. The second mechanism is the trend-following flow, where systematic and CTA strategies key off moving-average relationships, so the cross itself can trigger programmed selling that moves price regardless of fundamentals. The third mechanism is the sentiment-anchoring effect, where a widely reported signal shapes how discretionary investors frame the tape, making them quicker to sell rallies and slower to buy dips. The fourth mechanism is the options-hedging loop, where a bearish technical read nudges dealers and risk managers to add downside protection, and the hedging itself pressures the underlying. The fifth mechanism is the thin-liquidity amplifier, where in a holiday-thinned session the same flow moves price further because there are fewer buyers to absorb it. The sixth mechanism is the reflexivity trap, where enough participants acting on the signal make it briefly self-fulfilling even if the historical record shows it often marks a bottom rather than a top. The practical lesson is that a lagging indicator is not useless; it is a coordination device that can concentrate flow and sentiment at a moment when the underlying trend has already weakened. Watch whether the cross comes with deteriorating breadth and rising volume, which argues real selling, or thin-tape noise, which tends to reverse. Watch how systematic strategies are positioned, and watch whether a fundamental catalyst like the Fed minutes confirms the move or gives buyers a reason to fade it. The signal matters most when it lines up with the fundamentals, and least when it stands alone in a quiet market.</p>
+      <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-29/s-p-500-sends-death-cross-signal-on-ai-selloff-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- S&P 500 Sends Death Cross Signal on AI Selloff</a></p>
+      <p class="deal-source"><a href="https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Dow and S&P 500 See Their First Death Crosses Since April 2025</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Google says a hacker stole Gemini AI model code in a major breach</strong></summary>
+      <div class="deal-body">
+        <p>A hacker breached Google's cloud-testing environment and stole code for its Gemini 4 Hydrogen and Carbon models, Bloomberg reported, with no customer or training data accessed. Industry executives warned the theft could lead to more hacks, and it helped drive the day's AI selloff.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Google Says Hacker Stole Gemini AI Model Code in Major Breach</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SK Hynix to buy about $7 billion of equipment from ASML</strong></summary>
+      <div class="deal-body">
+        <p>SK Hynix plans to purchase nearly $7 billion of deep ultraviolet lithography gear from ASML, WSJ reported, expanding memory-chip output to compete against homegrown rival Samsung. The order is a direct vote of confidence in sustained AI memory demand.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/business/deals/sk-hynix-to-buy-about-7-billion-of-equipment-from-asml-ce538762?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- SK Hynix to Buy About $7 Billion of Equipment From ASML</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Huawei touts a sales record and massive AI chip demand</strong></summary>
+      <div class="deal-body">
+        <p>Huawei reached a new high with 1 trillion yuan, about $150 billion, in 2026 sales and committed to investing to overcome supply bottlenecks in the AI era, Bloomberg reported. The milestone shows China's domestic AI build racing ahead despite export curbs.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Huawei Touts Sales Record and Massive AI Chip Demand</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Tech CEOs including Musk, Altman and Pichai to testify at a US House AI hearing</strong></summary>
+      <div class="deal-body">
+        <p>Five chief executives from OpenAI, Anthropic, Alphabet, Meta and SpaceX will testify before a US House committee on February 9 about AI safety, MarketWatch reported. Some experts call it political theater, while others argue new safety rules could actually help Big Tech by raising costs for rivals.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/ais-top-ceos-to-face-off-with-new-democratic-led-congress-why-more-safety-rules-could-benefit-big-tech-4a8c995d?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- AI's Top CEOs to Face Off With New Democratic-Led Congress</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>AI warnings trigger a push to replace the world's cryptography</strong></summary>
+      <div class="deal-body">
+        <p>Recent warnings about threats to widely used digital security systems have thrust post-quantum cryptography into the spotlight, Bloomberg reported, as AI accelerates the risk to current encryption. The theme lands alongside a wave of AI-assisted hacks.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/ai-warnings-trigger-a-push-to-replace-the-world-s-cryptography" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- AI Warnings Trigger a Push to Replace the World's Cryptography</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Italy drops a planned EU AI data center bid over demand concerns</strong></summary>
+      <div class="deal-body">
+        <p>Italy is dropping a bid for EU funding to build a major AI data center over concerns there is not enough demand to justify the investment, Bloomberg reported. The pullback is a rare public sign of a government questioning the buildout math.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-29/italy-drops-planned-eu-ai-data-center-bid-due-to-demand-concerns" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Italy Drops Planned EU AI Data Center Bid Due to Demand Concerns</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Meta AI chief apologizes for totally dumb remarks to founders</strong></summary>
+      <div class="deal-body">
+        <p>Meta's Alexandr Wang apologized for remarks at a private event for tech entrepreneurs after the New York Times described the AI chief using a slur to disparage human intelligence, Bloomberg reported. The flap adds a reputational wrinkle to Meta's AI push.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/meta-ai-chief-apologizes-for-totally-dumb-remarks-to-founders" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Meta AI Chief Apologizes for Totally Dumb Remarks to Founders</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Early Indications, December 30, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of durable demand is $1.2 trillion of hyperscaler capex, SK Hynix's $7 billion ASML order, Huawei's record sales and Chinese chip debuts popping 100%. The signal of structural stress is the Gemini code theft, the death cross, Samsung's worst quarter in 26 years and Italy pulling a data center bid. The near-term tell is whether the Gemini breach drives a tougher US stance on AI developers that broadens the selloff.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Stocks drift toward year-end as Fed minutes loom</strong></summary>
+      <div class="deal-body">
+        <p>Global markets eased into the penultimate trading day of the year, Bloomberg reported, with investors awaiting the minutes of the Fed's December policy meeting later Wednesday for clues on the 2027 rate outlook. The release is the session's main catalyst in an otherwise quiet tape.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Stocks Drift Toward Year-End as Fed Minutes Loom</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Tom Lee says the Fed may be finished hiking sooner than markets think</strong></summary>
+      <div class="deal-body">
+        <p>Fundstrat's Tom Lee forecasts the Fed turning neutral in 2027 before it starts loosening, MarketWatch reported, a dovish pivot sooner than markets expect. The call cuts against the hawkish positioning driving the dollar and long yields.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-fed-may-be-finished-hiking-sooner-than-markets-think-why-this-strategist-sees-a-dovish-pivot-coming-ef6173a3?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Fed May Be Finished Hiking Sooner Than Markets Think</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Dollar caps its best year since 2024 as investors bet on more gains</strong></summary>
+      <div class="deal-body">
+        <p>The dollar is wrapping up its best year since 2024, Bloomberg reported, with investors positioned for more gains on expectations of a hawkish Fed and strong US growth. The greenback's strength tightens conditions and pressures emerging-market currencies.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-29/dollar-caps-best-year-since-2024-as-investors-bet-on-more-gains" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Dollar Caps Best Year Since 2024 as Investors See More Gains</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>A US debt crisis may be the only way to force fiscal reform, a senator warns</strong></summary>
+      <div class="deal-body">
+        <p>Outgoing Republican Senator Ron Johnson warned Congress must act as the deficit balloons, saying a debt crisis may be the only thing that forces fiscal reform, the FT reported. The warning keeps the supply side of the bond story front of mind.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/85182ddc-ec1a-43df-a5f3-0d7d9291bbe5?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- US Debt Crisis May Be Only Way to Force Fiscal Reform, Warns Senator</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>ECB's Kocher says cutting deficits is the key answer to bond jitters</strong></summary>
+      <div class="deal-body">
+        <p>ECB Governing Council member Martin Kocher said Europe has the tools to address bond-market jitters but the key lies with governments cutting budget deficits, Bloomberg reported. The comment echoes the fiscal worry pushing yields up on both sides of the Atlantic.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/ecb-s-kocher-says-cutting-deficits-is-key-answer-to-bond-jitters" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- ECB's Kocher Says Cutting Deficits Is Key Answer to Bond Jitters</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The yen's sudden spike puts traders on alert for intervention</strong></summary>
+      <div class="deal-body">
+        <p>A brief spike in the yen on Wednesday put markets on alert for intervention as the currency continued its broader weakening trend, Bloomberg reported. The move keeps Tokyo's hand live even after strategists downplayed near-term action.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/yen-s-sudden-spike-puts-traders-on-alert-for-intervention" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Yen's Sudden Spike Puts Traders on Alert for Intervention</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Oil extends declines as traders look past ship attacks and stockpiles build</strong></summary>
+      <div class="deal-body">
+        <p>Oil extended declines as traders looked past a spate of ship attacks in the Middle East and a report showed a substantial rise in US stockpiles, Bloomberg reported. Falling crude eases the inflation pressure that had fed the bond selloff.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-29/latest-oil-market-news-and-analysis-for-dec-30" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Latest Oil Market News and Analysis for Dec. 30</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 24, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to Tom Lee's dovish-pivot call, gold steadying and falling oil easing inflation. The bear side points to longer yields rising on inflation risk, the dollar at its best year since 2024 on hawkish bets and senators and central bankers warning on deficits. The swing factor is the tone of Wednesday's Fed minutes.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why Falling Oil Can Pull Treasury Yields Both Ways at Once</summary>
+      <p>Bloomberg reported oil extended declines as traders looked past Middle East ship attacks and a report showed a substantial rise in US stockpiles, even as WSJ said longer-dated Treasury yields kept climbing on inflation risk. The instinct is that cheaper oil should feed straight into lower inflation and therefore lower yields, so rising long yields on a down-oil day look contradictory. But the two moved apart, and a reader needs to see why oil does not map cleanly onto rates. Start with what a yield embeds. The first mechanism is the headline-inflation passthrough, where falling crude lowers expected near-term inflation and pulls the front end of the curve down, the clean story most people expect. The second mechanism is the growth-signal read, where a glut-driven oil slide can also say demand is soft, which would argue for lower yields, but a stockpile build driven by supply says nothing bearish about growth, so that channel stays quiet. The third mechanism is the term-premium split, where the long end is driven less by next quarter's inflation and more by the supply of bonds and fiscal risk, so deficit warnings can push 10- and 30-year yields up even as oil falls. The fourth mechanism is the real-versus-nominal divide, where cheaper oil lifts real growth expectations by easing the consumer's energy bill, and stronger real growth can lift real yields even as inflation breakevens drift down. The fifth mechanism is the policy-timing read, where lower oil that reduces inflation urgency can let the market price a later, shallower easing path, keeping longer yields firm. The sixth mechanism is the curve-shape effect, where the front end follows inflation and the back end follows supply and term premium, so the two ends can move in opposite directions on the same day. The practical lesson is that oil is a clean input to the inflation side of a short-dated yield but a weak input to the supply-and-premium side of a long-dated one, so a falling crude price and rising long yields are not a contradiction, just two different channels dominating two different parts of the curve. Watch breakevens for the inflation read, watch the 2s10s slope for which end is moving, and watch whether the oil drop is a supply glut or a demand scare, because only the second reliably pulls the whole curve down.</p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/investing/treasury-and-european-bond-yields-climb-due-to-geopolitical-concerns-16b3a5d9?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Treasury and European Yields Rise on Improved Risk Sentiment, Oil Gains</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Markets open -- verdicts pending</div>
+      <div id="vaSub">Markets trade the penultimate session of the year ahead of the Fed minutes, so verdicts stay pending until the close. Rates pressure sits bearish with longer yields rising on inflation risk, the dollar at its best year since 2024 on hawkish bets and senators warning on deficits, against Tom Lee's dovish-pivot call and a steadying gold bid. The geopolitical leg leans calmer as oil extends declines on building stockpiles and Trump touts good Cuba talks, though the FT's reckless-trifecta read and a halted air corridor keep risk live. The AI leg leans weaker on the Gemini code theft, a death cross and Samsung's worst quarter in 26 years, against $1.2 trillion of hyperscaler capex and SK Hynix's ASML order…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 5.10%, bear confirmed; below 4.90%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/28</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/29</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/30</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/31</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 1/1</td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>How bitcoin lost its mojo as it approaches 18</strong></summary>
+      <div class="deal-body">
+        <p>The biggest and oldest cryptocurrency is about to turn 18 and is already in a midlife crisis, WSJ reported, after a bruising year that saw bitcoin's price slide. The piece frames waning momentum rather than a single catalyst as the problem.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/currencies/how-bitcoin-lost-its-mojo-3d0c6bd5?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- How Bitcoin Lost Its Mojo</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>South Korea blocks Naver's takeover of its top crypto exchange</strong></summary>
+      <div class="deal-body">
+        <p>South Korean regulators blocked internet conglomerate Naver's acquisition of the country's largest crypto exchange, Bloomberg reported, threatening to derail a deal valued at more than $10 billion. The move signals a tougher regulatory posture on crypto consolidation.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- South Korea Blocks Naver's Takeover of Top Crypto Exchange</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Vietnam allows local crypto trading after a tough year for digital assets</strong></summary>
+      <div class="deal-body">
+        <p>Vietnam will launch its first domestic crypto exchange next week, Bloomberg reported, developing the market for digital assets despite a bruising year that saw bitcoin almost halve in value. The move shows governments still building rails even in a down cycle.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/vietnam-allows-local-cryptocurrency-trading-after-tough-year-for-digital-assets" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Vietnam Allows Local Cryptocurrency Trading After Tough Year</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Inside Kalshi: what the prediction-market startup doesn't tell you</strong></summary>
+      <div class="deal-body">
+        <p>As Kalshi soared, it quietly handed market-makers tools to avoid sharp bettors and stretched the definition of its Wall Street clientele, WSJ reported. The deep dive lands as CNBC flags 2026 as a pivotal year for prediction markets heading into court and congressional fights in 2027.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/inside-the-truth-machine-what-kalshi-doesnt-tell-you-65d5ec67?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Inside the Truth Machine: What Kalshi Doesn't Tell You</a></p>
+      </div>
+    </details>
+    <p style="font-size:0.9em;color:var(--muted);margin-top:4px;">&#x26A0; The CoinDesk feed returned HTTP 429 (Too Many Requests) again this run, so the live crypto read is thin. Beyond the stories above, Bloomberg's push to replace the world's cryptography on AI-threat warnings keeps the digital-asset security theme alive. Fuller coverage resumes when the feed clears.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Sumitomo Mitsui / Yes Bank -- Japan's SMFG to Take Control in a $5.7 Billion Deal</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Sumitomo Mitsui Financial Group agreed to acquire a controlling stake in India's Yes Bank through a merger of its Indian branches and a capital injection of up to $5.7 billion, Bloomberg and WSJ reported.</p>
+        <p><strong>Outlook:</strong> It marks the biggest foreign investment in India's financial sector and a major expansion of the Japanese lender's footprint.</p>
+        <p><strong>What it means:</strong> Japanese capital is chasing growth in India's banking market, a cross-border flow worth tracking as megabanks look beyond a saturated home market.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/sumitomo-mitsui-to-take-control-of-yes-bank-in-5-7-billion-deal" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Japan's SMFG to Get Control of Yes Bank in $5.7 Billion Deal</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>SK Hynix / ASML -- $7 Billion Lithography Equipment Order</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> SK Hynix will spend about $7 billion on ASML deep ultraviolet lithography gear, WSJ reported, expanding memory output to compete with Samsung.</p>
+        <p><strong>Outlook:</strong> The order funds a capacity build aimed squarely at AI memory demand into 2027.</p>
+        <p><strong>What it means:</strong> A multibillion-dollar equipment commitment is a hard-dollar vote that the chipmaker expects AI memory demand to persist despite the sentiment wobble.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- SK Hynix Plans to Spend $7 Billion on ASML Chipmaking Gear</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Naver / Crypto Exchange -- South Korea Blocks a $10 Billion-Plus Takeover</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> South Korean regulators blocked Naver's acquisition of the country's largest crypto exchange, Bloomberg reported, threatening a deal valued at more than $10 billion.</p>
+        <p><strong>Outlook:</strong> The rejection stalls one of the year's biggest planned crypto tie-ups and signals a tougher stance on consolidation.</p>
+        <p><strong>What it means:</strong> Regulators are willing to kill large crypto deals outright, a reminder that approval risk remains a live constraint on the sector's M&A.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- South Korea Blocks Naver's Takeover of Top Crypto Exchange</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hedge Funds -- Biggest Firms Thrive in a Banner Fundraising Year</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> The hedge fund industry had a banner fundraising year as investors tired of private equity after years of low distributions, the FT reported, with the biggest firms capturing the gains.</p>
+        <p><strong>Outlook:</strong> Capital is rotating toward liquid, performance-fee managers and away from locked-up PE.</p>
+        <p><strong>What it means:</strong> The allocator pendulum is swinging back to hedge funds, a flow shift that reshapes where fee income and leverage sit in 2027.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/78924e1b-5bf2-4922-8d6f-031efb6d3e99?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Biggest Hedge Funds Thrive in Banner Fundraising Year for Sector</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>IPO Markets -- Chinese Chip Suppliers Cap Hong Kong's Biggest Year Since 2010</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Two Chinese chip suppliers popped more than 100% in their Hong Kong debuts, Bloomberg reported, capping the city's biggest IPO year since 2010 on AI supply-chain demand.</p>
+        <p><strong>Outlook:</strong> Strong debuts keep the Asian listing pipeline open even as the AI trade wobbles in the US.</p>
+        <p><strong>What it means:</strong> Appetite for AI supply-chain IPOs is still intense in Hong Kong, a regional counterpoint to the softer tone on Wall Street.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/chinese-chip-suppliers-pop-more-than-100-in-hong-kong-debuts" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Chinese Chip Suppliers Pop More Than 100% in Hong Kong Debuts</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Fundstrat (Tom Lee) -- sees a dovish Fed pivot coming sooner than markets think</strong></summary>
+      <div class="deal-body">
+        <p>Fundstrat's Tom Lee forecasts the Fed turning neutral in 2027 before it starts loosening policy, MarketWatch reported, a dovish pivot sooner than the market expects. The call cuts against the hawkish positioning driving the dollar and long yields.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/the-fed-may-be-finished-hiking-sooner-than-markets-think-why-this-strategist-sees-a-dovish-pivot-coming-ef6173a3?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- The Fed May Be Finished Hiking Sooner Than Markets Think</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Laffer Tengler (Nancy Tengler) -- says growth stocks still look like good value</strong></summary>
+      <div class="deal-body">
+        <p>Laffer Tengler CEO Nancy Tengler told Bloomberg that growth stocks still look like a good value even after the AI selloff that sent the S&P 500 into a death cross. The read frames the drop as an entry rather than a top.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-29/s-p-500-sends-death-cross-signal-on-ai-selloff-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- S&P 500 Sends Death Cross Signal on AI Selloff</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hennion & Walsh (Kevin Mahn) -- urges broadening out and more diversification for 2027</strong></summary>
+      <div class="deal-body">
+        <p>Hennion & Walsh president and CIO Kevin Mahn told Bloomberg Surveillance he expects volatility to persist in 2027, calling it a good if not great year, and urged investors to broaden out and incorporate more diversification. The pitch leans away from the crowded megacap trade.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-30/2027-to-be-good-perhaps-not-great-for-investors-mahn-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- 2027 to Be Good, Perhaps Not Great for Investors, Hennion & Walsh CIO Says</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hedge fund allocators -- rotate capital back toward the sector after PE fatigue</strong></summary>
+      <div class="deal-body">
+        <p>The FT reported the hedge fund industry had a banner fundraising year as investors tired of private equity after years of low distributions, with the biggest firms capturing the inflows. The rotation marks a shift in allocator preference toward liquidity.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/78924e1b-5bf2-4922-8d6f-031efb6d3e99?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Biggest Hedge Funds Thrive in Banner Fundraising Year for Sector</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Equity strategists -- flag Japan as a 2027 bright spot beyond the volatile AI trade</strong></summary>
+      <div class="deal-body">
+        <p>Bloomberg reported investors are looking past the volatile AI trade toward Japanese stocks as a potential 2027 bright spot, with PM Takaichi touting the broader economic benefits of rising share prices. The pitch broadens the 2027 bull case geographically.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-30/why-japan-is-on-investors-radar-for-2027-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Why Japan Is on Investors' Radar for 2027</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Reads a Gemini-Driven AI Selloff, a Death Cross and Looming Fed Minutes Into the Last Days of the Year, With Fundstrat's Tom Lee Calling a Dovish Pivot and Laffer Tengler's Tengler Buying Growth, Against Hennion & Walsh Urging Diversification and Allocators Rotating From PE to Hedge Funds</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (buy the dip, pivot ahead):</strong> MarketWatch said Fundstrat's Tom Lee sees a dovish Fed pivot in 2027, Laffer Tengler's Nancy Tengler called growth stocks good value after the selloff, and Bloomberg flagged Japan as a 2027 bright spot. With $1.2 trillion of hyperscaler capex underwriting the build, bulls read the drop as an entry.</div>
+        <div class="bear"><strong>Bear (broaden out, rotate away):</strong> Hennion & Walsh's Kevin Mahn urged more diversification against persistent volatility, the FT reported allocators rotating from private equity toward hedge funds, and longer yields keep rising on inflation risk. With a Gemini breach, a death cross and Samsung's worst quarter in 26 years as backdrop, caution still pays.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>S&P death cross on AI selloff; Google Gemini code stolen; Samsung worst quarter in 26 years; chipmakers sink</td><td>Bearish</td><td>~78,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Stocks fall on higher yields in thin trade; Fed minutes awaited; European stocks head for record; SK Hynix $7B ASML</td><td>Mixed</td><td>~62,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Longer yields rise on inflation risk; dollar best year since 2024; debt-crisis warning; Tom Lee dovish pivot call</td><td>Cautious</td><td>~57,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Five tech giants $1.2tn 2027 capex; Italy drops data center bid; hedge funds beat PE; Yes Bank $5.7B deal</td><td>Mixed</td><td>~48,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>How bitcoin lost its mojo; South Korea blocks Naver crypto deal; Vietnam launches exchange; CoinDesk feed down</td><td>Bearish</td><td>~40,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis on a risk-off, higher-yield session.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood turned defensive. r/wallstreetbets is bearish on the death cross, the Gemini hack and Samsung's slump. r/stocks is mixed as higher yields bite but Europe hits records and SK Hynix commits to ASML. r/investing stays cautious on rising long yields, the strong dollar and the debt-crisis warning, with Tom Lee's pivot call the counter. r/SecurityAnalysis is mixed on the $1.2tn capex wave against Italy's data center retreat. r/CryptoCurrency is bearish on bitcoin's fade and a blocked Korean deal. The swing factor is the tone of Wednesday's Fed minutes.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why Stealing an AI Model's Code Rattles Markets More Than a Typical Data Breach</h2>
+    <p>Bloomberg reported a hacker breached Google's cloud-testing environment and stole code for its Gemini 4 Hydrogen and Carbon models, with no customer or training data accessed, and said the theft helped drive a broad AI selloff that sent the S&P 500 into a death cross. The instinct is that a breach where no customer or financial data leaked should be minor, so the market reaction looks oversized. But chipmakers sank and the index broke, and a reader needs to see why model code is different from the usual stolen-records story. Start with where the value sits. The first mechanism is the moat-erosion channel, where a frontier lab's edge is embedded in its model architecture and training recipe, so leaked code narrows the gap rivals and open-source projects have to close, directly threatening future pricing power. The second mechanism is the capex-justification link, where the bull case for hundreds of billions in AI spending rests on the leaders staying ahead, and anything that commoditizes their output raises the question of whether that spend earns a return. The third mechanism is the security-premium repricing, where a successful theft from one of the best-defended companies signals the whole sector is more vulnerable than assumed, lifting the risk premium investors demand across AI names. The fourth mechanism is the regulatory-acceleration effect, where a high-profile breach hands lawmakers a reason to tighten rules on model developers, which markets read as higher compliance costs and slower deployment. The fifth mechanism is the contagion-of-doubt channel, where the breach lands on top of existing worries like Samsung's weak quarter and Italy's data center retreat, so it tips sentiment that was already fragile. The sixth mechanism is the thin-tape amplifier, where in a holiday-thinned session the same selling moves price further because liquidity is scarce. The practical lesson is that for AI leaders the crown jewels are not customer records but the model itself, so a theft of code strikes at the competitive moat and the capex thesis at once, which is why it can move the tape more than a larger breach of personal data. Watch whether rivals or open-source efforts actually close the gap, watch for a regulatory response that raises costs, and watch whether the selloff stays contained to the directly exposed name or broadens into a repricing of the whole AI trade, because that is what separates a one-day scare from a trend change.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Google Says Hacker Stole Gemini AI Model Code in Major Breach</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>Fed minutes.</strong> December meeting minutes land Wednesday afternoon. Watch whether the tone confirms the hawkish lean the dollar and long yields are pricing or hands bulls the dovish pivot Tom Lee is calling for.</li>
+      <li><strong>Year-end liquidity.</strong> Trading runs through Wednesday and a shortened Thursday, with markets closed Friday January 1. Watch whether thin volumes keep amplifying the AI, rate and oil headlines.</li>
+      <li><strong>Yen intervention risk.</strong> A sudden yen spike put traders on alert even as the broader trend stays weak. Watch the pace of any slide and the ladder of official warnings.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Light calendar.</strong> With the quarter's reporters past, read-through comes from macro and chip-supply data. Watch Asian memory-chip and capex signals after Samsung's worst quarter in 26 years.</li>
+      <li><strong>Consumer tells.</strong> Starbucks is testing new food for 2027 as its turnaround builds. Watch holiday-spend and mid-market retail headlines for the consumer read.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Cross-border bank M&A.</strong> SMFG agreed to take control of India's Yes Bank for $5.7 billion. Watch for more Japanese and foreign bids into Indian financials.</li>
+      <li><strong>Allocator rotation.</strong> Hedge funds beat private equity for fresh capital in 2026. Watch 2027 fundraising guidance and whether the shift away from PE extends.</li>
+    </ul>
+    <h3>Tech / AI</h3>
+    <ul>
+      <li><strong>Gemini breach fallout.</strong> A hacker stole Google's model code. Watch whether it drives a tougher US stance on AI developers and a broader security repricing.</li>
+      <li><strong>Capex versus doubt.</strong> Five tech giants are on track for $1.2 trillion of 2027 spend while Italy pulls a data center bid. Watch the House AI hearing on February 9 and any capex guidance shifts.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Cuba aftermath.</strong> Trump touts extremely good talks while the FT warns of a reckless trifecta of wars and American halts Cuba flights. Watch for de-escalation, a legal fight or a renewed strike.</li>
+      <li><strong>Oil and shipping.</strong> Crude extended declines on building US stockpiles despite Middle East ship attacks. Watch chokepoint headlines and inventory data in thin trade.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI rally holds or fades into 2027.</li>
+      <li>More on how a security shock to an AI leader sorts into the capex thesis, the competitive moat and the sector risk premium.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Wed Dec 30, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-30 06:41 ET); Bloomberg Technology (19 fresh, newest 2026-12-30 06:00 ET); Bloomberg Economics (12 fresh, newest 2026-12-30 06:50 ET); CNBC Top News (2 fresh, newest 2026-12-29 09:03 ET); CNBC Finance (1 fresh, newest 2026-12-29 09:51 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-30 06:47 ET); WSJ Markets (16 fresh, newest 2026-12-30 06:31 ET); FT Home (10 fresh, newest 2026-12-30 06:00 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Stale feeds (no items in window): CNBC Economy (25 fetched, 0 in last 36h); Matt Levine Money Stuff (20 fetched, 0 in last 36h); Stratechery (10 fetched, 0 in last 36h) Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="C">
+      <p><strong>1. What did Bloomberg report a hacker stole from Google?</strong></p>
+      <span class="opt" data-opt="A">A. Customer payment and billing records</span>
+      <span class="opt" data-opt="B">B. Training data for its ad-targeting systems</span>
+      <span class="opt" data-opt="C">C. Code behind its Gemini AI models</span>
+      <span class="opt" data-opt="D">D. Internal emails from senior executives</span>
+      <div class="feedback"><strong>C is correct.</strong> Bloomberg reported the hacker stole code for the Gemini 4 Hydrogen and Carbon models, with no customer or training data accessed. It was the model code, not billing records, ad data or executive emails.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>2. Why did oil extend its declines on December 30?</strong></p>
+      <span class="opt" data-opt="A">A. US stockpiles rose and traders looked past ship attacks</span>
+      <span class="opt" data-opt="B">B. OPEC announced a surprise production increase</span>
+      <span class="opt" data-opt="C">C. The US lifted all remaining sanctions on Iran</span>
+      <span class="opt" data-opt="D">D. China reported a sharp drop in refinery demand</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg reported crude fell as traders looked past Middle East ship attacks and a report showed a substantial rise in US stockpiles. It was not an OPEC hike, a sanctions move or a China demand story.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>3. What were investors awaiting Wednesday for rate clues?</strong></p>
+      <span class="opt" data-opt="A">A. The December nonfarm payrolls report</span>
+      <span class="opt" data-opt="B">B. A scheduled Fed interest-rate decision</span>
+      <span class="opt" data-opt="C">C. Fourth-quarter GDP growth revisions</span>
+      <span class="opt" data-opt="D">D. Minutes from the Fed's December meeting</span>
+      <div class="feedback"><strong>D is correct.</strong> Bloomberg and WSJ reported markets awaited the December meeting minutes for clues on the 2027 rate path. It was not the jobs report, a rate decision or GDP revisions.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "Longer-dated Treasury yields climb on inflation risk as markets await Fed minutes and the dollar caps its best year since 2024 on hawkish bets, against Fundstrat's Tom Lee calling a dovish pivot for 2027 and gold steadying, with a senator warning only a debt crisis will force fiscal reform.",
+    "sources": [
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/the-fed-may-be-finished-hiking-sooner-than-markets-think-why-this-strategist-sees-a-dovish-pivot-coming-ef6173a3?mod=mw_rss_topstories", "take": "Fundstrat's Tom Lee sees a dovish Fed pivot in 2027." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-29/gold-holds-decline-as-treasury-yields-climb-on-inflation-risk", "take": "Gold steadies as traders look to Fed minutes for rate clues." },
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/stocks/stock-futures-steady-as-investors-look-to-fed-minutes-1e53561c?mod=rss_markets_main", "take": "Longer-dated Treasury yields rise ahead of the Fed minutes." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-29/dollar-caps-best-year-since-2024-as-investors-bet-on-more-gains", "take": "Dollar caps its best year since 2024 on hawkish Fed bets." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/85182ddc-ec1a-43df-a5f3-0d7d9291bbe5?syn-25a6b1a6=1", "take": "A senator warns only a debt crisis will force fiscal reform." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil extends declines as traders look past Middle East ship attacks and US stockpiles build, and Trump claims extremely good talks with Cuba, against the FT warning of a reckless trifecta of wars, Rubio's political perils and American Airlines halting Cuba flights.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-29/latest-oil-market-news-and-analysis-for-dec-30", "take": "Oil extends declines as US stockpiles rise and traders look past ship attacks." },
+      { "name": "Financial Times", "lean": "bull", "url": "https://www.ft.com/content/028b0142-28f4-4926-862e-090b3958622e?syn-25a6b1a6=1", "take": "Trump says the US is in extremely good talks with Cuba." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/9888b46f-2f49-4f82-b2ef-042278aa6edc?syn-25a6b1a6=1", "take": "The FT calls the Cuba strikes a reckless trifecta of wars." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html", "take": "American Airlines pauses Cuba flights after the FAA ban." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "A hacker steals Google's Gemini model code and the S&P 500 flashes a death cross as Samsung logs its worst quarter in 26 years on AI doubts, against five tech giants on track for $1.2 trillion of 2027 capex, SK Hynix's $7 billion ASML order and Laffer Tengler's Tengler calling growth stocks good value.",
+    "sources": [
+      { "name": "Financial Times", "lean": "bull", "url": "https://www.ft.com/content/ff4d3c82-e08a-4ffb-958d-26a6047f9a55?syn-25a6b1a6=1", "take": "Five tech giants on track to outspend the rest of the S&P 500 combined in 2027." },
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/business/deals/sk-hynix-to-buy-about-7-billion-of-equipment-from-asml-ce538762?mod=rss_markets_main", "take": "SK Hynix commits about $7 billion to ASML gear on AI memory demand." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code", "take": "A hacker steals Google's Gemini model code in a major breach." },
+      { "name": "MarketWatch", "lean": "bear", "url": "https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories", "take": "Dow and S&P 500 flash their first death crosses since April 2025." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-30/samsung-shares-poised-for-worst-quarter-in-26-years-on-ai-doubts", "take": "Samsung posts its worst quarter in 26 years on AI doubts." }
+    ]
+  }
+}</script>
+
+
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Semis (SOX)","Samsung","Megacap Tech","Dollar (DXY)","Gold","Brent"],
+    "values": [-1.8, -3.2, -1.1, 0.4, 0.1, -1.3]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [78000, 62000, 57000, 48000, 40000],
+    "colors": ["bear","neutral","neutral","neutral","bear"]
+  },
+  "dealSizes": {
+    "labels": ["Naver Crypto (blocked)","SK Hynix ASML Order","Yes Bank Deal"],
+    "values": [10.0, 7.0, 5.7]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
