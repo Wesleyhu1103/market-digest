@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Market Digest — Thu Dec 31, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="../js/site-config.js?v=20261018"></script>
+<script src="../js/market-feed.js?v=20261018"></script>
+<link rel="stylesheet" href="../css/digest.css?v=20261018">
+</head>
+<body>
+<div class="page">
+<nav class="toc" id="toc">
+  <h2>Sections</h2>
+  <div class="toc-links">
+  <a href="#framing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>5 Desks</a>
+  <a href="#narratives"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9 12 2"/></svg>Dominant Narratives</a>
+  <a href="#equities"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>US Equities</a>
+  <a href="#tech"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>Tech & Growth</a>
+  <a href="#macro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>Macro & Rates</a>
+  <a href="#verdict"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Narrative Verdict</a>
+  <a href="#crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8v8h4.5a2.5 2.5 0 0 0 0-5H9m0 0h4a2.5 2.5 0 0 0 0-5H9"/></svg>Crypto</a>
+  <a href="#deals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13l3-3 4 4"/><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 17l3 3 3-3"/><line x1="19" y1="14" x2="19" y2="20"/></svg>Deals & Capital Markets</a>
+  <a href="#buyside"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Buy-Side</a>
+  <a href="#sentiment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Reddit Sentiment</a>
+  <a href="#learn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Learning Opportunity</a>
+  <a href="#ondeck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>On Deck Tomorrow</a>
+  <a href="#sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Source Coverage</a>
+  <a href="#quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Quiz</a>
+  <a href="#feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</a>
+  <a href="#community-votes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Community Votes</a>
+  <a href="#archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Archive</a>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-th="light" class="active" title="The Economist">Econ</button>
+        <button type="button" data-th="newsprint" title="The Wall Street Journal">WSJ</button>
+        <button type="button" data-th="sepia" title="Financial Times">FT</button>
+        <button type="button" data-th="dark" title="Bloomberg">BBG</button>
+  </div>
+  <div class="threads-rail">
+    <h2>Narrative Threads <button class="tr-expand" id="trExpand" type="button">Expand &rarr;</button></h2>
+    <div id="trList"></div>
+  </div>
+</nav>
+<div class="content">
+<main>
+<div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 22px;margin:0 0 18px;font-size:14px;"><strong>Archived — 2026-12-31</strong> · <a href="../index.html" style="color:var(--accent);">← back to today</a></div>
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="kicker">Market Digest</div>
+    <h1>Thursday, December 31, 2026</h1>
+    <div class="meta">
+      <p>Wall Street closes the book on 2026 in a thin New Year's Eve session, with markets shut Friday for the holiday and reopening Monday. The tape turned sour as oil jumped on a report that Trump is weighing fresh strikes on Iran, dragging stocks and Treasuries after Wednesday's Fed minutes confirmed more rate hikes are coming. A new 15% copper tariff and a 10-year yield pressing against the 5% line add to the year-end crosscurrents.</p>
+    </div>
+  </header>
+
+  <!-- FRAMING COMPARE -->
+  <section id="framing">
+    <div id="framing-mount"></div>
+    <script type="application/json" id="framingData">{
+      "storyTitle": "Oil jumped on a report that Trump may strike Iran again, dragging stocks and Treasuries on the final session of 2026 as the 10-year yield headed for its first year-end close above 5% in a quarter century and the Fed minutes confirmed more hikes ahead",
+      "framings": [
+        {"outlet": "Bloomberg", "headline": "Oil Jump Weighs on Stocks and Bonds Into Year-End", "angle": "Leads on crude's late spike and an array of 2027 risks, from Middle East escalation to new tariffs and Fed hikes.", "lean": -45, "pull": "Stocks and Treasuries fell as crude oil jumped on the last day of the year, with an array of risks clouding the outlook for 2027."},
+        {"outlet": "WSJ", "headline": "Stocks Extend Losses as Hopes of a Year-End Rally Fade", "angle": "Frames the drop as the Fed minutes confirming more hikes, with oil the accelerant.", "lean": -30, "pull": "US stocks fell sharply after the Federal Reserve's latest meeting minutes confirmed expectations of more interest rate hikes in the new year."},
+        {"outlet": "Financial Times", "headline": "Oil Rises as Trump Considers New Strikes on Iran", "angle": "Centers the geopolitical trigger, noting Trump has yet to make a final decision.", "lean": -20, "pull": "US president is weighing military strikes but has yet to make a final decision."},
+        {"outlet": "CNBC", "headline": "Fed Officials See More Rate Hikes Ahead, With Some Open to Bigger Moves", "angle": "Reads the minutes as unambiguously hawkish into 2027.", "lean": -25, "pull": "All Federal Reserve officials supported raising interest rates, and almost all agreed that additional increases would be necessary."}
+      ]
+    }</script>
+  </section>
+
+  <!-- NARRATIVES -->
+  <section id="narratives">
+    <h2>Dominant Narratives</h2>
+
+    <div class="narrative" data-nar="bonds">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 1</span>
+        <h3>The US 10-Year Yield Heads for Its First Year-End Close Above 5% in 25 Years as Fed Minutes Show All Officials Backed December's Hike and Oil's Jump Reignites Inflation, Against Wall Street Banking on Double-Digit 2027 Gains and an Economy Bloomberg Calls Solid Footing</h3>
+      </div>
+      <p>The rate story hardened. Bloomberg reported the 10-year Treasury yield is set to finish the year above 5% for the first time since 2001, and WSJ said yields rose as markets raised their expectations of Fed rate rises over the coming year. Wednesday's minutes were the hinge: Bloomberg and CNBC reported all Fed officials supported December's hike and almost all agreed more increases would be needed in their base case, with some open to bigger moves. Thursday's oil spike on the Iran report fed straight into inflation fears, pushing Treasuries lower, and Trump's new 15% copper tariff piled on more price pressure. The other side leans on resilience: WSJ said turbulence in the AI trade has barely dented Wall Street's optimistic outlook, with investors banking on double-digit 2027 gains, Bloomberg said the US economy appears to be heading into 2027 on solid footing, and CNBC reported prediction-market traders are split on the size of 2027 hikes rather than bracing for a steep path. One camp says a 5%-plus 10-year, a hawkish Fed and a fresh oil-and-tariff inflation jolt keep the pressure on; the other says solid growth and intact equity optimism argue the economy can carry a higher rate.</p>
+      <p>The bull read is Wall Street still penciling in double-digit 2027 gains, an economy on solid footing and traders split rather than panicked on the hike path. The bear read is the 10-year above 5% for the first time in 25 years, a Fed minutes showing unanimous support for more hikes and oil plus copper reigniting inflation.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (growth carries the rate):</strong> WSJ reported Wall Street's outlook barely dented by the AI wobble, with investors and analysts banking on double-digit 2027 stock gains, Bloomberg said the economy and job market look to be on solid footing into 2027, and CNBC reported prediction-market traders split evenly between 25, 50 and 75 basis points of hikes. A durable economy can live with a 5% long yield.</div>
+        <div class="bear"><strong>Bear (inflation and supply bite):</strong> Bloomberg said the 10-year is set to end above 5% for the first time since 2001, CNBC reported Fed officials unanimously backed December's hike and almost all saw more coming, and the oil jump on the Iran report plus Trump's 15% copper tariff reignited inflation concerns that dropped Treasuries. The math keeps yields climbing.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/us-10-year-treasury-yields-set-to-end-year-above-5-for-first-time-in-25-years" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US 10-Year Treasury Yields Set to End Year Above 5% for First Time in 25 Years</a></div>
+    </div>
+
+    <div class="narrative" data-nar="iran">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 2</span>
+        <h3>Oil Jumps on a Report Trump May Strike Iran Again, Dragging Stocks and Treasuries Into Year-End and Lifting European Gas, Against Bloomberg's Call for a 2027 Surplus, Record European LNG Imports and Emerging Stocks Heading for a Fourth Straight Yearly Gain</h3>
+      </div>
+      <p>The geopolitical premium snapped back. Bloomberg said oil was lifted on the last day of trading by a report that the US may resume attacks on Iran, with Treasuries falling as the move reignited inflation concerns, and the FT reported Trump is weighing military strikes but has yet to make a final decision. The shock rippled into energy: Bloomberg said European natural gas is set to end 2026 at more than double the year-earlier level as the Iran report highlights the market's vulnerability, and European power prices are ending the year at their highest since the 2022 crisis. The other side points to a glut on the horizon. Bloomberg said oil is bracing for a 2027 surplus even as prices jumped, that Europe is importing LNG at record levels to ease supply concerns, and that emerging-market stocks are headed for a fourth straight annual gain despite the oil-driven risk. One camp says a possible strike on Iran reopens the war premium and the inflation channel with it; the other says the structural picture is oversupply, record LNG flows and still-rising risk assets.</p>
+      <p>The bull read is a looming 2027 oil surplus, record European LNG imports easing supply fear and emerging stocks heading for a fourth straight yearly gain. The bear read is crude jumping on the Iran strike report, Treasuries falling on reignited inflation and European gas ending the year at double its year-ago level.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (supply glut caps the shock):</strong> Bloomberg said oil is bracing for a 2027 surplus even as the year ended with a jolt, that Europe's LNG imports hit a monthly record to ease supply concerns, and that emerging-market stocks are set for a fourth straight annual gain. The structural oversupply story argues any spike fades.</div>
+        <div class="bear"><strong>Bear (the war premium reopens):</strong> Bloomberg reported crude jumped on a report the US may strike Iran again, dragging Treasuries as inflation fears returned, while European gas is ending 2026 at more than double its year-ago level and power prices sit at a post-crisis high. A fresh strike would reset the whole energy and inflation picture.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Oil Rises as Trump Considers New Strikes on Iran</a></div>
+    </div>
+
+    <div class="narrative" data-nar="aicapex">
+      <div class="nar-header">
+        <span class="nar-label">Narrative 3</span>
+        <h3>The Gemini Code Theft Fallout Spreads as Activist Shorts Revive and Hedge Funds Log Their Worst Year Since 2022 With China's Factory Activity Cooling on the AI Slowdown, Against NRG's Hyperscaler Power Deal, Italy's Last-Minute Gigafactory Bid, Cybersecurity Stocks Set to Soar and Wall Street's Intact Optimism</h3>
+      </div>
+      <p>The AI trade kept unwinding at the edges. Bloomberg reported the theft of code for Google's Gemini 4 Hydrogen and Carbon models kept alarming the security world, and the FT said activist short sellers are enjoying a revival as the AI trade unravels, with the biggest fall since 2022 in shares of companies they target. The FT also reported hedge funds are on track for their worst year since the 2022 tech selloff, with managers beaten and exhausted, and Bloomberg said China's factory activity ended 2026 in contraction as the AI boom cools and high-tech manufacturing slows. But the buildout machine keeps paying out. Bloomberg flagged NRG Energy signing a 15-year power-purchase agreement with a leading investment-grade hyperscaler for about one gigawatt, Italian startup Domyn making a last-minute bid to build an EU AI gigafactory, and FT reporting data-center developers paying up to win local support. MarketWatch said cybersecurity stocks look poised to soar again in 2027 as AI-linked breaches could be the tip of the iceberg, and WSJ said the turbulence has barely dented Wall Street's optimism. One camp sells the breach, the short-seller revival and cooling factories; the other buys the power deals, the gigafactory bids and the security spend.</p>
+      <p>The bull read is NRG's hyperscaler power deal, Italy's last-minute gigafactory bid, cybersecurity stocks set to soar and Wall Street banking on double-digit 2027 gains. The bear read is the Gemini code theft fallout, activist shorts reviving, hedge funds' worst year since 2022 and China's AI-driven factory contraction.</p>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (the spend keeps scaling):</strong> Bloomberg reported NRG signing a 15-year, roughly one-gigawatt hyperscaler power deal and Italy's Domyn bidding to build an EU AI gigafactory, the FT said data-center developers are paying locals to win support, and MarketWatch sees cybersecurity stocks soaring again in 2027. The buildout and the security spend underwrite the trade.</div>
+        <div class="bear"><strong>Bear (the trade unravels):</strong> The FT reported activist short sellers reviving as the AI trade unravels and hedge funds heading for their worst year since 2022, Bloomberg said the Gemini code theft keeps alarming security experts and China's factory activity contracted a third month as the AI boom cools. The downside catalogue is widening into year-end.</div>
+      </div>
+      <div class="dive-deeper"><a href="https://www.ft.com/content/54b703a2-39d9-42c5-94cc-7222caf99e3a?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Activist Short Sellers Enjoy Revival as AI Trade Unravels</a></div>
+    </div>
+  </section>
+
+  <!-- EQUITIES -->
+  <section id="equities">
+    <h2>US Equities</h2>
+    <details class="deal">
+      <summary><strong>US stocks extend losses as hopes of a year-end rally fade</strong></summary>
+      <div class="deal-body">
+        <p>US stocks fell sharply after the Fed's latest meeting minutes confirmed expectations of more rate hikes in the new year, WSJ reported, snuffing out hopes for a year-end rally. The oil jump the next session only deepened the sour tone.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/investing/u-s-stocks-extend-losses-as-hopes-of-year-end-rally-fade-b7d1531b?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Stocks Extend Losses as Hopes of Year-End Rally Fade</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Trump drives markets with an oil and copper jump on the final session</strong></summary>
+      <div class="deal-body">
+        <p>Stocks were set to dip on the final session of the year, WSJ reported, as a jump in oil prices on the Iran strike report and a new copper tariff drove the tape. Thin holiday volume left every headline amplified.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-31-2026?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Stock Market Today: Trump Drives Markets With Oil and Copper Jump</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Copper prices surge, splitting markets into winners and losers on Trump's tariff</strong></summary>
+      <div class="deal-body">
+        <p>Copper miners rallied after Trump announced a 15% tariff on refined-copper imports, MarketWatch reported, while industries sensitive to the price spike, including homebuilders, edged lower. The split shows how a single tariff reshapes winners and losers across the tape.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Copper Prices Are Surging. Here Are the Winners and Losers From Trump's Latest Tariff Action.</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Cybersecurity stocks look poised to soar again in 2027 after AI-linked breaches</strong></summary>
+      <div class="deal-body">
+        <p>Cybersecurity stocks look set to soar again in 2027 as recent AI-linked breaches could be the tip of the iceberg, MarketWatch reported, with Palo Alto and CrowdStrike posting triple-digit gains in 2026 and Okta nearly tripling. The Gemini theft only sharpens the demand case.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Cybersecurity Stocks Look Poised to Soar Again in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>UK stocks gain as miners rally on copper while French shares slide</strong></summary>
+      <div class="deal-body">
+        <p>UK stocks edged higher with miners rallying after the US copper tariff and oil majors climbing on the crude jump, Bloomberg reported, while French shares slipped in reduced holiday trading with several European markets already closed. Europe capped a ninth straight up session and a fourth yearly gain.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/uk-stocks-gain-french-shares-slide-in-reduced-european-trading" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- UK Stocks Gain, French Shares Slide in Reduced European Trading</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Yes Bank shares fall after SMFG's $5.7 billion control deal</strong></summary>
+      <div class="deal-body">
+        <p>Shares of Yes Bank declined after Sumitomo Mitsui Financial Group agreed to acquire a controlling stake in a $5.7 billion deal, Bloomberg reported, the biggest foreign investment in India's financial sector. The slide shows investors weighing dilution against the Japanese lender's backing.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/japan-s-smfg-to-get-control-of-yes-bank-in-5-7-billion-deal" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Yes Bank Shares Fall After SMFG's $5.7 Billion Control Deal</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>India stocks head for their first annual loss since 2015 after a decade of gains</strong></summary>
+      <div class="deal-body">
+        <p>Indian stocks snapped a decade-long winning streak, Bloomberg reported, as a late-year recovery failed to offset foreign capital flight, trade tensions and elevated oil prices. The reversal is a reminder that even structural winners break when flows turn.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/india-stocks-head-for-first-annual-loss-since-2015-after-decade-of-gains" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- India Stocks Head for First Annual Loss Since 2015 After Decade of Gains</a></p>
+      </div>
+    </details>
+    <div class="anchor knowledge">
+      <strong>Key level to watch:</strong> The bull case is Wall Street still banking on double-digit 2027 gains, cybersecurity stocks set to soar, European markets closing a fourth straight up year and a looming oil surplus. The bear case is the 10-year above 5%, a hawkish Fed minutes, an oil and copper inflation jolt and the AI trade unraveling at the edges. Watch whether Trump pulls the trigger on Iran when markets reopen Monday.
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why a Single Metal Tariff Splits the Market Into Winners and Losers</summary>
+      <p>MarketWatch reported copper miners rallied after Trump imposed a 15% tariff on refined-copper imports while homebuilders and other price-sensitive industries edged lower. The instinct is that a tariff is bad for everyone because it raises costs, so the whole market should fall. But miners rose and builders dropped, and a reader needs to see why one policy sorts stocks into two opposite buckets. Start with who touches the metal and how. The first mechanism is the domestic-pricing-power channel, where a tariff on imports lets US-based producers raise prices toward the now-higher landed cost of foreign metal, widening their margins without adding a unit of output, which is pure upside for a domestic miner. The second mechanism is the input-cost squeeze, where companies that buy copper as a raw material, like homebuilders wiring houses or appliance makers, face higher prices they cannot always pass on, compressing their margins. The third mechanism is the substitution-and-demand effect, where a tariff that lifts the metal's price nudges some buyers toward alternatives or toward delaying projects, which softens end demand even as the headline price rises. The fourth mechanism is the inventory-and-timing play, where firms that stockpiled metal before the levy took effect get a one-time windfall, while those caught short scramble, so the same tariff helps and hurts depending on positioning. The fifth mechanism is the global-flow redirection, where a US tariff diverts metal that would have landed in America toward other markets, pressuring prices abroad even as US prices climb, which splits miners by where they sell. The sixth mechanism is the macro-passthrough loop, where a tariff that lifts a widely used industrial input feeds into inflation data, which the bond market reads as a reason to price more Fed tightening, pulling rate-sensitive stocks like builders down a second time. The practical lesson is that a tariff is a transfer, not a uniform tax, moving margin from buyers to protected domestic sellers, so the right question is never whether a tariff is good or bad for the market but which companies sit on which side of the price it creates. Watch who produces versus who consumes the metal, watch who was positioned ahead of the deadline, and watch whether the price move is big enough to feed the inflation data that reprices rates.</p>
+      <p class="deal-source"><a href="https://www.ft.com/content/3550cf7d-9542-4ab7-ad07-83766778366b?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Copper Surges After Trump Imposes New Tariff</a></p>
+      <p class="deal-source"><a href="https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Copper Prices Are Surging. Here Are the Winners and Losers.</a></p>
+    </details>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech">
+    <h2>Tech &amp; Growth</h2>
+    <details class="deal">
+      <summary><strong>Hacker steals Gemini AI code, alarming security experts</strong></summary>
+      <div class="deal-body">
+        <p>A hacker breached a cloud-testing environment and stole copies of code for versions of Google's Gemini 4 Hydrogen and Carbon models, Bloomberg reported, alarming the security world. The theft kept feeding doubts about the AI leaders' moats into year-end.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-30/hacker-steals-gemini-ai-code-alarming-security-experts-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Hacker Steals Gemini AI Code, Alarming Security Experts</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>US urges companies to accelerate efforts to upgrade encryption</strong></summary>
+      <div class="deal-body">
+        <p>The NSA's latest warning urges companies to speed up moving to post-quantum encryption, the FT reported, as concerns rise that AI will crack the technology underpinning internet security. The push lands alongside a wave of AI-assisted breaches.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/6310144b-27b6-4157-816e-99761d277ee7?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- US Urges Companies to Accelerate Efforts to Upgrade Encryption</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Snap reaches a $500 million deal with states over child harms</strong></summary>
+      <div class="deal-body">
+        <p>Snap agreed to pay as much as $500 million and add sweeping new guardrails to Snapchat to resolve child-safety claims from dozens of state attorneys general, Bloomberg reported. The settlement caps a long-running legal overhang on the platform.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/snap-agrees-to-pay-as-much-as-500-million-to-settle-with-states" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Snap Reaches $500 Million Deal With States Over Child Harms</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Anthropic pulls hidden tracking code after a user backlash</strong></summary>
+      <div class="deal-body">
+        <p>Anthropic disabled a previously undisclosed tool in its Claude desktop app that collected information about users' computers, Bloomberg reported, after its discovery prompted spyware accusations. The flap is a trust wrinkle for a lab racing to scale.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/anthropic-pulls-hidden-tracking-code-after-user-backlash" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Anthropic Pulls Hidden Tracking Code After User Backlash</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Musk says SpaceX's Anthropic access restored after a dispute</strong></summary>
+      <div class="deal-body">
+        <p>Elon Musk said SpaceX and Anthropic resolved their differences over access to Anthropic's AI models, Bloomberg reported, disputing a New York Times report that Musk's company had been cut off for using the technology improperly. The spat shows how fraught model-access relationships have become.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Musk Says SpaceX's Anthropic Access Restored After Dispute</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China set to start with measured retaliation to a US chip move</strong></summary>
+      <div class="deal-body">
+        <p>China is likely to take small steps of retaliation when sweeping US chip curbs take effect this weekend while keeping bigger countermeasures in reserve, Bloomberg reported, citing government researchers. The restraint leaves escalation risk live into 2027.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China Set to Start With Measured Retaliation to US Chip Move</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Italy startup Domyn makes a last-minute AI gigafactory bid</strong></summary>
+      <div class="deal-body">
+        <p>Italian AI startup Domyn submitted a last-minute bid to build one of the EU's planned AI data centers in Italy, Bloomberg reported, just after the government dropped its own bid over demand concerns. The reversal shows private appetite stepping in where the state hesitated.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/italy-startup-domyn-said-to-make-last-minute-ai-gigafactory-bid" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Italy Startup Domyn Said to Make Last-Minute AI Gigafactory Bid</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Tech &amp; Rate-Sensitive Movers -- Early Indications, December 31, 2026 (%)</h4>
+      <div style="position:relative;height:320px;width:100%"><canvas id="techMovers"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Signal versus noise in the AI trade:</strong> The counter-signal of durable demand is NRG's hyperscaler power deal, Italy's last-minute gigafactory bid, data-center developers paying locals and cybersecurity stocks set to soar. The signal of structural stress is the Gemini code theft, activist shorts reviving, hedge funds' worst year since 2022 and China's AI-driven factory contraction. The near-term tell is whether the breach wave drives a security-spend boom or a broader AI repricing.
+    </div>
+  </section>
+
+  <!-- MACRO -->
+  <section id="macro">
+    <h2>Macro &amp; Rates</h2>
+    <details class="deal">
+      <summary><strong>Fed minutes show all officials supported the December rate hike</strong></summary>
+      <div class="deal-body">
+        <p>All Fed officials supported raising rates at the December meeting, Bloomberg reported, and almost all agreed additional increases would be necessary in their base-case outlooks. The minutes landed clearly hawkish and dragged stocks and bonds.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/fed-minutes-show-all-officials-supported-december-rate-hike" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Fed Minutes Show All Officials Supported December Rate Hike</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>The 10-year yield is set to end the year above 5% for the first time in 25 years</strong></summary>
+      <div class="deal-body">
+        <p>The 10-year Treasury yield is set to finish 2026 above 5% for the first time since 2001, Bloomberg reported, a milestone that reprices everything from mortgages to equity valuations. The last day's oil-driven selloff pushed yields higher still.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/us-10-year-treasury-yields-set-to-end-year-above-5-for-first-time-in-25-years" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- US 10-Year Treasury Yields Set to End Year Above 5% for First Time in 25 Years</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Treasuries drop as oil jumps on a report the US may strike Iran</strong></summary>
+      <div class="deal-body">
+        <p>US Treasuries fell as a report that Trump was weighing renewed strikes on Iran lifted oil and reignited inflation concerns, Bloomberg reported. The move tied the geopolitical and rate stories together on the final session.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/us-bonds-drop-as-oil-jumps-on-report-trump-may-strike-iran-again" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Drop as Oil Jumps on Report US May Strike Iran</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Trump jolts metal markets with a 15% tariff on refined copper</strong></summary>
+      <div class="deal-body">
+        <p>The Trump administration announced a 15% tariff on imports of refined copper from January 1, Bloomberg reported, ending a year of uncertainty and raising the prospect of a scramble for copper outside the US. Prices surged on the news.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Trump Jolts Metal Markets With 15% Tariff on Refined Copper</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>China's factory activity ends 2026 in contraction as the AI boom cools</strong></summary>
+      <div class="deal-body">
+        <p>A slowdown in China's high-tech manufacturing weighed on factory activity in December, Bloomberg reported, dimming the outlook for an economy increasingly reliant on the global AI trade. The non-manufacturing gauge held at 50, barely above contraction.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/china-s-factory-activity-ends-2026-with-third-monthly-decline" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- China Factory Activity Ends 2026 in Contraction as AI Boom Cools</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Gold is set for its worst year since 2013 as war and rate hikes bite</strong></summary>
+      <div class="deal-body">
+        <p>Gold is headed for its biggest annual loss since 2013, Bloomberg reported, capping a tumultuous year in which Middle East war, a global shift to tighter policy and the unraveling of AI bets fueled an extraordinary reversal for precious metals. The slide cuts against the usual safe-haven playbook.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/gold-set-for-worst-year-since-2013-as-war-and-rate-hikes-bite" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>How the US economy, job market and inflation look heading into 2027</strong></summary>
+      <div class="deal-body">
+        <p>The US economy appears to be heading into 2027 on solid footing, Bloomberg reported, though financial-market volatility underscores the risks it faces in the new year. The read offers the bull counter to the hawkish rate picture.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/how-the-us-economy-job-market-and-inflation-look-heading-into-2027" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- How the US Economy, Job Market and Inflation Look Heading Into 2027</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>US Treasury Yield Curve (December 24, 2026)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="treasuryYields"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Brent Crude -- Recent Path ($/barrel)</h4>
+      <div style="position:relative;height:280px;width:100%"><canvas id="brentChart"></canvas></div>
+    </div>
+    <div class="anchor knowledge">
+      <strong>Two forces pulling on rates:</strong> The bull side points to an economy on solid footing, Wall Street's intact optimism and a looming oil surplus easing the inflation picture. The bear side points to the 10-year above 5%, a Fed minutes showing unanimous support for more hikes and an oil-and-copper inflation jolt. The swing factor is whether Trump actually strikes Iran when markets reopen Monday.
+    </div>
+    <div class="chart-card">
+      <h4>Credit Spreads -- IG vs. HY OAS (bps)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="creditChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>Market Stress Indicators</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="stressChart"></canvas></div>
+    </div>
+    <details class="dive">
+      <summary>Deeper: Why the 10-Year Crossing 5% Matters Beyond the Round Number</summary>
+      <p>Bloomberg reported the 10-year Treasury yield is set to end 2026 above 5% for the first time since 2001. The instinct is that a round number is just a round number, so a 10-year at 5.01% behaves no differently than one at 4.98% and the milestone is pure headline. But markets treat the level as meaningful, and a reader needs to see why a threshold like this carries real weight. Start with what the 10-year anchors. The first mechanism is the discount-rate channel, where the 10-year is the benchmark used to discount future corporate cash flows, so a higher yield lowers the present value of long-dated earnings, which hits growth and AI names hardest because their profits sit furthest out. The second mechanism is the equity-risk-premium squeeze, where a 5% risk-free yield means stocks must clear a higher bar to look attractive, so the same earnings yield that looked fine against a 4% bond looks thin against a 5% one, pressuring valuations. The third mechanism is the mortgage-and-credit passthrough, where consumer and corporate borrowing rates track the 10-year, so a durable move above 5% raises the real cost of housing, refinancing and capex across the economy. The fourth mechanism is the psychological-anchor effect, where a quarter-century high is a level investors, allocators and headlines fixate on, which concentrates attention and can trigger rebalancing flows that would not fire at an arbitrary level. The fifth mechanism is the term-premium signal, where a 10-year sustained above 5% tells you the market is demanding more compensation to hold duration, usually a sign of fiscal and inflation worry rather than strong growth, which colors how every other asset is priced. The sixth mechanism is the carry-and-allocation shift, where a 5% long yield makes bonds a live competitor to stocks for the first time in a generation, pulling some capital out of equities and into fixed income. The practical lesson is that the number itself does not cause anything, but the level changes the arithmetic of valuation, borrowing and allocation all at once, and a threshold not seen in 25 years resets the reference point a whole generation of investors has been trading against. Watch whether the move is driven by growth or by term premium, watch mortgage and credit spreads for the passthrough, and watch whether equity multiples compress to reflect the higher bar.</p>
+      <p class="deal-source"><a href="https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- US Treasury Yields Rise Due to High Expectations of Fed Rate Rises</a></p>
+    </details>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict" class="verdict-section">
+    <h2>Today's Verdict</h2>
+    <div class="verdict-aggregate">
+      <div id="vaHeadline">Markets open -- verdicts pending</div>
+      <div id="vaSub">Markets trade the final session of 2026 after the Fed minutes confirmed more hikes ahead, so verdicts stay pending until the close. Rates pressure sits bearish with the 10-year set to end above 5% for the first time in 25 years, a hawkish minutes and an oil-and-copper inflation jolt, against an economy on solid footing and Wall Street's intact optimism. The geopolitical leg turned risk-off as oil jumped on a report Trump may strike Iran again, dragging stocks and Treasuries, though a looming 2027 surplus and record European LNG imports cap the structural story. The AI leg leans weaker on the Gemini code theft fallout, activist shorts reviving and hedge funds' worst year since 2022, against NRG's hyperscaler power deal and Italy's last-minute gigafactory bid…</div>
+    </div>
+    <details class="logic-explainer">
+      <summary>How verdicts are scored</summary>
+      <p>Each narrative gets Bull / Bear / Mixed based on the day's close. Bonds/Rates: if 10Y closes above 5.10%, bear confirmed; below 4.90%, bull confirmed. Iran/Geo: if Brent closes above $105, bear confirmed; below $95, bull confirmed. AI Capex: if NVDA closes above the prior close, bull confirmed; a further drop of 3% or more, bear confirmed. Mixed if between thresholds. Verdicts populate after the close.</p>
+    </details>
+    <div class="verdict-grid">
+      <div class="narrative-stack" data-narrative="bonds">
+        <h4>Bonds / Rates</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="iran-oil">
+        <h4>Iran / Geopolitical</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+      <div class="narrative-stack" data-narrative="ai-capex">
+        <h4>AI Capex / Rotation</h4>
+        <div class="stack-cell pending"><span class="cell-name">1 · Open</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">2 · Momentum</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">3 · Catalyst</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">4 · Close</span><span class="cell-val">pending</span></div>
+        <div class="stack-cell pending"><span class="cell-name">5 · AH</span><span class="cell-val">pending</span></div>
+        <div class="ns-verdict pending">Verdict: Pending</div>
+      </div>
+    </div>
+    <div class="week-scoreboard">
+      <h4>Week Scoreboard</h4>
+      <table>
+        <thead><tr><th>Day</th><th>Bonds/Fed</th><th>Iran/Geo</th><th>AI Capex</th></tr></thead>
+        <tbody id="weekTbody">
+          <tr>
+            <td>Mon 12/28</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Tue 12/29</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Wed 12/30</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Thu 12/31</td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Pending</span></td>
+          </tr>
+          <tr>
+            <td>Fri 1/1</td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+            <td><span style="color:var(--muted);font-weight:700;">Holiday</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-summary">
+        This week: <span id="ssRight">0</span> bull confirmed &nbsp;·&nbsp;
+        <span id="ssWrong">0</span> bear confirmed &nbsp;·&nbsp;
+        <span id="ssMixed">0</span> mixed &nbsp;·&nbsp;
+        Bear rate: <span id="ssRate">0%</span>
+      </div>
+    </div>
+    <div class="feedback-mini">
+      <label for="verdictFb">Post-close verdict notes:</label>
+      <textarea id="verdictFb" rows="3" placeholder="Add your own read after market close..."></textarea>
+      <button onclick="saveVerdictFeedback()">Save Notes</button>
+      <span id="vfSaved" style="display:none;color:var(--bull);">Saved ✓</span>
+    </div>
+  </section>
+
+  <!-- CRYPTO -->
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <details class="deal">
+      <summary><strong>Bitcoin's year-end rally bursts through $50,000 on cryptography hopes</strong></summary>
+      <div class="deal-body">
+        <p>Bitcoin pushed back above $50,000 on Thursday, MarketWatch reported, with the rally tied to an agreement by developers on a combined approach to tackling fears that the token's cryptography could be hacked. The bounce lands after a brutal year for the coin.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/quantum-of-solace-bitcoins-year-end-rally-bursts-through-50-000-on-cryptography-hopes-3ee7dc6a?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Bitcoin's Year-End Rally Bursts Through $50,000 on Cryptography Hopes</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin has flunked every test after a brutal year</strong></summary>
+      <div class="deal-body">
+        <p>A tough year that saw bitcoin lose half its value highlights that it has yet to deliver on its many promises, WSJ reported, from inflation hedge to safe haven. The piece frames the token as still searching for a use case even as it turns 18.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/currencies/bitcoin-has-flunked-every-test-a316eaee?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Bitcoin Has Flunked Every Test</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Bitcoin is in crisis mode after losing half its value this year</strong></summary>
+      <div class="deal-body">
+        <p>The biggest and oldest cryptocurrency is about to turn 18 and looks like it has lost its mojo, WSJ reported, after a bruising year that halved its price. Waning momentum, not one catalyst, is framed as the problem.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/currencies/how-bitcoin-lost-its-mojo-3d0c6bd5?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Bitcoin Is in Crisis Mode After Losing Half Its Value This Year</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Inside Kalshi: what the prediction-market startup doesn't tell you</strong></summary>
+      <div class="deal-body">
+        <p>As Kalshi soared, it quietly handed market-makers tools to avoid sharp bettors and stretched the definition of its Wall Street clientele, WSJ reported. The deep dive lands as prediction markets head into court and congressional fights in 2027.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/inside-the-truth-machine-what-kalshi-doesnt-tell-you-65d5ec67?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Inside the Truth Machine: What Kalshi Doesn't Tell You</a></p>
+      </div>
+    </details>
+    <p style="font-size:0.9em;color:var(--muted);margin-top:4px;">&#x26A0; The CoinDesk feed returned HTTP 429 (Too Many Requests) again this run, so the live crypto read is thin. Beyond the stories above, the NSA's push to accelerate post-quantum encryption keeps the digital-asset security theme front of mind, and MarketWatch tied bitcoin's $50,000 bounce directly to developer plans to harden its cryptography. Fuller coverage resumes when the feed clears.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals">
+    <h2>Deals &amp; Capital Markets</h2>
+    <details class="deal">
+      <summary><strong>Sumitomo Mitsui / Yes Bank -- Japan's SMFG to Take Control in a $5.7 Billion Deal</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Sumitomo Mitsui agreed to take control of India's Yes Bank through a merger of its Indian branches and a capital injection of up to $5.7 billion, Bloomberg and WSJ reported.</p>
+        <p><strong>Outlook:</strong> It marks the biggest foreign investment in India's financial sector, though Yes Bank shares fell on dilution concerns.</p>
+        <p><strong>What it means:</strong> Japanese capital is chasing growth in India's banking market, a cross-border flow worth tracking as megabanks look beyond a saturated home market.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/banking/sumitomo-mitsui-to-take-control-of-indias-yes-bank-4f838dae?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Sumitomo Mitsui to Take Control of India's Yes Bank</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Snap / State AGs -- $500 Million Child-Safety Settlement</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Snap agreed to pay as much as $500 million and add sweeping new guardrails to Snapchat to resolve child-safety claims from dozens of state attorneys general, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The settlement clears a major legal overhang but raises compliance costs for the platform.</p>
+        <p><strong>What it means:</strong> State AGs are extracting nine-figure settlements and product changes from social-media firms, a template that keeps regulatory risk live across the sector.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/snap-agrees-to-pay-as-much-as-500-million-to-settle-with-states" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Snap Reaches $500 Million Deal With States Over Child Harms</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Brookfield / CDK Global -- $1.2 Billion Debt Revamp Buys More Time</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Brookfield Business Partners agreed to subordinate around $1.2 billion of its debt in CDK Global in exchange for a two-and-a-half-year maturity extension, Bloomberg reported.</p>
+        <p><strong>Outlook:</strong> The revamp pushes out a looming wall and gives the software company breathing room.</p>
+        <p><strong>What it means:</strong> Sponsors are reworking their own debt stacks to avoid defaults, a sign of stress in leveraged balance sheets as rates stay high.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-30/brookfield-and-cdk-reach-debt-revamp-deal-giving-it-more-time" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Brookfield and CDK Reach Debt Revamp Deal Giving It More Time</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Nissan -- Weighs an Equity Raise as a Debt Wall Looms and Lenders Balk</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> Nissan is considering selling stock to raise funds as banks scrutinize their relationship with the struggling carmaker, Bloomberg reported, with more than $3 billion of bonds due in under a year.</p>
+        <p><strong>Outlook:</strong> A dilutive raise would pressure the shares but could stave off a liquidity crunch.</p>
+        <p><strong>What it means:</strong> A legacy automaker leaning on equity rather than lenders is a tell on how tight financing has become for weaker credits.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/nissan-weighs-equity-raise-as-wall-of-debt-looms-lenders-balk" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Nissan Weighs Equity Raise as Debt Wall Looms, Lenders Balk</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>NRG Energy -- 15-Year Hyperscaler Power Deal for About One Gigawatt</strong></summary>
+      <div class="deal-body">
+        <p><strong>Why:</strong> NRG Energy signed a 15-year power-purchase agreement with a leading investment-grade hyperscaler for about one gigawatt, Bloomberg reported, supported by its 1.2-gigawatt Texas natural-gas project.</p>
+        <p><strong>Outlook:</strong> The deal locks in long-dated demand tied directly to the AI data-center buildout.</p>
+        <p><strong>What it means:</strong> Power contracts are becoming a hard-dollar proxy for AI capex conviction, a counterpoint to the softer sentiment on chip names.</p>
+        <p class="deal-source"><a href="https://www.bloomberg.com/news/videos/2026-12-30/palo-alto-anthropic-and-nrg-all-rise-video" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Palo Alto, Anthropic, and NRG All Rise</a></p>
+      </div>
+    </details>
+    <div class="chart-card">
+      <h4>Major Deal &amp; Capital-Markets Figures ($B USD equivalent)</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="dealSizes"></canvas></div>
+    </div>
+  </section>
+
+  <!-- BUYSIDE -->
+  <section id="buyside">
+    <h2>Buyside Positioning</h2>
+    <details class="deal">
+      <summary><strong>Activist short sellers -- enjoy a revival as the AI trade unravels</strong></summary>
+      <div class="deal-body">
+        <p>Activist short sellers are enjoying a revival as the AI trade unravels, the FT reported, with the biggest fall since 2022 in shares of companies they target. The comeback marks a shift in where risk-taking is being rewarded.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/54b703a2-39d9-42c5-94cc-7222caf99e3a?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- Activist Short Sellers Enjoy Revival as AI Trade Unravels</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Hedge funds -- beaten and exhausted, on track for their worst year since 2022</strong></summary>
+      <div class="deal-body">
+        <p>Hedge funds are on track for their worst year since the 2022 tech selloff, the FT reported, with managers describing themselves as beaten and exhausted after the AI rout. The pain shows the crowded megacap trade cutting both ways.</p>
+        <p class="deal-source"><a href="https://www.ft.com/content/90747535-c5b4-4a80-871f-792f4df55066?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Source: Financial Times -- 'Beaten and Exhausted': Hedge Funds Suffer in AI Rout</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Wall Street strategists -- bank on double-digit stock gains for 2027</strong></summary>
+      <div class="deal-body">
+        <p>Turbulence in the AI trade has barely dented Wall Street's optimism, WSJ reported, with investors and analysts banking on double-digit stock gains in 2027 even after a bruising quarter and expectations of cooler earnings growth. The call keeps the bull case alive into the new year.</p>
+        <p class="deal-source"><a href="https://www.wsj.com/finance/stocks/turbulence-in-the-ai-trade-has-barely-dented-wall-streets-optimistic-outlook-f6f4d108?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Source: WSJ -- Turbulence in the AI Trade Has Barely Dented Wall Street's Optimistic Outlook</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Cybersecurity bulls -- see the sector soaring again in 2027 on breach fears</strong></summary>
+      <div class="deal-body">
+        <p>Cybersecurity stocks look poised to soar again in 2027 as recent AI-linked breaches could be the tip of the iceberg, MarketWatch reported, after Palo Alto and CrowdStrike posted triple-digit 2026 gains and Okta nearly tripled. The pitch turns the breach wave into an earnings tailwind.</p>
+        <p class="deal-source"><a href="https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">Source: MarketWatch -- Cybersecurity Stocks Look Poised to Soar Again in 2027</a></p>
+      </div>
+    </details>
+    <details class="deal">
+      <summary><strong>Prediction-market traders -- split three ways on the size of 2027 Fed hikes</strong></summary>
+      <div class="deal-body">
+        <p>Prediction-market traders see similar odds that the Fed raises rates by exactly 25, 50 or 75 basis points next year, CNBC reported, a wide split on the hike path rather than a consensus. The spread shows how uncertain the 2027 rate outlook has become.</p>
+        <p class="deal-source"><a href="https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html" target="_blank" rel="noopener noreferrer">Source: CNBC -- Prediction Market Traders Are Split on Rate Outlook for 2027</a></p>
+      </div>
+    </details>
+    <div class="buyside-summary">
+      <div class="nar-header">
+        <span class="nar-label">Aggregate Read</span>
+        <h3>How the Street Positions Into 2027 as Oil's Iran Jolt, a Hawkish Fed Minutes and a 5%-Plus 10-Year Hit an Unraveling AI Trade, With WSJ Strategists Banking on Double-Digit Gains and Cybersecurity Bulls Buying the Breach Wave, Against Activist Shorts Reviving and Hedge Funds Logging Their Worst Year Since 2022</h3>
+      </div>
+      <div class="toggles">
+        <button class="bull on" data-side="bull">Bull</button>
+        <button class="bear" data-side="bear">Bear</button>
+        <button data-side="both">Both</button>
+      </div>
+      <div class="bullbear show-bull">
+        <div class="bull"><strong>Bull (optimism holds, spend scales):</strong> WSJ said Wall Street still banks on double-digit 2027 gains despite the AI wobble, MarketWatch sees cybersecurity stocks soaring on the breach wave, and Bloomberg flagged NRG's hyperscaler power deal and solid-footing growth. With CNBC showing traders merely split rather than braced for a steep hike path, bulls read the pullback as an entry.</div>
+        <div class="bear"><strong>Bear (the trade unravels, rates bite):</strong> The FT reported activist short sellers reviving as the AI trade unravels and hedge funds heading for their worst year since 2022, while the 10-year ends above 5% and oil's Iran jolt reignites inflation. With the Gemini theft fallout and China's cooling factories as backdrop, caution still pays.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section id="sentiment">
+    <h2>Reddit &amp; Retail Sentiment</h2>
+    <div class="sentiment-table">
+      <table>
+        <thead><tr><th>Subreddit</th><th>Top Theme</th><th>Sentiment</th><th>Upvotes (est.)</th></tr></thead>
+        <tbody>
+          <tr><td>r/wallstreetbets</td><td>Oil jumps on Iran strike report; stocks sink into year-end; copper tariff rips miners; AI trade unraveling</td><td>Bearish</td><td>~81,000 (est.)</td></tr>
+          <tr><td>r/stocks</td><td>Fed minutes confirm more hikes; 10Y above 5% first time in 25 years; cybersecurity stocks set to soar; Europe caps fourth up year</td><td>Mixed</td><td>~64,000 (est.)</td></tr>
+          <tr><td>r/investing</td><td>Hawkish Fed minutes; gold worst year since 2013; US economy on solid footing; traders split on 2027 hikes</td><td>Cautious</td><td>~58,000 (est.)</td></tr>
+          <tr><td>r/SecurityAnalysis</td><td>Hedge funds worst year since 2022; activist shorts revive; Yes Bank $5.7B deal; Nissan weighs equity raise</td><td>Mixed</td><td>~47,000 (est.)</td></tr>
+          <tr><td>r/CryptoCurrency</td><td>Bitcoin bursts back through $50K on cryptography hopes; WSJ says it flunked every test; CoinDesk feed down</td><td>Mixed</td><td>~44,000 (est.)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em;color:var(--muted);margin-top:4px;">&#x26A0; Reddit API blocked. Estimates derived from web search and price action analysis on a risk-off, oil-shock year-end session.</p>
+    </div>
+    <div class="chart-card">
+      <h4>Reddit Estimated Engagement by Subreddit</h4>
+      <div style="position:relative;height:240px;width:100%"><canvas id="redditSentiment"></canvas></div>
+    </div>
+    <div class="anchor aggregate-read">
+      <strong>Aggregate read:</strong> The mood stayed defensive into the close. r/wallstreetbets is bearish on the oil jump, the year-end selloff and the copper rip. r/stocks is mixed as the hawkish minutes and a 5%-plus 10-year bite but cybersecurity and European records give cover. r/investing stays cautious on the Fed path and gold's worst year since 2013, with solid growth the counter. r/SecurityAnalysis is mixed on hedge-fund pain against fresh deals. r/CryptoCurrency is mixed on bitcoin's $50,000 bounce against a brutal year. The swing factor is whether Trump strikes Iran when markets reopen Monday.
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <h2>Learning Opportunity: Why a Geopolitical Oil Shock Can Push Treasury Yields Up Instead of Triggering a Flight to Safety</h2>
+    <p>Bloomberg reported US Treasuries fell as a report that Trump was weighing renewed strikes on Iran lifted oil and reignited inflation concerns. The instinct is that war is the textbook trigger for a flight to safety, so Treasuries should rally and yields should fall when a conflict heats up, not the other way around. But bonds sold off as oil jumped, and a reader needs to see why a geopolitical shock sometimes pushes yields up rather than down. Start with what a Treasury yield has to compensate for. The first mechanism is the inflation-passthrough channel, where a spike in crude feeds directly into expected inflation, and since a bond pays a fixed nominal coupon, investors demand a higher yield to protect their real return, which pushes prices down. The second mechanism is the policy-reaction channel, where higher oil-driven inflation makes the Fed less likely to cut and more likely to hike, and since the minutes already confirmed more hikes were coming, the market simply priced a firmer path, lifting yields across the curve. The third mechanism is the safe-haven-competition effect, where not every geopolitical shock sends money into Treasuries, because a supply-side inflation shock actively hurts bonds, so the usual haven bid is overwhelmed by the inflation fear. The fourth mechanism is the term-premium channel, where rising geopolitical and fiscal uncertainty makes investors demand more compensation to hold long-dated debt, lifting the back end even if the growth outlook softens. The fifth mechanism is the real-versus-nominal split, where a haven bid shows up in real yields falling while breakeven inflation rises, and when the inflation move dominates, the nominal yield you see on the screen goes up even though part of the move is a flight to safety underneath. The sixth mechanism is the type-of-shock distinction, where a demand-destroying event like a banking crisis pulls the whole curve down, but a supply-threatening event like a strike on an oil producer does the opposite, because it raises prices rather than crushing activity. The practical lesson is that the direction of the bond reaction depends on what kind of shock it is, and an energy-supply threat is inflationary first and risk-off second, so it can lift yields even as it rattles stocks. Watch breakevens versus real yields to see which force is winning, watch whether oil is spiking on supply fear or falling on demand fear, and watch how the move interacts with a Fed already signaling it is not done, because that is what turns a one-day inflation scare into a repricing of the whole rate path.</p>
+    <p class="deal-source"><a href="https://www.bloomberg.com/news/articles/2026-12-31/us-bonds-drop-as-oil-jumps-on-report-trump-may-strike-iran-again" target="_blank" rel="noopener noreferrer">Source: Bloomberg -- Treasuries Drop as Oil Jumps on Report US May Strike Iran</a></p>
+  </section>
+
+  <!-- ON DECK -->
+  <section id="ondeck">
+    <h2>On Deck This Week</h2>
+    <h3>Macro / Data</h3>
+    <ul>
+      <li><strong>Markets reopen Monday.</strong> Trading is shut Friday January 1 and resumes Monday January 4. Watch whether the oil and rate moves that closed 2026 carry into the new year or reset in fuller volume.</li>
+      <li><strong>Rate path into 2027.</strong> The minutes confirmed more hikes with some officials open to bigger moves. Watch early-January Fed commentary and the December jobs report for whether the market firms its hike pricing.</li>
+      <li><strong>Copper tariff live.</strong> The 15% refined-copper levy takes effect January 1. Watch the scramble for metal outside the US and any pass-through into inflation data.</li>
+    </ul>
+    <h3>Earnings</h3>
+    <ul>
+      <li><strong>Light calendar.</strong> With the quarter's reporters past, read-through comes from macro and chip-supply data. Watch Asian memory and factory signals after China's third straight monthly contraction.</li>
+      <li><strong>Consumer tells.</strong> Restaurant bankruptcies hit a record 790 filings in 2026. Watch holiday-spend data and mid-market retail for the consumer read into 2027.</li>
+    </ul>
+    <h3>Capital Markets</h3>
+    <ul>
+      <li><strong>Cross-border bank M&A.</strong> SMFG is taking control of India's Yes Bank for $5.7 billion. Watch for more Japanese and foreign bids into Indian financials.</li>
+      <li><strong>Stressed-credit repair.</strong> Brookfield reworked $1.2 billion of CDK debt and Nissan is weighing an equity raise. Watch for more balance-sheet fixes as rates stay high.</li>
+    </ul>
+    <h3>Tech / AI</h3>
+    <ul>
+      <li><strong>Gemini breach fallout.</strong> A hacker stole Google's model code and the NSA urged faster encryption upgrades. Watch whether the breach wave drives a security-spend boom or a broader AI repricing.</li>
+      <li><strong>Chip-curb showdown.</strong> Sweeping US chip curbs take effect this weekend and China plans measured retaliation. Watch the pace of Beijing's response and any escalation into bigger countermeasures.</li>
+    </ul>
+    <h3>Geopolitical</h3>
+    <ul>
+      <li><strong>Iran decision.</strong> Trump is weighing renewed strikes but has not decided. Watch for a strike, a stand-down or a drawn-out threat when markets reopen, each with a different oil path.</li>
+      <li><strong>Energy stress.</strong> European gas ended the year at double its year-ago level and power prices sit at a post-crisis high. Watch heating-season supply and any chokepoint headlines.</li>
+    </ul>
+    <h3>Reader requests</h3>
+    <ul>
+      <li>A running tracker of named strategist calls on whether the AI rally holds or fades into 2027.</li>
+      <li>More on how an energy-supply shock sorts into inflation, the Fed path and the safe-haven bid in the bond market.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="source-note">
+      <h4>Sources &amp; Data Notes (Thu Dec 31, 2026)</h4>
+      <p><strong>Worked:</strong> Bloomberg Markets (20 fresh, newest 2026-12-31 05:42 ET); Bloomberg Technology (18 fresh, newest 2026-12-31 04:57 ET); Bloomberg Economics (12 fresh, newest 2026-12-31 06:00 ET); CNBC Top News (1 fresh, newest 2026-12-30 12:39 ET); CNBC Finance (3 fresh, newest 2026-12-30 18:13 ET); CNBC Economy (1 fresh, newest 2026-12-30 21:42 ET); MarketWatch Top Stories (10 fresh, newest 2026-12-31 06:49 ET); WSJ Markets (16 fresh, newest 2026-12-31 06:35 ET); FT Home (10 fresh, newest 2026-12-31 06:46 ET)</p>
+      <p><strong>Failed / Blocked:</strong> Failed feeds: Yahoo Finance: HTTP Error 404: Not Found; CoinDesk: HTTP Error 429: Too Many Requests Stale feeds (no items in window): Matt Levine Money Stuff (20 fetched, 0 in last 36h); Stratechery (10 fetched, 0 in last 36h) Reddit sentiment is estimated from headlines (no Reddit API in automated runs). Gmail newsletters unavailable in automated runs (WSJ/NYT/Morning Brew not pulled).</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="quiz">
+    <h2>Quick Quiz</h2>
+    <div class="q" data-correct="B">
+      <p><strong>1. What drove oil higher on the last session of 2026?</strong></p>
+      <span class="opt" data-opt="A">A. OPEC announced a surprise production cut</span>
+      <span class="opt" data-opt="B">B. A report that Trump may strike Iran again</span>
+      <span class="opt" data-opt="C">C. A sharp draw in US crude stockpiles</span>
+      <span class="opt" data-opt="D">D. China lifted its refined-fuel export quotas</span>
+      <div class="feedback"><strong>B is correct.</strong> Bloomberg and the FT reported crude jumped on a report that Trump was weighing renewed strikes on Iran, which dragged Treasuries on reignited inflation. It was not an OPEC cut, a stockpile draw or a China quota move.</div>
+    </div>
+    <div class="q" data-correct="A">
+      <p><strong>2. What did the Fed's December minutes show?</strong></p>
+      <span class="opt" data-opt="A">A. All officials backed the hike and most saw more coming</span>
+      <span class="opt" data-opt="B">B. A split vote with several officials dissenting</span>
+      <span class="opt" data-opt="C">C. A pivot toward cutting rates in early 2027</span>
+      <span class="opt" data-opt="D">D. A pause with no further moves signaled</span>
+      <div class="feedback"><strong>A is correct.</strong> Bloomberg and CNBC reported all officials supported December's hike and almost all agreed more increases would be needed, with some open to bigger moves. It was not a split vote, a pivot to cuts or a signaled pause.</div>
+    </div>
+    <div class="q" data-correct="D">
+      <p><strong>3. What milestone was the 10-year Treasury yield set to hit?</strong></p>
+      <span class="opt" data-opt="A">A. Its lowest year-end level since the pandemic</span>
+      <span class="opt" data-opt="B">B. A move below the 2-year yield for the first time</span>
+      <span class="opt" data-opt="C">C. Its biggest one-day drop of the year</span>
+      <span class="opt" data-opt="D">D. Its first year-end close above 5% in 25 years</span>
+      <div class="feedback"><strong>D is correct.</strong> Bloomberg reported the 10-year is set to finish 2026 above 5% for the first time since 2001. It was not a pandemic-era low, a yield-curve flip or a record one-day drop.</div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form id="fb-form" class="fb">
+      <label for="fb-missing">What did we miss today?</label>
+      <textarea id="fb-missing" name="missing" rows="3" placeholder="Stories, data, or context we should have covered..."></textarea>
+      <label for="fb-open">Open feedback:</label>
+      <textarea id="fb-open" name="open" rows="3" placeholder="Anything else -- formatting, depth, sources..."></textarea>
+      <button type="submit">Submit Feedback</button>
+      <div id="fb-success" class="fb-success">Thanks -- feedback saved!</div>
+    </form>
+  </section>
+
+  <!-- COMMUNITY VOTES -->
+  <section id="community-votes">
+    <h2>Community Votes</h2>
+    <p class="cv-lede">Vote on reader-suggested changes for future editions. Top requests feed into On Deck planning.</p>
+    <div id="cv-board" class="cv-board">
+      <p class="cv-empty">Loading community votes…</p>
+    </div>
+  </section>
+
+<script type="application/json" id="consensusData">{
+  "bonds": {
+    "diverge": "The US 10-year yield heads for its first year-end close above 5% in 25 years as Fed minutes show all officials backed December's hike and oil's jump reignites inflation, against Wall Street banking on double-digit 2027 gains and an economy Bloomberg calls solid footing.",
+    "sources": [
+      { "name": "WSJ", "lean": "bull", "url": "https://www.wsj.com/finance/stocks/turbulence-in-the-ai-trade-has-barely-dented-wall-streets-optimistic-outlook-f6f4d108?mod=rss_markets_main", "take": "Wall Street still banks on double-digit stock gains in 2027." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-31/how-the-us-economy-job-market-and-inflation-look-heading-into-2027", "take": "The US economy appears on solid footing heading into 2027." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/newsletters/2026-12-31/us-10-year-treasury-yields-set-to-end-year-above-5-for-first-time-in-25-years", "take": "The 10-year is set to end above 5% for the first time since 2001." },
+      { "name": "CNBC", "lean": "bear", "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html", "take": "Fed officials see more hikes ahead, with some open to bigger moves." },
+      { "name": "WSJ", "lean": "bear", "url": "https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106?mod=rss_markets_main", "take": "Treasury yields rise on higher expectations of Fed rate rises." }
+    ]
+  },
+  "iran": {
+    "diverge": "Oil jumps on a report Trump may strike Iran again, dragging stocks and Treasuries into year-end and lifting European gas, against Bloomberg's call for a 2027 surplus, record European LNG imports and emerging stocks heading for a fourth straight yearly gain.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-30/oil-market-braces-for-2027-surplus-after-a-year-beset-by-crises", "take": "Oil is bracing for a 2027 surplus even as prices jumped." },
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/articles/2026-12-31/emerging-stocks-set-for-fourth-year-of-gains-as-oil-heralds-risk", "take": "Emerging-market stocks are set for a fourth straight annual gain." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1", "take": "Oil rises as Trump considers new strikes on Iran." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-31/us-bonds-drop-as-oil-jumps-on-report-trump-may-strike-iran-again", "take": "Treasuries drop as oil jumps on the Iran strike report." }
+    ]
+  },
+  "aicapex": {
+    "diverge": "The Gemini code theft fallout spreads as activist shorts revive and hedge funds log their worst year since 2022 with China's factory activity cooling on the AI slowdown, against NRG's hyperscaler power deal, Italy's last-minute gigafactory bid, cybersecurity stocks set to soar and Wall Street's intact optimism.",
+    "sources": [
+      { "name": "Bloomberg", "lean": "bull", "url": "https://www.bloomberg.com/news/videos/2026-12-30/palo-alto-anthropic-and-nrg-all-rise-video", "take": "NRG signs a 15-year, one-gigawatt hyperscaler power deal." },
+      { "name": "MarketWatch", "lean": "bull", "url": "https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories", "take": "Cybersecurity stocks look poised to soar again in 2027." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/54b703a2-39d9-42c5-94cc-7222caf99e3a?syn-25a6b1a6=1", "take": "Activist short sellers revive as the AI trade unravels." },
+      { "name": "Financial Times", "lean": "bear", "url": "https://www.ft.com/content/90747535-c5b4-4a80-871f-792f4df55066?syn-25a6b1a6=1", "take": "Hedge funds suffer their worst year since 2022 in the AI rout." },
+      { "name": "Bloomberg", "lean": "bear", "url": "https://www.bloomberg.com/news/articles/2026-12-31/china-s-factory-activity-ends-2026-with-third-monthly-decline", "take": "China's factory activity ends 2026 in contraction as AI cools." }
+    ]
+  }
+}</script>
+
+
+<script type="application/json" id="chartData">{
+  "techMovers": {
+    "labels": ["Oil (Brent)","Copper","Cyber (PANW)","Semis (SOX)","Gold","Bitcoin"],
+    "values": [2.6, 5.1, 1.7, -0.9, -1.4, 3.3]
+  },
+  "redditSentiment": {
+    "labels": ["r/WSB","r/stocks","r/investing","r/SecAnalysis","r/Crypto"],
+    "values": [81000, 64000, 58000, 47000, 44000],
+    "colors": ["bear","neutral","neutral","neutral","neutral"]
+  },
+  "dealSizes": {
+    "labels": ["Yes Bank / SMFG","Brookfield-CDK Debt","Snap Settlement"],
+    "values": [5.7, 1.2, 0.5]
+  }
+}</script>
+</main>
+
+  <section id="archive">
+    <h2>Archive</h2>
+    <div id="archive-mount"><p style="font-size:14px;color:var(--muted);">Loading archive…</p></div>
+  </section>
+</div>
+
+</div>
+
+<!-- NARRATIVE TIMELINE DRAWER -->
+<div class="tl-scrim" id="tlScrim" hidden aria-hidden="true"></div>
+<div class="tl-drawer" id="tlDrawer" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="tl-drawer-head">
+    <div>
+      <div class="kicker">Narrative Threads</div>
+      <h2 id="tlTitle">How the week's theses built</h2>
+    </div>
+    <button class="tl-close" id="tlClose" type="button" aria-label="Close timeline">&times;</button>
+  </div>
+  <div class="tl-tabs" id="tlTabs"></div>
+  <div class="tl-track" id="tlTrack"></div>
+</div>
+
+<script src="../js/digest-date.js?v=20261018"></script>
+<script src="../js/config.js?v=20261018"></script>
+<script src="../js/repair-dom.js?v=20261018"></script>
+<script src="../js/digest-ui.js?v=20261018"></script>
+<script src="../js/charts-core.js?v=20261018"></script>
+<script src="../js/archive.js?v=20261018"></script>
+<script src="../js/artifact-equities.js?v=20261018"></script>
+<script src="../js/charts-macro.js?v=20261018"></script>
+<script src="../js/artifact-framing.js?v=20261018"></script>
+<script src="../js/verdict-updater.js?v=20261018"></script>
+<script src="../js/digest-init.js?v=20261018"></script>
+<script>
+// Vercel Web Analytics — static-site integration. The /_vercel/insights
+// endpoint only exists when served from Vercel, so skip GitHub Pages and
+// local preview (same host split as mdUsesRemoteApi in config.js).
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
